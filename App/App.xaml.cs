@@ -2,7 +2,6 @@ using System.ComponentModel;
 using System.Configuration;
 using System.Globalization;
 using System.IO;
-using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Media;
 using Microsoft.Toolkit.Uwp.Notifications;
@@ -14,13 +13,6 @@ using Wpf.Ui.Markup;
 using static Percentage.App.Properties.Settings;
 
 [assembly: ThemeInfo(ResourceDictionaryLocation.None, ResourceDictionaryLocation.SourceAssembly)]
-
-// Required so the source generator behind LibraryImport can produce zero-stub marshalling for
-// SafeNotifyIcon's Shell_NotifyIconW call (the runtime cannot auto-marshal a struct that contains
-// InlineArray fixed buffers). The project's only direct P/Invokes - DestroyIcon and
-// Shell_NotifyIconW - are both fully blittable / explicitly attributed, so disabling runtime
-// marshalling is safe and gives us the modern source-generated path AGENTS.md prefers.
-[assembly: DisableRuntimeMarshalling]
 
 namespace Percentage.App;
 
