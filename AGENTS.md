@@ -56,7 +56,7 @@ Breaking changes outside this contract (internal types, private helpers, refacto
 - Prefer nullable-safe, analyzer-friendly, idiomatic modern C#. The project uses `<Nullable>enable</Nullable>` with `<WarningsAsErrors>nullable</WarningsAsErrors>`; do not silence nullable warnings without a clear comment explaining why.
 - Internal types, helpers, and view code may change freely; reshape, rename, or remove them whenever doing so produces a cleaner surface. Anything covered by the Backward Compatibility Contract above is excluded.
 - Document non-trivial public types and members with XML comments where it aids understanding. Full XML coverage is not required for application-internal code, but it is required in the referenced Codify projects (per Codify's `AGENTS.md`).
-- Limit global mutable state. Existing static state on the `App` class is acceptable for application-level coordination (single-instance mutex, snackbar service, app-error broadcast); justify any new global state.
+- Limit global mutable state. Existing static state on the `App` class is acceptable for application-level coordination (single-instance mutex, app-error broadcast); justify any new global state.
 - Tray applications must never crash silently. All long-running and event-driven entry points must funnel uncaught exceptions back into the existing handlers or surface them through `SetAppError`.
 
 ## Microsoft Store Packaging Policy

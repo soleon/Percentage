@@ -10,7 +10,6 @@ using Percentage.App.Extensions;
 using Percentage.App.Localization;
 using Percentage.App.Pages;
 using Percentage.App.Resources;
-using Wpf.Ui;
 using Wpf.Ui.Markup;
 using static Percentage.App.Properties.Settings;
 
@@ -56,7 +55,6 @@ public partial class App
     internal const string Id = "f05f920a-c997-4817-84bd-c54d87e40625";
     private static Exception? _appError;
     internal static readonly FontFamily DefaultTrayIconFontFamily = new("Microsoft Sans Serif");
-    internal static readonly ISnackbarService SnackBarService = new SnackbarService();
 
     private readonly Mutex _appMutex;
 

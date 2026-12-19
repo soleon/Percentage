@@ -40,16 +40,18 @@ public class CopyButton : Button
     /// <inheritdoc />
     protected override void OnClick()
     {
+        // Copy buttons only live on MainWindow pages; Window.GetWindow crosses the navigation frame.
+        var snackbarService = (Window.GetWindow(this) as MainWindow)?.SnackbarService;
         var targetStringValue = TargetObject?.ToString();
         if (targetStringValue is null)
         {
-            App.SnackBarService.Show(Strings.Copy_NothingToCopyTitle, Strings.Copy_NothingToCopyBody,
+            snackbarService?.Show(Strings.Copy_NothingToCopyTitle, Strings.Copy_NothingToCopyBody,
                 ControlAppearance.Caution);
         }
         else
         {
             Clipboard.SetText(targetStringValue);
-            App.SnackBarService.Show(Strings.Copy_CopiedTitle, targetStringValue, ControlAppearance.Success);
+            snackbarService?.Show(Strings.Copy_CopiedTitle, targetStringValue, ControlAppearance.Success);
         }
 
         base.OnClick();
