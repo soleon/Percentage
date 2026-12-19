@@ -447,18 +447,6 @@
     <value>عدم عرض تأكيد عند إيقاف تشغيل الجهاز</value>
         <comment>Description below the "Shut down without confirmation" toggle.</comment>
   </data>
-    <data name="Settings_Refresh" xml:space="preserve">
-    <value>التحديث</value>
-        <comment>Header of the refresh-interval picker card on the Settings page.</comment>
-  </data>
-    <data name="Settings_RefreshDescription" xml:space="preserve">
-    <value>عدد المرات التي يتم فيها تحديث حالة البطارية</value>
-        <comment>Description below the refresh interval picker.</comment>
-  </data>
-    <data name="Settings_RefreshSecondsFormat" xml:space="preserve">
-    <value>{0} ثانية</value>
-        <comment>Format used by the refresh-interval picker entries. {0} = integer number of seconds.</comment>
-  </data>
     <data name="Settings_TrayIconFont" xml:space="preserve">
     <value>خط أيقونة شريط المهام</value>
         <comment>Header of the tray icon font expander card on the Settings page.</comment>

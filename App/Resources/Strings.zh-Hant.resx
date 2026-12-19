@@ -447,18 +447,6 @@
     <value>關閉裝置時不顯示確認對話方塊</value>
         <comment>Description below the "Shut down without confirmation" toggle.</comment>
   </data>
-    <data name="Settings_Refresh" xml:space="preserve">
-    <value>重新整理</value>
-        <comment>Header of the refresh-interval picker card on the Settings page.</comment>
-  </data>
-    <data name="Settings_RefreshDescription" xml:space="preserve">
-    <value>電池狀態重新整理的頻率</value>
-        <comment>Description below the refresh interval picker.</comment>
-  </data>
-    <data name="Settings_RefreshSecondsFormat" xml:space="preserve">
-    <value>{0} 秒</value>
-        <comment>Format used by the refresh-interval picker entries. {0} = integer number of seconds.</comment>
-  </data>
     <data name="Settings_TrayIconFont" xml:space="preserve">
     <value>系統匣圖示字型</value>
         <comment>Header of the tray icon font expander card on the Settings page.</comment>

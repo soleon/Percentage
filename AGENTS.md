@@ -41,7 +41,7 @@ Breaking changes outside this contract (internal types, private helpers, refacto
 
 ## Performance and Memory Policy
 
-- Treat allocation rate, steady-state memory use, startup cost, UI responsiveness, and tray refresh throughput as first-class design constraints. The app refreshes the tray icon on a configurable interval (default 60 seconds) and runs for the entire user session.
+- Treat allocation rate, steady-state memory use, startup cost, UI responsiveness, and tray refresh throughput as first-class design constraints. The app refreshes the tray icon on OS power notifications (no polling timer) and runs for the entire user session.
 - Be specifically vigilant about GDI and HICON resource leaks. WPF-UI's tray icon rendering has had recurring HICON leak issues; any code that produces `Icon`, `HICON`, or backing bitmaps must dispose them deterministically.
 - Prefer allocation-conscious APIs, efficient data structures, and predictable algorithms.
 - Avoid unnecessary LINQ, reflection, boxing, string allocations, repeated enumeration, closure captures, and async overhead on the tray refresh path and in startup code.

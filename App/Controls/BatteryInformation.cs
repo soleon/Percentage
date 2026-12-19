@@ -10,7 +10,6 @@ using System.Windows.Media;
 using Windows.Devices.Power;
 using Percentage.App.Extensions;
 using Percentage.App.Localization;
-using Percentage.App.Properties;
 using Percentage.App.Resources;
 using Percentage.App.Services;
 using Wpf.Ui.Controls;
@@ -21,7 +20,7 @@ namespace Percentage.App.Controls;
 /// <summary>
 ///     Details-page control that renders the live battery readout (capacity, charge rate, time
 ///     remaining, design / full / remaining capacity, status, health) as a list of
-///     <c>KeyValuePair</c> rows. Refreshes on a debounced timer and on language switches; no
+///     <c>KeyValuePair</c> rows. Refreshes (debounced) on battery report changes and on language switches; no
 ///     dependency properties because every value is computed from
 ///     <see cref="SystemBatterySource" /> + <c>Battery.AggregateBattery</c>.
 /// </summary>
@@ -58,6 +57,10 @@ public partial class BatteryInformation : KeyValueItemsControl
 
     private readonly Subject<bool> _updateSubject = new();
 
+    // Battery.AggregateBattery returns a new object on every access; hold one so the
+    // ReportUpdated subscription lives as long as this control.
+    private readonly Battery _battery = Battery.AggregateBattery;
+
     static BatteryInformation()
     {
         DefaultStyleKeyProperty.OverrideMetadata(typeof(BatteryInformation),
@@ -65,8 +68,8 @@ public partial class BatteryInformation : KeyValueItemsControl
     }
 
     /// <summary>
-    ///     Wires the control to a debounced 500ms refresh subject driven by an interval timer
-    ///     (<c>Settings.RefreshSeconds</c>) plus language-change events, and unsubscribes on
+    ///     Wires the control to a debounced 500ms refresh subject driven by
+    ///     <see cref="Battery.ReportUpdated" /> plus language-change events, and unsubscribes on
     ///     <see cref="FrameworkElement.Unloaded" />.
     /// </summary>
     public BatteryInformation()
@@ -93,7 +96,9 @@ public partial class BatteryInformation : KeyValueItemsControl
 
             // try/catch so a transient battery/WMI failure surfaces through SetAppError
             // instead of terminating the Rx chain and silently freezing this control.
-            _updateSubject.Throttle(TimeSpan.FromMilliseconds(500))
+            // Disposed on Unloaded: the cached page re-runs Loaded on every visit.
+            updateSubscription?.Dispose();
+            updateSubscription = _updateSubject.Throttle(TimeSpan.FromMilliseconds(500))
                 .ObserveOn(AsyncOperationManager.SynchronizationContext)
                 .Subscribe(_ =>
                 {
@@ -109,13 +114,10 @@ public partial class BatteryInformation : KeyValueItemsControl
 
             _updateSubject.OnNext(false);
 
-            SetupUpdateSubscription();
-
-            Observable.FromEventPattern<PropertyChangedEventHandler, PropertyChangedEventArgs>(
-                    handler => Settings.Default.PropertyChanged += handler,
-                    handler => Settings.Default.PropertyChanged -= handler)
-                .Throttle(TimeSpan.FromMilliseconds(500))
-                .Subscribe(_ => SetupUpdateSubscription());
+            // ReportUpdated fires when the battery's charge, current or status changes, which
+            // covers every row here (charge rate and capacities change more often than the
+            // percentage, so this is finer-grained than the tray icon's PowerManager events).
+            _battery.ReportUpdated += OnBatteryReportUpdated;
 
             // Rebuild row labels and re-run Update() on language switches so both the keys
             // (rendered as headers) and the values (e.g. "Unknown", "Connected") refresh live.
@@ -125,24 +127,18 @@ public partial class BatteryInformation : KeyValueItemsControl
             // unloaded (and unsubscribed) when the user changed the language on another page.
             // Rebuild now to pick up any culture change that happened while we were detached.
             RebuildItemsSource();
-
-            return;
-
-            void SetupUpdateSubscription()
-            {
-                updateSubscription?.Dispose();
-                updateSubscription = Observable.Interval(TimeSpan.FromSeconds(Settings.Default.RefreshSeconds))
-                    .ObserveOn(AsyncOperationManager.SynchronizationContext)
-                    .Subscribe(_ => _updateSubject.OnNext(false));
-            }
         };
 
         Unloaded += (_, _) =>
         {
             updateSubscription?.Dispose();
+            updateSubscription = null;
+            _battery.ReportUpdated -= OnBatteryReportUpdated;
             LocalizationManager.Instance.PropertyChanged -= OnLocalizationChanged;
         };
     }
+
+    private void OnBatteryReportUpdated(Battery sender, object args) => _updateSubject.OnNext(false);
 
     [GeneratedRegex(@"\B[A-Z]")]
     private static partial Regex WordStartLetterRegex();

@@ -49,7 +49,6 @@ public partial class App
     internal const bool DefaultIsAutoBatteryLowColour = false;
     internal const bool DefaultIsAutoBatteryNormalBackgroundColour = true;
     internal const bool DefaultIsAutoBatteryNormalColour = true;
-    internal const int DefaultRefreshSeconds = 60;
     internal const bool DefaultShutDownWithoutConfirmation = false;
     internal const bool DefaultTrayIconFontBold = false;
     internal const int DefaultTrayIconFontSize = 15;
@@ -224,11 +223,6 @@ public partial class App
             Default.Upgrade();
             Default.RequiresUpgrade = false;
             Default.Save();
-        }
-
-        if (Default.RefreshSeconds < 5)
-        {
-            Default.RefreshSeconds = 5;
         }
 
         // The setting's stored default is an empty string (see Settings.settings), so a

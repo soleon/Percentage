@@ -447,18 +447,6 @@ Rozważ zamknięcie uruchomionych aplikacji lub usług w tle, aby zwolnić pami�
     <value>Nie pokazuj potwierdzenia podczas wyłączania urządzenia</value>
         <comment>Description below the "Shut down without confirmation" toggle.</comment>
   </data>
-    <data name="Settings_Refresh" xml:space="preserve">
-    <value>Odświeżanie</value>
-        <comment>Header of the refresh-interval picker card on the Settings page.</comment>
-  </data>
-    <data name="Settings_RefreshDescription" xml:space="preserve">
-    <value>Częstotliwość odświeżania stanu baterii</value>
-        <comment>Description below the refresh interval picker.</comment>
-  </data>
-    <data name="Settings_RefreshSecondsFormat" xml:space="preserve">
-    <value>{0} s</value>
-        <comment>Format used by the refresh-interval picker entries. {0} = integer number of seconds.</comment>
-  </data>
     <data name="Settings_TrayIconFont" xml:space="preserve">
     <value>Czcionka ikony zasobnika</value>
         <comment>Header of the tray icon font expander card on the Settings page.</comment>

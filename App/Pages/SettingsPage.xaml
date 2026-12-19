@@ -3,7 +3,6 @@
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
       xmlns:properties="clr-namespace:Percentage.App.Properties"
-      xmlns:system="clr-namespace:System;assembly=System.Runtime"
       xmlns:controls="clr-namespace:Percentage.App.Controls"
       xmlns:loc="clr-namespace:Percentage.App.Localization"
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -91,37 +90,6 @@
             </ui:CardControl.Header>
             <ui:ToggleSwitch
                 IsChecked="{Binding ShutDownWithoutConfirmation, Source={x:Static properties:Settings.Default}, Mode=TwoWay}" />
-        </ui:CardControl>
-
-        <!-- Refresh interval -->
-        <ui:CardControl Icon="{ui:SymbolIcon ArrowSync20}">
-            <ui:CardControl.Header>
-                <StackPanel>
-                    <ui:TextBlock FontTypography="BodyStrong"
-                                  Text="{loc:Localize Settings_Refresh}" />
-                    <ui:TextBlock Text="{loc:Localize Settings_RefreshDescription}" />
-                </StackPanel>
-            </ui:CardControl.Header>
-            <ComboBox
-                SelectedValue="{Binding RefreshSeconds, Source={x:Static properties:Settings.Default}, Mode=TwoWay}">
-                <ComboBox.ItemTemplate>
-                    <DataTemplate>
-                        <TextBlock>
-                            <TextBlock.Text>
-                                <MultiBinding Converter="{x:Static loc:LocalizedFormatConverter.Instance}">
-                                    <Binding Path="[Settings_RefreshSecondsFormat]"
-                                             Source="{x:Static loc:LocalizationManager.Instance}" />
-                                    <Binding />
-                                </MultiBinding>
-                            </TextBlock.Text>
-                        </TextBlock>
-                    </DataTemplate>
-                </ComboBox.ItemTemplate>
-                <system:Int32>5</system:Int32>
-                <system:Int32>10</system:Int32>
-                <system:Int32>30</system:Int32>
-                <system:Int32>60</system:Int32>
-            </ComboBox>
         </ui:CardControl>
 
         <!-- Tray icon font -->

@@ -147,7 +147,6 @@ public partial class SettingsPage
         Default.BatteryCriticalNotificationValue = App.DefaultBatteryCriticalNotificationValue;
         Default.BatteryLowNotificationValue = App.DefaultBatteryLowNotificationValue;
         Default.BatteryHighNotificationValue = App.DefaultBatteryHighNotificationValue;
-        Default.RefreshSeconds = App.DefaultRefreshSeconds;
         Default.BatteryFullNotification = App.DefaultBatteryFullNotification;
         Default.BatteryLowNotification = App.DefaultBatteryLowNotification;
         Default.BatteryHighNotification = App.DefaultBatteryHighNotification;

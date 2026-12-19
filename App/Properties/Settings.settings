@@ -18,9 +18,6 @@
         <Setting Name="BatteryHighNotificationValue" Type="System.Int32" Scope="User">
             <Value Profile="(Default)">80</Value>
         </Setting>
-        <Setting Name="RefreshSeconds" Type="System.Int32" Scope="User">
-            <Value Profile="(Default)">60</Value>
-        </Setting>
         <Setting Name="BatteryLowNotificationValue" Type="System.Int32" Scope="User">
             <Value Profile="(Default)">20</Value>
         </Setting>

@@ -782,33 +782,6 @@ namespace Percentage.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Refresh.
-        /// </summary>
-        public static string Settings_Refresh {
-            get {
-                return ResourceManager.GetString("Settings_Refresh", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to How frequent the battery status is refreshed.
-        /// </summary>
-        public static string Settings_RefreshDescription {
-            get {
-                return ResourceManager.GetString("Settings_RefreshDescription", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to {0} seconds.
-        /// </summary>
-        public static string Settings_RefreshSecondsFormat {
-            get {
-                return ResourceManager.GetString("Settings_RefreshSecondsFormat", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Reset All Settings.
         /// </summary>
         public static string Settings_ResetAll {

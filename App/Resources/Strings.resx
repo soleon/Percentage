@@ -447,18 +447,6 @@ Please consider closing some running applications or background services to free
     <value>Do not show confirmation when shutting down your device</value>
         <comment>Description below the "Shut down without confirmation" toggle.</comment>
   </data>
-    <data name="Settings_Refresh" xml:space="preserve">
-    <value>Refresh</value>
-        <comment>Header of the refresh-interval picker card on the Settings page.</comment>
-  </data>
-    <data name="Settings_RefreshDescription" xml:space="preserve">
-    <value>How frequent the battery status is refreshed</value>
-        <comment>Description below the refresh interval picker.</comment>
-  </data>
-    <data name="Settings_RefreshSecondsFormat" xml:space="preserve">
-    <value>{0} seconds</value>
-        <comment>Format used by the refresh-interval picker entries. {0} = integer number of seconds.</comment>
-  </data>
     <data name="Settings_TrayIconFont" xml:space="preserve">
     <value>Tray icon font</value>
         <comment>Header of the tray icon font expander card on the Settings page.</comment>

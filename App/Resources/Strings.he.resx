@@ -447,18 +447,6 @@
     <value>אל תציג בקשת אישור בעת כיבוי המכשיר</value>
         <comment>Description below the "Shut down without confirmation" toggle.</comment>
   </data>
-    <data name="Settings_Refresh" xml:space="preserve">
-    <value>רענון</value>
-        <comment>Header of the refresh-interval picker card on the Settings page.</comment>
-  </data>
-    <data name="Settings_RefreshDescription" xml:space="preserve">
-    <value>תדירות רענון מצב הסוללה</value>
-        <comment>Description below the refresh interval picker.</comment>
-  </data>
-    <data name="Settings_RefreshSecondsFormat" xml:space="preserve">
-    <value>{0} שניות</value>
-        <comment>Format used by the refresh-interval picker entries. {0} = integer number of seconds.</comment>
-  </data>
     <data name="Settings_TrayIconFont" xml:space="preserve">
     <value>גופן אייקון המגש</value>
         <comment>Header of the tray icon font expander card on the Settings page.</comment>

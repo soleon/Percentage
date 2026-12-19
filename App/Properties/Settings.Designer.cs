@@ -84,18 +84,6 @@ namespace Percentage.App.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("60")]
-        public int RefreshSeconds {
-            get {
-                return ((int)(this["RefreshSeconds"]));
-            }
-            set {
-                this["RefreshSeconds"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("20")]
         public int BatteryLowNotificationValue {
             get {

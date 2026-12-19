@@ -4,6 +4,7 @@ using System.Reactive.Linq;
 using System.Reactive.Subjects;
 using System.Windows;
 using System.Windows.Threading;
+using Windows.System.Power;
 using Microsoft.Win32;
 using Percentage.App.Extensions;
 using Percentage.App.Pages;
@@ -26,8 +27,9 @@ public partial class NotifyIconWindow
 #pragma warning restore CA1001
 {
     private static readonly TimeSpan _debounceTimeSpan = TimeSpan.FromMilliseconds(500);
+    private static readonly TimeSpan _reminderInterval = TimeSpan.FromMinutes(5);
     private readonly Subject<bool> _batteryStatusUpdateSubject = new();
-    private readonly DispatcherTimer _refreshTimer;
+    private readonly DispatcherTimer _reminderTimer;
     private readonly TextBlock _trayTextBlock = new();
 
     private (ToastNotificationExtensions.NotificationType Type, DateTime DateTime) _lastNotification =
@@ -37,7 +39,7 @@ public partial class NotifyIconWindow
     private string? _notificationTitle;
 
     // Loaded can fire more than once if the window's content is re-rooted; the actual
-    // Rx Subscribe / timer start below must run only once per process.
+    // Rx Subscribe below must run only once per process.
     private bool _initialised;
 
     public NotifyIconWindow()
@@ -45,17 +47,31 @@ public partial class NotifyIconWindow
         SystemThemeWatcher.Watch(this);
         InitializeComponent();
 
-        // Set up the timer to update the tray icon.
-        _refreshTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(Default.RefreshSeconds) };
-        _refreshTimer.Tick += (_, _) => _batteryStatusUpdateSubject.OnNext(false);
+        // Low/critical reminders repeat every 5 minutes while the condition holds; with no
+        // periodic refresh, this one-shot timer guarantees an evaluation when the next one is due.
+        _reminderTimer = new DispatcherTimer { Interval = _reminderInterval };
+        _reminderTimer.Tick += (_, _) =>
+        {
+            _reminderTimer.Stop();
+            _batteryStatusUpdateSubject.OnNext(false);
+        };
 
-        // SystemEvents are static publishers that root their handler lambdas for the
-        // process lifetime; attach them once in the constructor (not OnLoaded) so a
+        // SystemEvents and PowerManager are static publishers that root their handler lambdas
+        // for the process lifetime; attach them once in the constructor (not OnLoaded) so a
         // re-Loaded never stacks duplicate handlers. The actual subscriber (Subject
         // .Subscribe below) lives in OnLoaded for a different reason — see there.
         SystemEvents.PowerModeChanged += (_, _) => _batteryStatusUpdateSubject.OnNext(false);
         SystemEvents.DisplaySettingsChanged += (_, _) => _batteryStatusUpdateSubject.OnNext(false);
         SystemEvents.UserPreferenceChanged += (_, _) => _batteryStatusUpdateSubject.OnNext(false);
+
+        // The tray icon is driven by OS power notifications instead of polling. These cover
+        // everything the icon shows (percentage, charging, plugged in); the tooltip's time
+        // estimate refreshes with them. RemainingDischargeTimeChanged is deliberately left out:
+        // it can fire far more often than the percentage changes and each refresh re-renders
+        // the HICON.
+        PowerManager.RemainingChargePercentChanged += (_, _) => _batteryStatusUpdateSubject.OnNext(false);
+        PowerManager.BatteryStatusChanged += (_, _) => _batteryStatusUpdateSubject.OnNext(false);
+        PowerManager.PowerSupplyStatusChanged += (_, _) => _batteryStatusUpdateSubject.OnNext(false);
     }
 
     private static async Task ShutDownAsync()
@@ -109,7 +125,7 @@ public partial class NotifyIconWindow
         if (_initialised)
         {
             // Loaded fires per re-rooting; only do the one-time wiring + initial
-            // tick / timer start the first time.
+            // update the first time.
             return;
         }
         _initialised = true;
@@ -170,9 +186,6 @@ public partial class NotifyIconWindow
 
         // Initial update.
         _batteryStatusUpdateSubject.OnNext(false);
-
-        // Kick off timer to update the tray icon.
-        _refreshTimer.Start();
     }
 
     private void OnShutDownMenuItemClick(object sender, RoutedEventArgs e) => _ = ShutDownAsync();
@@ -204,9 +217,6 @@ public partial class NotifyIconWindow
 
         switch (propertyName)
         {
-            case nameof(Default.RefreshSeconds):
-                _refreshTimer.Interval = TimeSpan.FromSeconds(Default.RefreshSeconds);
-                break;
             case nameof(Default.BatteryCriticalNotificationValue):
                 if (Default.BatteryLowNotificationValue < Default.BatteryCriticalNotificationValue)
                 {
@@ -337,12 +347,19 @@ public partial class NotifyIconWindow
             var isReminderType = type is ToastNotificationExtensions.NotificationType.Critical
                 or ToastNotificationExtensions.NotificationType.Low;
             var dueForRepeat = isReminderType
-                               && utcNow - _lastNotification.DateTime > TimeSpan.FromMinutes(5);
+                               && utcNow - _lastNotification.DateTime > _reminderInterval;
 
             if (typeChanged || dueForRepeat)
             {
                 ToastNotificationExtensions.ShowToastNotification(_notificationTitle, _notificationText, type);
                 _lastNotification = (type, utcNow);
+
+                if (isReminderType)
+                {
+                    // Stop first: Start() on a running DispatcherTimer does not restart its countdown.
+                    _reminderTimer.Stop();
+                    _reminderTimer.Start();
+                }
             }
         }
 
