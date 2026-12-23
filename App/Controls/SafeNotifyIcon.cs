@@ -77,7 +77,9 @@ public partial class SafeNotifyIcon : NotifyIcon
     /// <inheritdoc />
     protected override void OnPropertyChanged(DependencyPropertyChangedEventArgs e)
     {
-        if (e.Property == IconProperty)
+        // Until the first icon is set, WPF-UI shows a placeholder whose handle belongs to a
+        // System.Drawing.Icon. Its finalizer destroys that handle, so it must not be destroyed here.
+        if (e.Property == IconProperty && e.OldValue is not null)
         {
             var internalNotifyIconManager = InternalNotifyIconManagerField?.GetValue(this) ??
                                             throw new InvalidOperationException(
