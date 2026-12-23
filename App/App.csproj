@@ -7,14 +7,12 @@
         <AssemblyName>Percentage.App</AssemblyName>
         <AssemblyTitle>Battery Percentage Icon</AssemblyTitle>
         <UseWpf>True</UseWpf>
-        <UseWindowsForms>True</UseWindowsForms>
         <Title>$(AssemblyTitle)</Title>
         <Description>Display your battery percentage and status in the Windows system tray.</Description>
         <Product>$(AssemblyTitle)</Product>
         <ApplicationManifest>app.manifest</ApplicationManifest>
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
         <SupportedOSPlatformVersion>10.0.22000.0</SupportedOSPlatformVersion>
-        <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
         <Platforms>AnyCPU;x64;ARM64;x86</Platforms>
         <Version>2.2.0</Version>
         <PackageProjectUrl>https://github.com/soleon/Percentage</PackageProjectUrl>
@@ -24,18 +22,11 @@
         <RepositoryType>git</RepositoryType>
         <Authors>Soleon Innovation</Authors>
         <NeutralLanguage>en</NeutralLanguage>
+        <!-- For ShrinkSelfContainedPublish below: restore the trimmer, and skip its warnings about code it keeps whole. -->
+        <_RequiresILLinkPack>true</_RequiresILLinkPack>
+        <SuppressTrimAnalysisWarnings>true</SuppressTrimAnalysisWarnings>
         <SatelliteResourceLanguages>es;fr;de;pt-BR;ja;ru;zh-Hans;zh-Hant;it;ko;pl;he;ar</SatelliteResourceLanguages>
     </PropertyGroup>
-    <ItemGroup>
-        <!--
-            UseWindowsForms=true makes the SDK auto-import System.Drawing and System.Windows.Forms,
-            which collide with System.Windows.Media.Brush/Color/FontFamily and Wpf.Ui.Tray.Controls.NotifyIcon
-            referenced across this WPF + WinForms hybrid app. Files that genuinely need
-            System.Windows.Forms (the four Battery* services / control) keep their explicit using.
-        -->
-        <Using Remove="System.Drawing"/>
-        <Using Remove="System.Windows.Forms"/>
-    </ItemGroup>
     <ItemGroup>
         <!--
             Version="*" pulls latest stable on every restore (deliberate per AGENTS.md
@@ -92,4 +83,35 @@
         </Content>
         <ProjectReference Include="..\..\Codify\System.Windows\System.Windows.csproj"/>
     </ItemGroup>
+    <!--
+        Shrinks the self-contained (Microsoft Store) build; the portable build is framework-dependent and
+        skips this. Only the 26 MB Windows API projection is trimmed: every other assembly, WPF included,
+        ships whole. PublishTrimmed is set here because as a project property it is rejected for WPF
+        (NETSDK1168) and switches off runtime features in runtimeconfig.json.
+    -->
+    <Target Name="ShrinkSelfContainedPublish" AfterTargets="ComputeResolvedFilesToPublishList"
+            Condition="'$(SelfContained)' == 'true'">
+        <PropertyGroup>
+            <PublishTrimmed>true</PublishTrimmed>
+            <TrimMode>partial</TrimMode>
+        </PropertyGroup>
+        <ItemGroup>
+            <!-- .NET debugger support files; the app never loads them. -->
+            <_DebuggerFile Include="@(ResolvedFileToPublish)"
+                           Condition="$([System.String]::Copy('%(Filename)').StartsWith('mscordaccore')) Or
+                                      $([System.String]::Copy('%(Filename)').StartsWith('Microsoft.DiaSymReader.Native')) Or
+                                      '%(Filename)' == 'mscordbi' Or '%(Filename)' == 'createdump'"/>
+            <ResolvedFileToPublish Remove="@(_DebuggerFile)"/>
+            <!-- Also keeps them out of the generated deps.json. -->
+            <RuntimePackAsset Remove="@(_DebuggerFile)"/>
+        </ItemGroup>
+    </Target>
+    <Target Name="TrimOnlyWindowsProjection" AfterTargets="PrepareForILLink">
+        <ItemGroup>
+            <ManagedAssemblyToLink Condition="'%(Filename)' != 'Microsoft.Windows.SDK.NET'">
+                <TrimMode>copy</TrimMode>
+                <IsTrimmable>false</IsTrimmable>
+            </ManagedAssemblyToLink>
+        </ItemGroup>
+    </Target>
 </Project>

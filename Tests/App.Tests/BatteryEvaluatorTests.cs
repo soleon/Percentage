@@ -1,4 +1,5 @@
 ﻿using System.Globalization;
+using System.Windows;
 
 namespace Percentage.App.Tests;
 

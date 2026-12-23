@@ -1,15 +1,15 @@
-﻿using System.Windows.Forms;
+﻿using System.Windows;
 
 namespace Percentage.App.Services;
 
 /// <summary>
 ///     Plain-data snapshot of the operating-system battery state at a single instant. Decoupled from
-///     <see cref="System.Windows.Forms.SystemInformation.PowerStatus" /> and
+///     the Win32 <c>GetSystemPowerStatus</c> function and
 ///     <c>Windows.Devices.Power.Battery.AggregateBattery</c> so the evaluator can be unit tested
 ///     without a live OS battery.
 /// </summary>
-/// <param name="ChargeStatus">Charge status flags from <c>SystemInformation.PowerStatus</c>.</param>
-/// <param name="LineStatus">AC vs battery from <c>SystemInformation.PowerStatus</c>.</param>
+/// <param name="ChargeStatus">Charge status flags from <c>GetSystemPowerStatus</c>.</param>
+/// <param name="LineStatus">AC vs battery from <c>GetSystemPowerStatus</c>.</param>
 /// <param name="BatteryLifePercent">0.0 - 1.0 fraction of remaining capacity.</param>
 /// <param name="BatteryLifeRemainingSeconds">Seconds remaining as reported by Windows; 0 / -1 when unknown.</param>
 /// <param name="ChargeRateInMilliwatts">

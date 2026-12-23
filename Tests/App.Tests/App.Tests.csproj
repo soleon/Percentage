@@ -4,7 +4,6 @@
         <RootNamespace>Percentage.App.Tests</RootNamespace>
         <AssemblyName>Percentage.App.Tests</AssemblyName>
         <UseWpf>true</UseWpf>
-        <UseWindowsForms>true</UseWindowsForms>
         <IsPackable>false</IsPackable>
         <IsTestProject>true</IsTestProject>
         <NoWarn>$(NoWarn);CS1591</NoWarn>

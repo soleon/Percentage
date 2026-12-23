@@ -5,7 +5,6 @@ using System.Reactive.Subjects;
 using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Forms;
 using System.Windows.Media;
 using Windows.Devices.Power;
 using Percentage.App.Extensions;
@@ -13,7 +12,6 @@ using Percentage.App.Localization;
 using Percentage.App.Resources;
 using Percentage.App.Services;
 using Wpf.Ui.Controls;
-using PowerLineStatus = System.Windows.Forms.PowerLineStatus;
 
 namespace Percentage.App.Controls;
 

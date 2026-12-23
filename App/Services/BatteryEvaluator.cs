@@ -1,5 +1,5 @@
 ﻿using System.Globalization;
-using System.Windows.Forms;
+using System.Windows;
 using Percentage.App.Extensions;
 using Percentage.App.Resources;
 
@@ -8,7 +8,7 @@ namespace Percentage.App.Services;
 /// <summary>
 ///     Pure function that turns <see cref="BatteryReadings" /> plus the user's notification
 ///     thresholds into a <see cref="BatteryDecision" />. No Brush, no DispatcherTimer, no Toast -
-///     suitable for unit testing without WPF or Windows Forms power APIs running.
+///     suitable for unit testing without WPF or Win32 power APIs running.
 /// </summary>
 /// <remarks>
 ///     Behaviour is intended to be byte-for-byte identical to the legacy

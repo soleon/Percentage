@@ -2,7 +2,7 @@
 
 /// <summary>
 ///     Abstraction over the OS battery APIs. The default implementation
-///     (<see cref="SystemBatterySource" />) reads from <c>SystemInformation.PowerStatus</c> and
+///     (<see cref="SystemBatterySource" />) reads from <c>GetSystemPowerStatus</c> and
 ///     <c>Battery.AggregateBattery</c>; tests substitute their own readings.
 /// </summary>
 internal interface IBatterySource
