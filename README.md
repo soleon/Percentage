@@ -1,8 +1,9 @@
 # Battery Percentage Icon
 
 1. See your battery percentage and charging status in the Windows system tray.
-2. Get Windows notification when your battery is critical, low, high, and full, or at battery levels that you add yourself. Each level can have its own name, percentage, font and colours.
+2. Get Windows notification when your battery is critical, low, high, and full, or at [battery levels](#battery-levels) that you add yourself.
 3. See more battery details such as charge rate, designed capacity and battery health in the main app window.
+4. Send an [error report](#error-reports) to the developer from the app when something goes wrong. Nothing is sent without your permission.
 
 **Note**: the native battery percentage icon is also available in Windows 11 Build 26200.7019 or Build 26100.7019. See
 more details
@@ -26,6 +27,19 @@ This app requires Windows 11.
 GitHub releases are often a few hours or days prior to the Microsoft Store release because store apps must go through
 Microsoft certification process.
 
+## Battery levels
+
+On the "Battery levels" page you can change or delete the levels critical, low, high and full, and add your own:
+
+- Each level has a name, a percentage and a direction: when the battery drops to it, or when it charges to it.
+- Each level can show a notification, once each time the battery reaches it.
+- The tray icon uses the font, colour and background of the global look, or of the level if it has its own. The global look can change while the battery is charging.
+- "Reset levels" brings back the four original levels and the original look.
+
+| Your levels | Edit a level |
+| --- | --- |
+| ![Battery levels page with four original levels and an added one](docs/images/battery-levels.png) | ![Name, percentage and look of an added battery level](docs/images/battery-level-editor.png) |
+
 ## Error reports
 
 When the app runs into an error, it asks if you want to send a report to the developer. Reports that you do not send stay
@@ -35,13 +49,20 @@ also sends the saved reports. A report contains the error, the app language, and
 name of your user folder is removed. See the
 [privacy policy](https://soleon.github.io/Percentage/privacy-policy.htm) for the details.
 
+<img src="docs/images/error-report.png" width="500" alt="Error report page showing everything that an example report contains">
+
 ## Screenshots
 
+### Tray icon
+
+<img src="docs/images/tray-icon.png" width="300" alt="Tray icon showing 80 with the battery status above it">
+
 ### Notification
+
 ![Dark theme notification screenshot](https://github.com/user-attachments/assets/7398787e-f415-4c07-ba78-bf8a55d74027)
 
-### Battery Details
-![Dark theme battery details screenshot](https://github.com/user-attachments/assets/1b5e50ed-aa84-428d-bace-dbeb2ee6dfe0)
+### Battery details and settings
 
-### Settings
-![Dark theme settings screenshot](https://github.com/user-attachments/assets/3680582a-cc27-427a-8a64-f7fe53c841db)
+| Details | Settings |
+| --- | --- |
+| ![Battery details page](docs/images/details.png) | ![Settings page](docs/images/settings.png) |
