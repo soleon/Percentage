@@ -49,6 +49,8 @@ also sends the saved reports. A report contains the error, the app language, and
 name of your user folder is removed. See the
 [privacy policy](https://soleon.github.io/Percentage/privacy-policy.htm) for the details.
 
+<img src="docs/images/error-report-reminder.png" width="470" alt="Reminder about one unsent error report, with the buttons Send report and Always send">
+
 <img src="docs/images/error-report.png" width="500" alt="Error report page showing everything that an example report contains">
 
 ## Screenshots
@@ -59,7 +61,7 @@ name of your user folder is removed. See the
 
 ### Notification
 
-![Dark theme notification screenshot](https://github.com/user-attachments/assets/7398787e-f415-4c07-ba78-bf8a55d74027)
+<img src="docs/images/notification.png" width="470" alt="Notification for the battery level High at 80%">
 
 ### Battery details and settings
 
