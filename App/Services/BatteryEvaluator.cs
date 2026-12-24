@@ -96,7 +96,7 @@ internal static class BatteryEvaluator
         (isCharging || isPlugged ? FindChargeLevel(levels, percent) : null);
 
     /// <summary>The "charges to" level with the highest percentage that <paramref name="percent" /> has reached.</summary>
-    internal static BatteryLevel? FindChargeLevel(IReadOnlyList<BatteryLevel> levels, int percent)
+    private static BatteryLevel? FindChargeLevel(IReadOnlyList<BatteryLevel> levels, int percent)
     {
         BatteryLevel? found = null;
         foreach (var level in levels)
@@ -111,7 +111,7 @@ internal static class BatteryEvaluator
     }
 
     /// <summary>The "drops to" level with the lowest percentage that <paramref name="percent" /> has reached.</summary>
-    internal static BatteryLevel? FindDropLevel(IReadOnlyList<BatteryLevel> levels, int percent)
+    private static BatteryLevel? FindDropLevel(IReadOnlyList<BatteryLevel> levels, int percent)
     {
         BatteryLevel? found = null;
         foreach (var level in levels)

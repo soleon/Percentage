@@ -7,23 +7,17 @@ namespace Percentage.App.Services;
 /// </summary>
 internal sealed class NotificationGate
 {
-    private const int NoChargeLevel = -1;
-    private const int NoDropLevel = 101;
-
-    // Further below a level than a plugged-in PC drops between top-ups.
+    // Further below a "charges to" level than a plugged-in PC drops between top-ups. It can hover just
+    // below the level for days.
     private const int ClearlyBelowPercent = 10;
 
-    // Further above a level than the percentage flickers while the battery drains.
+    // Further above a "drops to" level than the percentage flickers while the battery drains.
     private const int ClearlyAbovePercent = 3;
 
-    // The last shown level that the battery has not left yet, and the battery percentage at that time.
-    private (BatteryLevel Level, int Percent)? _lastShown;
+    // The levels that need no notification any more, by ID, with the rule they had at the last battery change.
+    private readonly Dictionary<string, (bool IsChargingLevel, int Percent)> _shown = [];
 
-    // "Charges to" levels up to this percentage need no notification any more.
-    private int _shownChargePercent = NoChargeLevel;
-
-    // "Drops to" levels from this percentage up need no notification any more.
-    private int _shownDropPercent = NoDropLevel;
+    private int _previousPercent = -1;
 
     /// <summary>
     ///     Whether to show a notification for the level in <paramref name="decision" /> now. A true result
@@ -31,55 +25,64 @@ internal sealed class NotificationGate
     /// </summary>
     public bool ShouldNotify(BatteryDecision decision, bool isPlugged, IReadOnlyList<BatteryLevel> levels)
     {
-        var (percent, level) = (decision.Percent, decision.Level);
+        var percent = decision.Percent;
         if (percent < 0)
         {
             return false;
         }
 
-        // A plugged-in PC can hover just below the level for days, so there it must be clearly below.
-        // That happens when the battery drained while the PC slept and was plugged in before it woke.
-        if (percent <= _shownChargePercent - (isPlugged ? ClearlyBelowPercent : 1))
+        foreach (var level in levels)
         {
-            _shownChargePercent = BatteryEvaluator.FindChargeLevel(levels, percent)?.Percent ?? NoChargeLevel;
-            _lastShown = null;
+            if (_shown.TryGetValue(level.Id, out var rule) && HasLeft(level, rule))
+            {
+                _shown.Remove(level.Id);
+            }
         }
 
-        // The battery cannot get clearly above a level near 100%, so there a full battery is enough.
-        if (percent >= _shownDropPercent + (decision.IsCharging ? 1 : ClearlyAbovePercent) ||
-            (isPlugged && percent == 100 && _shownDropPercent < 100))
-        {
-            _shownDropPercent = BatteryEvaluator.FindDropLevel(levels, percent)?.Percent ?? NoDropLevel;
-            _lastShown = null;
-        }
+        _previousPercent = percent;
 
-        if (level is not { Notifies: true })
+        if (decision.Level is not { Notifies: true } current || _shown.ContainsKey(current.Id))
         {
             return false;
         }
 
-        if (level.IsChargingLevel)
+        foreach (var level in levels)
         {
-            if (level.Percent <= _shownChargePercent)
+            if (level.IsChargingLevel == current.IsChargingLevel && GetDistance(level, percent) <= 0)
             {
-                return false;
+                _shown[level.Id] = (level.IsChargingLevel, level.Percent);
             }
-
-            _shownChargePercent = level.Percent;
-        }
-        else
-        {
-            if (level.Percent >= _shownDropPercent)
-            {
-                return false;
-            }
-
-            _shownDropPercent = level.Percent;
         }
 
-        // The user is changing the percentage of the level, and the battery did nothing.
-        var isEdited = _lastShown == (level, percent);
-        _lastShown = (level, percent);
-        return !isEdited;
+        return true;
+
+        bool HasLeft(BatteryLevel level, (bool, int) rule)
+        {
+            if (rule != (level.IsChargingLevel, level.Percent))
+            {
+                // The user changed the level. While the battery stays the same, they may still be moving
+                // the slider. After that, the level is like a new one if the battery was outside of it.
+                if (percent == _previousPercent)
+                {
+                    return false;
+                }
+
+                _shown[level.Id] = (level.IsChargingLevel, level.Percent);
+                return GetDistance(level, _previousPercent) > 0 || GetDistance(level, percent) > 0;
+            }
+
+            if (level.IsChargingLevel)
+            {
+                return GetDistance(level, percent) >= (isPlugged ? ClearlyBelowPercent : 1);
+            }
+
+            // The battery cannot get clearly above a level near 100%, so there a full battery is enough.
+            return GetDistance(level, percent) >= (decision.IsCharging ? 1 : ClearlyAbovePercent) ||
+                   (isPlugged && percent == 100 && level.Percent < 100);
+        }
     }
+
+    // How far the battery is outside of the level. Zero or less when it is inside.
+    private static int GetDistance(BatteryLevel level, int percent) =>
+        level.IsChargingLevel ? level.Percent - percent : percent - level.Percent;
 }

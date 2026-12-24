@@ -106,6 +106,65 @@ public sealed class NotificationGateTests
         Assert.Equal(30, Notify(30, Battery));
     }
 
+    [Fact]
+    public void Lowered_level_is_shown_when_the_battery_reaches_it()
+    {
+        Assert.Equal(20, Notify(15, Battery));
+        Assert.Null(Notify(19, Plugged, true));
+        _levels[1].Percent = 15;
+        Assert.Null(Notify(19, Plugged, true));
+        Assert.Null(Notify(17, Battery));
+        Assert.Equal(15, Notify(15, Battery));
+    }
+
+    [Fact]
+    public void Shown_level_can_be_changed_after_the_battery_moved_on()
+    {
+        Assert.Equal(20, Notify(20, Battery));
+        Assert.Null(Notify(18, Battery));
+        _levels[1].Percent = 19;
+        Assert.Null(Notify(18, Battery));
+        Assert.Null(Notify(17, Battery));
+
+        Assert.Equal(80, Notify(80, Plugged, true));
+        Assert.Null(Notify(85, Plugged, true));
+        _levels[2].Percent = 84;
+        Assert.Null(Notify(85, Plugged, true));
+        Assert.Null(Notify(86, Plugged, true));
+    }
+
+    [Fact]
+    public void Raised_level_is_not_shown_again_when_the_percentage_flickers()
+    {
+        Assert.Equal(20, Notify(20, Battery));
+        _levels[1].Percent = 22;
+        Assert.Null(Notify(21, Battery));
+        Assert.Null(Notify(23, Battery));
+        Assert.Null(Notify(22, Battery));
+    }
+
+    [Fact]
+    public void Level_with_a_changed_direction_is_shown_in_the_new_one()
+    {
+        var level = _levels[1];
+        level.Percent = 50;
+        Assert.Equal(50, Notify(45, Battery));
+        level.IsChargingLevel = true;
+        Assert.Null(Notify(45, Plugged, true));
+        Assert.Null(Notify(46, Plugged, true));
+        Assert.Equal(50, Notify(50, Plugged, true));
+    }
+
+    [Fact]
+    public void New_level_is_shown_in_place_of_a_shown_one()
+    {
+        Assert.Equal(20, Notify(20, Battery));
+        _levels.RemoveAt(1);
+        _levels.Add(new BatteryLevel { Id = "new", Percent = 50 });
+        Assert.Equal(50, Notify(18, Battery));
+        Assert.Null(Notify(17, Battery));
+    }
+
     [Theory]
     [InlineData(99, true)]
     [InlineData(100, false)] // A full battery does not leave this level.
