@@ -144,6 +144,30 @@ public sealed class NotificationGateTests
     }
 
     [Fact]
+    public void Level_moved_to_a_charge_limit_is_not_shown_again_by_top_ups()
+    {
+        _levels[2].Percent = 75;
+        Assert.Equal(75, Notify(75, Plugged, true));
+        Assert.Null(Notify(80, Plugged));
+        _levels[2].Percent = 80;
+        Assert.Null(Notify(80, Plugged));
+        Assert.Null(Notify(79, Plugged));
+        Assert.Null(Notify(80, Plugged, true));
+    }
+
+    [Fact]
+    public void Deleted_level_that_a_reset_brings_back_is_shown()
+    {
+        var low = _levels[1];
+        Assert.Equal(20, Notify(20, Battery));
+        _levels.Remove(low);
+        Assert.Null(Notify(60, Plugged, true));
+        Assert.Null(Notify(15, Battery));
+        _levels.Add(low);
+        Assert.Equal(20, Notify(15, Battery));
+    }
+
+    [Fact]
     public void Level_with_a_changed_direction_is_shown_in_the_new_one()
     {
         var level = _levels[1];

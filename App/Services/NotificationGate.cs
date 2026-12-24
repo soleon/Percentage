@@ -31,6 +31,15 @@ internal sealed class NotificationGate
             return false;
         }
 
+        // A reset brings deleted levels back with the same ID.
+        foreach (var id in _shown.Keys)
+        {
+            if (levels.All(level => level.Id != id))
+            {
+                _shown.Remove(id);
+            }
+        }
+
         foreach (var level in levels)
         {
             if (_shown.TryGetValue(level.Id, out var rule) && HasLeft(level, rule))
@@ -68,7 +77,10 @@ internal sealed class NotificationGate
                 }
 
                 _shown[level.Id] = (level.IsChargingLevel, level.Percent);
-                return GetDistance(level, _previousPercent) > 0 || GetDistance(level, percent) > 0;
+                if (GetDistance(level, _previousPercent) > 0)
+                {
+                    return true;
+                }
             }
 
             if (level.IsChargingLevel)
