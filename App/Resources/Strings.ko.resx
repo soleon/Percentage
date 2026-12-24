@@ -693,4 +693,10 @@
     <value>"{0}"을(를) 삭제하시겠습니까?</value>
         <comment>Text of the dialog that asks before a battery level is deleted. {0} = name of the level.</comment>
   </data>
+    <data name="Levels_Reset" xml:space="preserve">
+    <value>수준 초기화</value>
+    </data>
+    <data name="Levels_ResetDialogContent" xml:space="preserve">
+    <value>배터리 수준을 원래의 네 가지로 초기화하시겠습니까? 추가한 수준도 삭제됩니다. 공통 모양과 충전 중 모양도 초기화됩니다.</value>
+    </data>
 </root>

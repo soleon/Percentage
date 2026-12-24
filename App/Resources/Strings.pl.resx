@@ -693,4 +693,10 @@ Aby je ponownie włączyć, usuń zasady systemu ograniczające automatyczne uru
     <value>Czy na pewno chcesz usunąć „{0}”?</value>
         <comment>Text of the dialog that asks before a battery level is deleted. {0} = name of the level.</comment>
   </data>
+    <data name="Levels_Reset" xml:space="preserve">
+    <value>Zresetuj poziomy</value>
+    </data>
+    <data name="Levels_ResetDialogContent" xml:space="preserve">
+    <value>Czy na pewno chcesz przywrócić cztery oryginalne poziomy baterii? Spowoduje to też usunięcie dodanych przez Ciebie poziomów. Zresetowane zostaną też wygląd ogólny i wygląd podczas ładowania.</value>
+    </data>
 </root>

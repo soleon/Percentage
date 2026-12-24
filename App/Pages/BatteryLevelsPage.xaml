@@ -116,10 +116,17 @@
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
         </ItemsControl>
-        <ui:Button Appearance="Primary"
-                   Icon="{ui:SymbolIcon Add20}"
-                   Content="{loc:Localize Levels_Add}"
-                   Margin="0,8,0,0"
-                   Click="OnAddButtonClick" />
+        <DockPanel Margin="0,8,0,0"
+                   LastChildFill="False">
+            <ui:Button Appearance="Primary"
+                       Icon="{ui:SymbolIcon Add20}"
+                       Content="{loc:Localize Levels_Add}"
+                       Click="OnAddButtonClick" />
+            <ui:Button DockPanel.Dock="Right"
+                       Appearance="Caution"
+                       Icon="{ui:SymbolIcon ErrorCircle20}"
+                       Content="{loc:Localize Levels_Reset}"
+                       Click="OnResetButtonClick" />
+        </DockPanel>
     </StackPanel>
 </Page>

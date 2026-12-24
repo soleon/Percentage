@@ -693,4 +693,10 @@
     <value>هل أنت متأكد من رغبتك في حذف "{0}"؟</value>
         <comment>Text of the dialog that asks before a battery level is deleted. {0} = name of the level.</comment>
   </data>
+    <data name="Levels_Reset" xml:space="preserve">
+    <value>إعادة تعيين المستويات</value>
+    </data>
+    <data name="Levels_ResetDialogContent" xml:space="preserve">
+    <value>هل أنت متأكد من رغبتك في إعادة تعيين مستويات البطارية إلى المستويات الأربعة الأصلية؟ سيؤدي ذلك أيضًا إلى حذف المستويات التي أضفتها. ستتم أيضًا إعادة تعيين المظهر العام والمظهر أثناء الشحن.</value>
+    </data>
 </root>

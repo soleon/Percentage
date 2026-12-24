@@ -693,4 +693,10 @@ Um ihn wieder zu aktivieren, entfernen Sie alle Systemrichtlinien, die den autom
     <value>Möchten Sie „{0}“ wirklich löschen?</value>
         <comment>Text of the dialog that asks before a battery level is deleted. {0} = name of the level.</comment>
   </data>
+    <data name="Levels_Reset" xml:space="preserve">
+    <value>Akkustände zurücksetzen</value>
+    </data>
+    <data name="Levels_ResetDialogContent" xml:space="preserve">
+    <value>Möchten Sie die Akkustände wirklich auf die vier ursprünglichen zurücksetzen? Dabei werden auch die von Ihnen hinzugefügten Akkustände gelöscht. Die allgemeine Darstellung und die Darstellung beim Laden werden ebenfalls zurückgesetzt.</value>
+    </data>
 </root>

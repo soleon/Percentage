@@ -693,4 +693,10 @@ Pour le réactiver, supprimez les stratégies système qui restreignent le déma
     <value>Voulez-vous vraiment supprimer « {0} » ?</value>
         <comment>Text of the dialog that asks before a battery level is deleted. {0} = name of the level.</comment>
   </data>
+    <data name="Levels_Reset" xml:space="preserve">
+    <value>Réinitialiser les niveaux</value>
+    </data>
+    <data name="Levels_ResetDialogContent" xml:space="preserve">
+    <value>Voulez-vous vraiment rétablir les quatre niveaux de batterie d’origine ? Les niveaux que vous avez ajoutés seront également supprimés. L’apparence générale et l’apparence pendant la charge seront également réinitialisées.</value>
+    </data>
 </root>

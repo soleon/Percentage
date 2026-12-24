@@ -693,4 +693,10 @@
     <value>「{0}」を削除しますか?</value>
         <comment>Text of the dialog that asks before a battery level is deleted. {0} = name of the level.</comment>
   </data>
+    <data name="Levels_Reset" xml:space="preserve">
+    <value>レベルをリセット</value>
+    </data>
+    <data name="Levels_ResetDialogContent" xml:space="preserve">
+    <value>バッテリーレベルを元の4つにリセットしますか?追加したレベルも削除されます。共通の外観と充電中の外観もリセットされます。</value>
+    </data>
 </root>

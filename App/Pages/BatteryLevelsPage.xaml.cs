@@ -1,5 +1,7 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Windows;
+using Percentage.App.Extensions;
 using Percentage.App.Resources;
 using Percentage.App.Services;
 using Wpf.Ui.Controls;
@@ -11,12 +13,19 @@ namespace Percentage.App.Pages;
 /// <summary>Lets the user change the looks of the tray icon, and add, change and delete battery levels.</summary>
 public sealed partial class BatteryLevelsPage
 {
-    private readonly BatteryLevelSettings _settings = BatteryLevelSettings.Current;
+    private BatteryLevelSettings _settings;
     private BatteryLevel? _addedLevel;
 
     public BatteryLevelsPage()
     {
         InitializeComponent();
+        ShowSettings();
+    }
+
+    [MemberNotNull(nameof(_settings))]
+    private void ShowSettings()
+    {
+        _settings = BatteryLevelSettings.Current;
 
         // Only now, so that a level does not move away while the user changes its percentage.
         _settings.Sort();
@@ -51,11 +60,31 @@ public sealed partial class BatteryLevelsPage
             PrimaryButtonText = Strings.ErrorReport_Delete,
             PrimaryButtonAppearance = ControlAppearance.Caution,
             CloseButtonText = Strings.Settings_ResetDialogCancel
-        }.ShowDialogAsync();
+        }.ShowSoftwareRenderedAsync();
 
         if (result == MessageBoxResult.Primary)
         {
             _settings.Levels.Remove(level);
+        }
+    }
+
+#pragma warning disable VSTHRD100 // Click-event handler must return void; exceptions reach DispatcherUnhandledException.
+    private async void OnResetButtonClick(object sender, RoutedEventArgs e)
+#pragma warning restore VSTHRD100
+    {
+        var result = await new MessageBox
+        {
+            Title = Strings.Levels_Reset,
+            Content = Strings.Levels_ResetDialogContent,
+            PrimaryButtonText = Strings.Settings_ResetDialogReset,
+            PrimaryButtonAppearance = ControlAppearance.Caution,
+            CloseButtonText = Strings.Settings_ResetDialogCancel
+        }.ShowSoftwareRenderedAsync();
+
+        if (result == MessageBoxResult.Primary)
+        {
+            BatteryLevelSettings.Reset();
+            ShowSettings();
         }
     }
 }

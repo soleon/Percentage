@@ -693,4 +693,10 @@
     <value>确定要删除“{0}”吗？</value>
         <comment>Text of the dialog that asks before a battery level is deleted. {0} = name of the level.</comment>
   </data>
+    <data name="Levels_Reset" xml:space="preserve">
+    <value>重置级别</value>
+    </data>
+    <data name="Levels_ResetDialogContent" xml:space="preserve">
+    <value>确定要将电池电量级别重置为最初的四个吗？这也会删除您添加的级别。全局外观和充电时的外观也会重置。</value>
+    </data>
 </root>

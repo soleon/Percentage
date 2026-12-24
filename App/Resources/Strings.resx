@@ -693,4 +693,10 @@ To re-enable it, remove any system policies that restrict auto start, and go to 
     <value>Are you sure you want to delete “{0}”?</value>
         <comment>Text of the dialog that asks before a battery level is deleted. {0} = name of the level.</comment>
   </data>
+    <data name="Levels_Reset" xml:space="preserve">
+    <value>Reset levels</value>
+    </data>
+    <data name="Levels_ResetDialogContent" xml:space="preserve">
+    <value>Are you sure you want to reset the battery levels to the four original ones? This also deletes the levels that you added. The global look and the look while charging are reset too.</value>
+    </data>
 </root>

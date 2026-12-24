@@ -693,4 +693,10 @@ Para reativá-lo, remova as políticas do sistema que restringem o início autom
     <value>Tem certeza de que deseja excluir "{0}"?</value>
         <comment>Text of the dialog that asks before a battery level is deleted. {0} = name of the level.</comment>
   </data>
+    <data name="Levels_Reset" xml:space="preserve">
+    <value>Redefinir níveis</value>
+    </data>
+    <data name="Levels_ResetDialogContent" xml:space="preserve">
+    <value>Tem certeza de que deseja redefinir os níveis de bateria para os quatro originais? Os níveis que você adicionou também serão excluídos. A aparência geral e a aparência durante o carregamento também serão redefinidas.</value>
+    </data>
 </root>

@@ -693,4 +693,10 @@ Para volver a activarlo, elimina las directivas del sistema que restringen el in
     <value>¿Seguro que quieres eliminar «{0}»?</value>
         <comment>Text of the dialog that asks before a battery level is deleted. {0} = name of the level.</comment>
   </data>
+    <data name="Levels_Reset" xml:space="preserve">
+    <value>Restablecer niveles</value>
+    </data>
+    <data name="Levels_ResetDialogContent" xml:space="preserve">
+    <value>¿Seguro que quieres restablecer los niveles de batería a los cuatro originales? También se eliminarán los niveles que has añadido. También se restablecerán el aspecto general y el aspecto durante la carga.</value>
+    </data>
 </root>

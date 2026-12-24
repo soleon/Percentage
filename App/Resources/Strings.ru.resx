@@ -693,4 +693,10 @@
     <value>Действительно удалить «{0}»?</value>
         <comment>Text of the dialog that asks before a battery level is deleted. {0} = name of the level.</comment>
   </data>
+    <data name="Levels_Reset" xml:space="preserve">
+    <value>Сбросить уровни</value>
+    </data>
+    <data name="Levels_ResetDialogContent" xml:space="preserve">
+    <value>Действительно вернуть четыре исходных уровня заряда? Добавленные вами уровни также будут удалены. Общий вид и вид во время зарядки тоже будут сброшены.</value>
+    </data>
 </root>

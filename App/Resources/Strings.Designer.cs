@@ -650,6 +650,24 @@ namespace Percentage.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Reset levels.
+        /// </summary>
+        public static string Levels_Reset {
+            get {
+                return ResourceManager.GetString("Levels_Reset", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Are you sure you want to reset the battery levels to the four original ones? This also deletes the levels that you added. The global look and the look while charging are reset too..
+        /// </summary>
+        public static string Levels_ResetDialogContent {
+            get {
+                return ResourceManager.GetString("Levels_ResetDialogContent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Use global look.
         /// </summary>
         public static string Levels_UseGlobal {

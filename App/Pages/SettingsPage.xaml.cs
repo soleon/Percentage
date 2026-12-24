@@ -44,21 +44,21 @@ public partial class SettingsPage
                     {
                         Title = Strings.Settings_AutoStartDisabledDialogTitle,
                         Content = Strings.Settings_AutoStartDisabledDialogContent
-                    }.ShowDialogAsync();
+                    }.ShowSoftwareRenderedAsync();
                     break;
                 case StartupTaskState.DisabledByUser:
                     await new MessageBox
                     {
                         Title = Strings.Settings_AutoStartDisabledByUserDialogTitle,
                         Content = Strings.Settings_AutoStartDisabledByUserDialogContent
-                    }.ShowDialogAsync();
+                    }.ShowSoftwareRenderedAsync();
                     break;
                 case StartupTaskState.DisabledByPolicy:
                     await new MessageBox
                     {
                         Title = Strings.Settings_AutoStartDisabledByPolicyDialogTitle,
                         Content = Strings.Settings_AutoStartDisabledByPolicyDialogContent
-                    }.ShowDialogAsync();
+                    }.ShowSoftwareRenderedAsync();
                     break;
             }
         }
@@ -119,7 +119,7 @@ public partial class SettingsPage
             PrimaryButtonText = Strings.Settings_ResetDialogReset,
             PrimaryButtonAppearance = ControlAppearance.Caution,
             CloseButtonText = Strings.Settings_ResetDialogCancel
-        }.ShowDialogAsync();
+        }.ShowSoftwareRenderedAsync();
 
         if (result != MessageBoxResult.Primary)
         {

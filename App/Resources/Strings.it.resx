@@ -693,4 +693,10 @@ Per riattivarlo, rimuovi eventuali criteri di sistema che limitano l'avvio autom
     <value>Sei sicuro di voler eliminare "{0}"?</value>
         <comment>Text of the dialog that asks before a battery level is deleted. {0} = name of the level.</comment>
   </data>
+    <data name="Levels_Reset" xml:space="preserve">
+    <value>Reimposta livelli</value>
+    </data>
+    <data name="Levels_ResetDialogContent" xml:space="preserve">
+    <value>Sei sicuro di voler ripristinare i quattro livelli di batteria originali? Verranno eliminati anche i livelli che hai aggiunto. Verranno reimpostati anche l'aspetto generale e l'aspetto durante la ricarica.</value>
+    </data>
 </root>

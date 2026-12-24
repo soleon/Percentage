@@ -78,7 +78,7 @@ public partial class NotifyIconWindow
                 SecondaryButtonAppearance = ControlAppearance.Caution,
                 SecondaryButtonText = Strings.Shutdown_DialogAlwaysYes,
                 CloseButtonText = Strings.Shutdown_DialogNo
-            }.ShowDialogAsync().ConfigureAwait(false);
+            }.ShowSoftwareRenderedAsync().ConfigureAwait(false);
 
             switch (result)
             {
