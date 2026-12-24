@@ -33,6 +33,8 @@ public sealed class ErrorReporterTests
         Assert.Equal("System.FormatException: first\r\n\r\nSystem.TimeoutException: second",
             GetError(new AggregateException(first, second)));
         Assert.StartsWith("System.AggregateException: ", GetError(new AggregateException()));
+        // The service needs the code locations.
+        Assert.Contains("\r\n   at ", GetError(new AggregateException(Assert.Throws<FormatException>(() => Convert.FromHexString("x")))));
 
         static string GetError(Exception error) => ErrorReporter.CreateReport(error).Error;
     }
