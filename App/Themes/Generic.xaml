@@ -31,7 +31,10 @@
         <Setter Property="ItemTemplate">
             <Setter.Value>
                 <DataTemplate>
-                    <ui:CardControl Icon="{Binding Value.SymbolIcon}"
+                    <!-- Without an explicit style the first row gets none: at startup, the first lookup of an
+                         implicit CardControl style fails. -->
+                    <ui:CardControl Style="{DynamicResource {x:Type ui:CardControl}}"
+                                    Icon="{Binding Value.SymbolIcon}"
                                     Header="{Binding Key}">
                         <ui:TextBlock Text="{Binding Value.Value}" />
                     </ui:CardControl>
