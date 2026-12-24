@@ -33,7 +33,7 @@ Breaking changes outside this contract (internal types, private helpers, refacto
 - Always use the latest stable version of every NuGet package, .NET runtime, WPF platform, SDK, and tool.
 - When a technology has an LTS release track and the latest stable release is not on that track, target the latest LTS release instead. The current targets are `net10.0-windows10.0.26100.0` (latest LTS .NET) for both `App/App.csproj` and `Tests/App.Tests/App.Tests.csproj`.
 - Single-target the chosen runtime. Do not multi-target older versions, add compatibility target frameworks, or add package-validation baselines.
-- When a newer stable (or newer LTS, where applicable) release of any dependency or platform is available, updating to it is the default expectation, not an opt-in. Confirm builds for all four configured platforms (`AnyCPU`, `x64`, `ARM64`, `x86`) and that the MSIX package still produces.
+- When a newer stable (or newer LTS, where applicable) release of any dependency or platform is available, updating to it is the default expectation, not an opt-in. Confirm builds for all three configured platforms (`AnyCPU`, `x64`, `ARM64`) and that the MSIX package still produces.
 - Avoid adding dependencies unless they clearly improve correctness, performance, maintainability, testability, or platform support.
 - Do not introduce large dependencies for small utilities. App download size is user-visible.
 - When a dependency cannot be updated to the latest stable (or latest LTS) version, document the technical reason blocking the update.
@@ -104,7 +104,7 @@ Do not prefix review findings with bracketed severity labels such as `[P0]`, `[P
 
 Before claiming work is complete, agents must verify or explicitly state why they could not verify:
 
-- `App/App.csproj` builds for `AnyCPU`, and additionally for `x64`, `ARM64`, and `x86` when the change touches platform-conditional code or native interop
+- `App/App.csproj` builds for `AnyCPU`, and additionally for `x64` and `ARM64` when the change touches platform-conditional code or native interop
 - `Pack/Pack.wapproj` still produces an MSIX package when the change touches the manifest, packaging, identifiers, capabilities, asset variants, or platform configuration
 - analyzers and nullable warnings (treated as errors) pass
 - the latest stable (or latest LTS, where an LTS track exists) versions of dependencies, runtimes, SDKs, and language features are in use
