@@ -276,7 +276,7 @@
         <comment>Snackbar message after an error report was sent.</comment>
   </data>
     <data name="ErrorReport_SendFailure" xml:space="preserve">
-    <value>보고서를 보낼 수 없습니다. 인터넷 연결을 확인하고 다시 시도하세요.</value>
+    <value>보고서를 보낼 수 없습니다. 인터넷 연결을 확인하거나 나중에 다시 시도하세요.</value>
         <comment>Shown when an error report could not be sent, in a snackbar or in a MessageBox with Retry and Cancel buttons.</comment>
   </data>
     <data name="ErrorReport_SendAll" xml:space="preserve">

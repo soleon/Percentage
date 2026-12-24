@@ -114,7 +114,7 @@ namespace Percentage.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The report could not be sent. Check your internet connection and try again.
+        ///   Looks up a localized string similar to The report could not be sent. Check your internet connection or try again later.
         /// </summary>
         public static string ErrorReport_SendFailure {
             get {

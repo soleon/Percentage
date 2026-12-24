@@ -276,7 +276,7 @@ Bitte schließen Sie laufende Anwendungen oder Hintergrunddienste, um Speicher f
         <comment>Snackbar message after an error report was sent.</comment>
   </data>
     <data name="ErrorReport_SendFailure" xml:space="preserve">
-    <value>Der Bericht konnte nicht gesendet werden. Überprüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.</value>
+    <value>Der Bericht konnte nicht gesendet werden. Überprüfen Sie Ihre Internetverbindung oder versuchen Sie es später erneut.</value>
         <comment>Shown when an error report could not be sent, in a snackbar or in a MessageBox with Retry and Cancel buttons.</comment>
   </data>
     <data name="ErrorReport_SendAll" xml:space="preserve">

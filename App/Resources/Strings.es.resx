@@ -276,7 +276,7 @@ Considere cerrar algunas aplicaciones o servicios en segundo plano para liberar 
         <comment>Snackbar message after an error report was sent.</comment>
   </data>
     <data name="ErrorReport_SendFailure" xml:space="preserve">
-    <value>No se pudo enviar el informe. Comprueba tu conexión a Internet e inténtalo de nuevo.</value>
+    <value>No se pudo enviar el informe. Comprueba tu conexión a Internet o inténtalo de nuevo más tarde.</value>
         <comment>Shown when an error report could not be sent, in a snackbar or in a MessageBox with Retry and Cancel buttons.</comment>
   </data>
     <data name="ErrorReport_SendAll" xml:space="preserve">

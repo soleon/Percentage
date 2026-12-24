@@ -276,7 +276,7 @@ Rozważ zamknięcie uruchomionych aplikacji lub usług w tle, aby zwolnić pami�
         <comment>Snackbar message after an error report was sent.</comment>
   </data>
     <data name="ErrorReport_SendFailure" xml:space="preserve">
-    <value>Nie udało się wysłać raportu. Sprawdź połączenie z Internetem i spróbuj ponownie.</value>
+    <value>Nie udało się wysłać raportu. Sprawdź połączenie z Internetem lub spróbuj ponownie później.</value>
         <comment>Shown when an error report could not be sent, in a snackbar or in a MessageBox with Retry and Cancel buttons.</comment>
   </data>
     <data name="ErrorReport_SendAll" xml:space="preserve">

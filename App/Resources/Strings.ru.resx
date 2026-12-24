@@ -276,7 +276,7 @@
         <comment>Snackbar message after an error report was sent.</comment>
   </data>
     <data name="ErrorReport_SendFailure" xml:space="preserve">
-    <value>Не удалось отправить отчёт. Проверьте подключение к Интернету и повторите попытку.</value>
+    <value>Не удалось отправить отчёт. Проверьте подключение к Интернету или повторите попытку позже.</value>
         <comment>Shown when an error report could not be sent, in a snackbar or in a MessageBox with Retry and Cancel buttons.</comment>
   </data>
     <data name="ErrorReport_SendAll" xml:space="preserve">

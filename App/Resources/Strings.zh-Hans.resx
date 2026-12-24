@@ -276,7 +276,7 @@
         <comment>Snackbar message after an error report was sent.</comment>
   </data>
     <data name="ErrorReport_SendFailure" xml:space="preserve">
-    <value>无法发送报告。请检查您的网络连接，然后重试。</value>
+    <value>无法发送报告。请检查您的网络连接，或稍后重试。</value>
         <comment>Shown when an error report could not be sent, in a snackbar or in a MessageBox with Retry and Cancel buttons.</comment>
   </data>
     <data name="ErrorReport_SendAll" xml:space="preserve">

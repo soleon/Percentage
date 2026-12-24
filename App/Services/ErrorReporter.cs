@@ -6,7 +6,6 @@ using System.Net.Http.Json;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
-using Windows.Storage;
 using Percentage.App.Extensions;
 using Percentage.App.Resources;
 using static Percentage.App.Properties.Settings;
@@ -38,12 +37,9 @@ internal static partial class ErrorReporter
 
     /// <summary>The reports that wait for the user.</summary>
     internal static ErrorReportStore Store { get; } = new(Path.Combine(
-        // Windows removes the package's own folder when the user uninstalls the Store app.
-        PackageExtensions.IsPackaged
-            ? ApplicationData.Current.LocalFolder.Path
-            : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                "Soleon_Innovation"),
-        "ErrorReports"));
+        // Windows redirects this folder for the Store app, and removes it when the user uninstalls the app.
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+        "Soleon_Innovation", "ErrorReports"));
 
     /// <summary>Whether the user turned on automatic reports.</summary>
     internal static bool IsAutomatic
