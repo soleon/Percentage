@@ -8,34 +8,33 @@
             <ResourceDictionary.MergedDictionaries>
                 <ui:ThemesDictionary />
                 <ui:ControlsDictionary />
-                <ResourceDictionary>
-                    <Style TargetType="ui:CardControl"
-                           BasedOn="{StaticResource {x:Type ui:CardControl}}">
-                        <Setter Property="Margin"
-                                Value="0,0,0,5" />
-                    </Style>
-                    <Style TargetType="ui:CardExpander"
-                           BasedOn="{StaticResource {x:Type ui:CardExpander}}">
-                        <Setter Property="Margin"
-                                Value="0,0,0,5" />
-                    </Style>
-                    <Style TargetType="TextBlock"
-                           BasedOn="{StaticResource {x:Type TextBlock}}">
-                        <Setter Property="VerticalAlignment"
-                                Value="Center" />
-                    </Style>
-                    <Style TargetType="ui:TextBlock">
-                        <Setter Property="VerticalAlignment"
-                                Value="Center" />
-                        <!-- Not Appearance="Secondary": WPF-UI looks up its brush only once, so the text would keep
-                             the colour of the old theme when Windows switches between light and dark. -->
-                        <Setter Property="Foreground"
-                                Value="{DynamicResource TextFillColorSecondaryBrush}" />
-                        <Setter Property="TextWrapping"
-                                Value="WrapWithOverflow" />
-                    </Style>
-                </ResourceDictionary>
             </ResourceDictionary.MergedDictionaries>
+            <!-- Keep these styles here, not in a nested dictionary: the XAML compiler then adds an empty
+                 entry for a style that is based on its own type, and the first lookup finds nothing. -->
+            <Style TargetType="ui:CardControl"
+                   BasedOn="{StaticResource DefaultUiCardControlStyle}">
+                <Setter Property="Margin"
+                        Value="0,0,0,5" />
+            </Style>
+            <Style TargetType="ui:CardExpander"
+                   BasedOn="{StaticResource DefaultUiCardExpanderStyle}">
+                <Setter Property="Margin"
+                        Value="0,0,0,5" />
+            </Style>
+            <Style TargetType="TextBlock">
+                <Setter Property="VerticalAlignment"
+                        Value="Center" />
+            </Style>
+            <Style TargetType="ui:TextBlock">
+                <Setter Property="VerticalAlignment"
+                        Value="Center" />
+                <!-- Not Appearance="Secondary": WPF-UI looks up its brush only once, so the text would keep
+                     the colour of the old theme when Windows switches between light and dark. -->
+                <Setter Property="Foreground"
+                        Value="{DynamicResource TextFillColorSecondaryBrush}" />
+                <Setter Property="TextWrapping"
+                        Value="WrapWithOverflow" />
+            </Style>
         </ResourceDictionary>
     </Application.Resources>
 </Application>
