@@ -15,7 +15,10 @@ This app requires Windows 11.
 1. Install it from [Microsoft Store](https://apps.microsoft.com/detail/9PCKT2B7DZMW) or search the store for "Battery
    Percentage Icon" if you prefer an effortless always up-to-date app experience.
 2. Manually download it from the [Releases](https://github.com/soleon/Percentage/releases) page if you prefer a portable
-   self-contained single exe file.
+   single exe file.
+    * Choose `Percentage.App.x64.exe` for Intel and AMD PCs, or `Percentage.App.arm64.exe` for Windows on Arm PCs.
+    * It needs the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) for the same processor
+      type (x64 or Arm64).
     * Note that to use the in-app auto start setting, you need to run the app as a Microsoft Store app.
     * Otherwise, you need to manually create a shortcut of the app in your start menu startup folder located at:
       `C:\Users\<user name>\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup`.
