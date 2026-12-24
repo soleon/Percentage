@@ -24,6 +24,19 @@ public sealed class ErrorReporterTests
     public void CreateReport_includes_the_type_of_an_object_that_is_not_an_exception() =>
         Assert.Equal("Error type: System.String\r\nfailure", ErrorReporter.CreateReport("failure").Error);
 
+    [Fact]
+    public void CreateReport_reports_the_errors_inside_an_aggregate_exception()
+    {
+        var (first, second) = (new FormatException("first"), new TimeoutException("second"));
+
+        Assert.Equal("System.FormatException: first", GetError(new AggregateException(new AggregateException(first))));
+        Assert.Equal("System.FormatException: first\r\n\r\nSystem.TimeoutException: second",
+            GetError(new AggregateException(first, second)));
+        Assert.StartsWith("System.AggregateException: ", GetError(new AggregateException()));
+
+        static string GetError(Exception error) => ErrorReporter.CreateReport(error).Error;
+    }
+
     [Theory]
     [InlineData(@"Access to the path 'C:\App\1ra2wdhl.tmp' is denied.", @"Access to the path 'C:\App\*.tmp' is denied.")]
     [InlineData(@"C:\App\0fz3kq1x.newcfg : not enough space", @"C:\App\*.newcfg : not enough space")]

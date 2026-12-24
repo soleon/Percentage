@@ -129,7 +129,7 @@ public partial class App
 
         var version = VersionExtensions.GetAppVersion();
 
-        if (exception is OutOfMemoryException)
+        if (exception is OutOfMemoryException or AggregateException { InnerException: OutOfMemoryException })
         {
             MessageBox.Show(
                 string.Format(CultureInfo.CurrentCulture, Strings.App_OutOfMemoryBody, version),

@@ -137,9 +137,14 @@ internal static partial class ErrorReporter
 
     internal static ErrorReport CreateReport(object error)
     {
-        var text = error is Exception exception
-            ? exception.ToString()
-            : $"Error type: {error.GetType().FullName}\r\n{error}";
+        var text = error switch
+        {
+            // Only a wrapper, for example around the error of a background task: report the real errors in it.
+            AggregateException aggregate when aggregate.Flatten().InnerExceptions is { Count: > 0 } errors =>
+                string.Join("\r\n\r\n", errors),
+            Exception exception => exception.ToString(),
+            _ => $"Error type: {error.GetType().FullName}\r\n{error}"
+        };
         text = RemoveUserName(text, Environment.GetFolderPath(Environment.SpecialFolder.UserProfile));
         // .NET saves the settings through a file with a random name. Without that name, the same error has
         // the same text every time.
