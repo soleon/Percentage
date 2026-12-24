@@ -2,33 +2,62 @@
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
-      xmlns:loc="clr-namespace:Percentage.App.Localization"
-      DataContext="{Binding RelativeSource={RelativeSource Self}}">
+      xmlns:loc="clr-namespace:Percentage.App.Localization">
     <StackPanel>
+        <ui:TextBlock Text="{loc:Localize ErrorReport_Empty}"
+                      x:Name="EmptyTextBlock"
+                      x:FieldModifier="private" />
         <ui:InfoBar Title="{loc:Localize About_ErrorTitle}"
                     Message="{loc:Localize ErrorReport_Description}"
                     Severity="Warning"
                     IsClosable="False"
                     IsOpen="True"
-                    Margin="0,0,0,12" />
-        <WrapPanel>
-            <ui:Button Appearance="Primary"
-                       Icon="{ui:SymbolIcon Send20}"
-                       Content="{loc:Localize ErrorReport_Send}"
-                       Margin="0,0,8,8"
-                       Click="OnSendButtonClick" />
-            <ui:Button Content="{loc:Localize ErrorReport_Show}"
-                       Margin="0,0,0,8"
-                       Click="OnShowButtonClick" />
-        </WrapPanel>
-        <TextBox Text="{Binding Report, Mode=OneWay}"
-                 IsReadOnly="True"
-                 TextWrapping="Wrap"
-                 TextAlignment="Left"
-                 Margin="0,4,0,0"
-                 AutomationProperties.Name="{loc:Localize Nav_ErrorReport}"
-                 Visibility="Collapsed"
-                 x:Name="ReportTextBox"
-                 x:FieldModifier="private" />
+                    Margin="0,0,0,12"
+                    x:Name="ErrorInfoBar"
+                    x:FieldModifier="private" />
+        <ui:Button Appearance="Primary"
+                   Icon="{ui:SymbolIcon Send20}"
+                   Content="{loc:Localize ErrorReport_SendAll}"
+                   Margin="0,0,0,12"
+                   Click="OnSendAllButtonClick"
+                   x:Name="SendAllButton"
+                   x:FieldModifier="private" />
+        <ItemsControl Focusable="False"
+                      x:Name="ReportList"
+                      x:FieldModifier="private">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <ui:Card Margin="0,0,0,8">
+                        <StackPanel>
+                            <ui:TextBlock FontTypography="BodyStrong"
+                                          Text="{Binding Title, Mode=OneTime}"
+                                          TextTrimming="CharacterEllipsis" />
+                            <ui:TextBlock Text="{Binding TimeText, Mode=OneTime}" />
+                            <WrapPanel Margin="0,12,0,0">
+                                <ui:Button Icon="{ui:SymbolIcon Send20}"
+                                           Content="{loc:Localize ErrorReport_Send}"
+                                           Margin="0,0,8,4"
+                                           Click="OnSendButtonClick" />
+                                <ui:Button Content="{loc:Localize ErrorReport_Show}"
+                                           Margin="0,0,8,4"
+                                           Tag="{Binding ElementName=ReportTextBox}"
+                                           Click="OnShowButtonClick" />
+                                <ui:Button Content="{loc:Localize ErrorReport_Delete}"
+                                           Margin="0,0,0,4"
+                                           Click="OnDeleteButtonClick" />
+                            </WrapPanel>
+                            <TextBox Text="{Binding Report, Mode=OneTime}"
+                                     IsReadOnly="True"
+                                     TextWrapping="Wrap"
+                                     TextAlignment="Left"
+                                     Margin="0,8,0,0"
+                                     AutomationProperties.Name="{loc:Localize Nav_ErrorReport}"
+                                     Visibility="Collapsed"
+                                     x:Name="ReportTextBox" />
+                        </StackPanel>
+                    </ui:Card>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
     </StackPanel>
 </Page>

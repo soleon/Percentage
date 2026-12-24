@@ -268,12 +268,36 @@
         <comment>Button on the error report page that sends the report to the developer.</comment>
   </data>
     <data name="ErrorReport_SendSuccess" xml:space="preserve">
-    <value>レポートを送信しました。ありがとうございます。</value>
+    <value>送信しました。ありがとうございます。</value>
         <comment>Snackbar message after an error report was sent.</comment>
   </data>
     <data name="ErrorReport_SendFailure" xml:space="preserve">
     <value>レポートを送信できませんでした。インターネット接続を確認して、もう一度お試しください。</value>
         <comment>Shown when an error report could not be sent, in a snackbar or in a MessageBox with Retry and Cancel buttons.</comment>
+  </data>
+    <data name="ErrorReport_SendAll" xml:space="preserve">
+    <value>すべて送信</value>
+        <comment>Button on the error report page and in notifications that sends all unsent reports.</comment>
+  </data>
+    <data name="ErrorReport_AlwaysSend" xml:space="preserve">
+    <value>常に送信</value>
+        <comment>Button in notifications that turns on Settings_SendErrorReports. Keep it short.</comment>
+  </data>
+    <data name="ErrorReport_Delete" xml:space="preserve">
+    <value>削除</value>
+        <comment>Button on the error report page that deletes a report without sending it.</comment>
+  </data>
+    <data name="ErrorReport_Empty" xml:space="preserve">
+    <value>未送信のエラー レポートはありません。</value>
+        <comment>Shown on the error report page when all reports were sent or deleted.</comment>
+  </data>
+    <data name="ErrorReport_ReminderTitle" xml:space="preserve">
+    <value>未送信のエラー レポート: {0}</value>
+        <comment>Title of the notification about unsent reports. {0} = the number of reports.</comment>
+  </data>
+    <data name="ErrorReport_NotificationBody" xml:space="preserve">
+    <value>アプリの改善のため、エラーの報告にご協力ください。今後は自動的に送信することもできます。</value>
+        <comment>Text of the notifications about an error and about unsent reports.</comment>
   </data>
     <data name="Copy_Tooltip" xml:space="preserve">
     <value>クリップボードにコピー</value>

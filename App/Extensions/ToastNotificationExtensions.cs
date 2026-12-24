@@ -13,6 +13,10 @@ internal static class ToastNotificationExtensions
 {
     private const string ActionArgumentKey = "action";
     private const string NotificationTypeArgumentKey = "notificationType";
+    private const string ReportIdArgumentKey = "reportId";
+
+    // Windows shows one notification per tag, so a new one replaces the last.
+    private const string ErrorReportTag = "errorReports";
 
     /// <summary>
     ///     Shows a toast for the given <paramref name="notificationType" /> with View-Details and
@@ -51,6 +55,66 @@ internal static class ToastNotificationExtensions
         }
     }
 
+    /// <summary>
+    ///     Asks the user to send error reports, or to turn on automatic reports. A click outside the buttons
+    ///     opens the error report page.
+    /// </summary>
+    /// <param name="title">Toast first line.</param>
+    /// <param name="reportId">The report that "Send report" sends, or <c>null</c> for no such button.</param>
+    /// <param name="count">The number of unsent reports; "Send all" needs more than one.</param>
+    internal static void ShowErrorReportToast(string title, string? reportId, int count)
+    {
+        var toast = new ToastContentBuilder()
+            .AddArgument(ActionArgumentKey, Action.ViewErrorReports)
+            .AddText(title)
+            .AddText(Strings.ErrorReport_NotificationBody);
+        if (reportId is not null)
+        {
+            toast.AddButton(new ToastButton().SetContent(Strings.ErrorReport_Send)
+                .AddArgument(ActionArgumentKey, Action.SendErrorReport)
+                .AddArgument(ReportIdArgumentKey, reportId));
+        }
+
+        if (count > 1)
+        {
+            toast.AddButton(new ToastButton().SetContent(Strings.ErrorReport_SendAll)
+                .AddArgument(ActionArgumentKey, Action.SendAllErrorReports));
+        }
+
+        ShowErrorReportToast(toast.AddButton(new ToastButton().SetContent(Strings.ErrorReport_AlwaysSend)
+            .AddArgument(ActionArgumentKey, Action.AlwaysSendErrorReports)));
+    }
+
+    /// <summary>Shows whether the reports were sent after a click on a notification button.</summary>
+    internal static void ShowErrorReportResultToast(bool isSent) => ShowErrorReportToast(new ToastContentBuilder()
+        .AddArgument(ActionArgumentKey, Action.ViewErrorReports)
+        .AddText(isSent ? Strings.ErrorReport_SendSuccess : Strings.ErrorReport_SendFailure));
+
+    /// <summary>Removes the error report notification from the screen and the notification centre.</summary>
+    internal static void RemoveErrorReportToast()
+    {
+        try
+        {
+            ToastNotificationManagerCompat.History.Remove(ErrorReportTag);
+        }
+        catch (COMException)
+        {
+            // There is no notification to remove when Windows cannot show any.
+        }
+    }
+
+    private static void ShowErrorReportToast(ToastContentBuilder builder)
+    {
+        try
+        {
+            builder.Show(toast => toast.Tag = ErrorReportTag);
+        }
+        catch (COMException e)
+        {
+            App.SetAppError(e);
+        }
+    }
+
     extension(ToastArguments arguments)
     {
         /// <summary>Pulls the <see cref="Action" /> argument off a clicked toast.</summary>
@@ -59,6 +123,10 @@ internal static class ToastNotificationExtensions
         /// <summary>Pulls the <see cref="NotificationType" /> argument off a clicked toast.</summary>
         internal bool TryGetNotificationTypeArgument(out NotificationType notificationType) =>
             arguments.TryGetValue(NotificationTypeArgumentKey, out notificationType);
+
+        /// <summary>Pulls the ID of an error report off a clicked toast.</summary>
+        internal bool TryGetReportIdArgument(out string reportId) =>
+            arguments.TryGetValue(ReportIdArgumentKey, out reportId);
     }
 
     /// <summary>Action argument carried on a toast button click.</summary>
@@ -68,7 +136,19 @@ internal static class ToastNotificationExtensions
         ViewDetails = 0,
 
         /// <summary>Disable the battery notification that produced this toast.</summary>
-        DisableBatteryNotification
+        DisableBatteryNotification,
+
+        /// <summary>Open the error report page.</summary>
+        ViewErrorReports,
+
+        /// <summary>Send the error report that produced this toast.</summary>
+        SendErrorReport,
+
+        /// <summary>Send all unsent error reports.</summary>
+        SendAllErrorReports,
+
+        /// <summary>Turn on automatic error reports, which also sends all unsent ones.</summary>
+        AlwaysSendErrorReports
     }
 
     /// <summary>Which battery notification produced a toast, used by the Disable button.</summary>

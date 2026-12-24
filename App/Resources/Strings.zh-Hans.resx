@@ -268,12 +268,36 @@
         <comment>Button on the error report page that sends the report to the developer.</comment>
   </data>
     <data name="ErrorReport_SendSuccess" xml:space="preserve">
-    <value>报告已发送。谢谢！</value>
+    <value>已发送。谢谢！</value>
         <comment>Snackbar message after an error report was sent.</comment>
   </data>
     <data name="ErrorReport_SendFailure" xml:space="preserve">
     <value>无法发送报告。请检查您的网络连接，然后重试。</value>
         <comment>Shown when an error report could not be sent, in a snackbar or in a MessageBox with Retry and Cancel buttons.</comment>
+  </data>
+    <data name="ErrorReport_SendAll" xml:space="preserve">
+    <value>全部发送</value>
+        <comment>Button on the error report page and in notifications that sends all unsent reports.</comment>
+  </data>
+    <data name="ErrorReport_AlwaysSend" xml:space="preserve">
+    <value>始终发送</value>
+        <comment>Button in notifications that turns on Settings_SendErrorReports. Keep it short.</comment>
+  </data>
+    <data name="ErrorReport_Delete" xml:space="preserve">
+    <value>删除</value>
+        <comment>Button on the error report page that deletes a report without sending it.</comment>
+  </data>
+    <data name="ErrorReport_Empty" xml:space="preserve">
+    <value>没有未发送的错误报告。</value>
+        <comment>Shown on the error report page when all reports were sent or deleted.</comment>
+  </data>
+    <data name="ErrorReport_ReminderTitle" xml:space="preserve">
+    <value>未发送的错误报告：{0}</value>
+        <comment>Title of the notification about unsent reports. {0} = the number of reports.</comment>
+  </data>
+    <data name="ErrorReport_NotificationBody" xml:space="preserve">
+    <value>请报告错误，帮助改进应用。您也可以让应用今后自动发送报告。</value>
+        <comment>Text of the notifications about an error and about unsent reports.</comment>
   </data>
     <data name="Copy_Tooltip" xml:space="preserve">
     <value>复制到剪贴板</value>

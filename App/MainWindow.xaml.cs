@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
+using Percentage.App.Services;
 using Wpf.Ui;
 using Wpf.Ui.Appearance;
 
@@ -13,18 +14,15 @@ public sealed partial class MainWindow
         InitializeComponent();
         SnackbarService.SetSnackbarPresenter(SnackbarPresenter);
 
-        App.AppErrorSet += OnAppErrorSet;
-        if (App.GetAppError() is { } error)
-        {
-            OnAppErrorSet(error);
-        }
+        ErrorReporter.Store.Changed += OnErrorReportsChanged;
+        OnErrorReportsChanged();
 
         // SystemThemeWatcher keeps every watched window in a static list until UnWatch; the
         // window still has its handle during Closing. UnWatch throws for a window that never
         // loaded, which the Loaded-time Watch hook would not have registered anyway.
         Closing += (_, _) =>
         {
-            App.AppErrorSet -= OnAppErrorSet;
+            ErrorReporter.Store.Changed -= OnErrorReportsChanged;
             if (IsLoaded)
             {
                 SystemThemeWatcher.UnWatch(this);
@@ -39,9 +37,9 @@ public sealed partial class MainWindow
     /// </summary>
     internal ISnackbarService SnackbarService { get; } = new SnackbarService();
 
-    // Errors can come from any thread.
-    private void OnAppErrorSet(Exception error) =>
-        _ = Dispatcher.InvokeAsync(() => ErrorReportItem.Visibility = Visibility.Visible);
+    private void OnErrorReportsChanged() => _ = Dispatcher.InvokeAsync(() =>
+        ErrorReportItem.Visibility =
+            ErrorReporter.Store.Reports.Count > 0 ? Visibility.Visible : Visibility.Collapsed);
 
     internal void NavigateToPage<T>() where T : Page => NavigationView.Navigate(typeof(T));
 }

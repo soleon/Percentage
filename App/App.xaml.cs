@@ -47,7 +47,6 @@ public partial class App
     internal const int DefaultTrayIconFontSize = 15;
     internal const bool DefaultTrayIconFontUnderline = false;
     internal const string Id = "f05f920a-c997-4817-84bd-c54d87e40625";
-    private static Exception? _appError;
     internal static readonly FontFamily DefaultTrayIconFontFamily = new("Microsoft Sans Serif");
 
     private readonly Mutex _appMutex;
@@ -78,12 +77,10 @@ public partial class App
 
         AppDomain.CurrentDomain.UnhandledException += (_, e) =>
         {
-            // The process ends after this handler, so wait for the report and for the dialog that follows
-            // when it cannot be sent.
+            // The process ends after this handler, so wait until the report is sent or the user gives up.
 #pragma warning disable VSTHRD002 // SendErrorReportAsync does not need this thread.
             HandleExceptionAsync(e.ExceptionObject).Wait();
 #pragma warning restore VSTHRD002
-            ErrorReporter.WaitForLastReport();
         };
 
         TaskScheduler.UnobservedTaskException += (_, e) =>
@@ -108,11 +105,7 @@ public partial class App
         }
 
         // Only now, because this reads the settings.
-        AppErrorSet += e => ErrorReporter.TrySendAutomatically(ErrorReporter.CreateReport(e));
-        if (_appError is { } earlierError)
-        {
-            ErrorReporter.TrySendAutomatically(ErrorReporter.CreateReport(earlierError));
-        }
+        ErrorReporter.Start();
 
         // Apply the user's chosen language (or the Windows display language) before the first
         // window loads, so every binding resolves against the right culture from the start.
@@ -121,10 +114,6 @@ public partial class App
         // Subscribe to toast notification activations.
         ToastNotificationManagerCompat.OnActivated += OnToastNotificationActivated;
     }
-
-    internal static event Action<Exception>? AppErrorSet;
-
-    internal static Exception? GetAppError() => _appError;
 
     private static Task HandleExceptionAsync(object exception)
     {
@@ -150,33 +139,39 @@ public partial class App
         }
         else
         {
-            var report = ErrorReporter.CreateReport(exception);
-            if (ErrorReporter.TrySendAutomatically(report))
+            // Saved first, because the user can end the process while the dialog is open.
+            var pending = ErrorReporter.Store.Add(ErrorReporter.CreateReport(exception));
+            if (ErrorReporter.IsAutomatic)
             {
+                var sending = ErrorReporter.SendAsync([pending]);
                 MessageBox.Show(
-                    string.Format(CultureInfo.CurrentCulture, Strings.App_ErrorReportAutomaticBody, version, report),
+                    string.Format(CultureInfo.CurrentCulture, Strings.App_ErrorReportAutomaticBody, version,
+                        pending.Report),
                     Strings.App_GeneralErrorTitle,
                     MessageBoxButton.OK,
                     MessageBoxImage.Error);
+                // A report that takes longer is sent after the next start.
+                return Task.WhenAny(sending, Task.Delay(TimeSpan.FromSeconds(5)));
             }
+
             // "No" is the default, so that a key press meant for another window cannot send the report.
-            else if (MessageBox.Show(
-                         string.Format(CultureInfo.CurrentCulture, Strings.App_ErrorReportBody, version, report),
-                         Strings.App_GeneralErrorTitle,
-                         MessageBoxButton.YesNo,
-                         MessageBoxImage.Error,
-                         MessageBoxResult.No) == MessageBoxResult.Yes)
+            if (MessageBox.Show(
+                    string.Format(CultureInfo.CurrentCulture, Strings.App_ErrorReportBody, version, pending.Report),
+                    Strings.App_GeneralErrorTitle,
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Error,
+                    MessageBoxResult.No) == MessageBoxResult.Yes)
             {
-                return SendErrorReportAsync(report);
+                return SendErrorReportAsync(pending);
             }
         }
 
         return Task.CompletedTask;
     }
 
-    private static async Task SendErrorReportAsync(ErrorReport report)
+    private static async Task SendErrorReportAsync(PendingErrorReport pending)
     {
-        while (!await ErrorReporter.SendAsync(report).ConfigureAwait(false) &&
+        while (!await ErrorReporter.SendAsync([pending]).ConfigureAwait(false) &&
                MessageBox.Show(
                    Strings.ErrorReport_SendFailure,
                    Strings.App_GeneralErrorTitle,
@@ -186,11 +181,7 @@ public partial class App
         }
     }
 
-    internal static void SetAppError(Exception e)
-    {
-        _appError = e;
-        AppErrorSet?.Invoke(e);
-    }
+    internal static void SetAppError(Exception e) => ErrorReporter.ReportInBackground(e);
 
     // MSIX Store updates (and EXE relocation) put the new user.config in a sibling
     // hash folder; Settings.Default.Upgrade() can't see across hash folders, so copy
@@ -210,7 +201,7 @@ public partial class App
             {
                 // A damaged file (for example after power loss) fails every settings read, so the
                 // app would never start again. Move it aside and continue with an older copy or
-                // the defaults; the About page shows the cause.
+                // the defaults; the error report shows the cause.
                 SetAppError(ex);
                 currentPath = ex.Filename!;
                 File.Move(currentPath, currentPath + ".bad", true);
@@ -224,7 +215,7 @@ public partial class App
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
             // Best-effort: on failure the app falls back to defaults, but surface the cause so
-            // the user can report a disk-full / ACL / antivirus issue from the About page.
+            // the user can report a disk-full / ACL / antivirus issue.
             SetAppError(ex);
         }
     }
@@ -363,6 +354,23 @@ public partial class App
         {
             case ToastNotificationExtensions.Action.ViewDetails:
                 _ = Dispatcher.InvokeAsync(() => this.ActivateMainWindow().NavigateToPage<DetailsPage>());
+                break;
+            case ToastNotificationExtensions.Action.ViewErrorReports:
+                _ = Dispatcher.InvokeAsync(() => this.ActivateMainWindow().NavigateToPage<ErrorReportPage>());
+                break;
+            case ToastNotificationExtensions.Action.SendErrorReport:
+                if (arguments.TryGetReportIdArgument(out var reportId))
+                {
+                    _ = ErrorReporter.SendFromNotificationAsync(reportId);
+                }
+
+                break;
+            case ToastNotificationExtensions.Action.SendAllErrorReports:
+                _ = ErrorReporter.SendFromNotificationAsync();
+                break;
+            case ToastNotificationExtensions.Action.AlwaysSendErrorReports:
+                Default.SendErrorReports = true;
+                _ = ErrorReporter.SendFromNotificationAsync();
                 break;
             case ToastNotificationExtensions.Action.DisableBatteryNotification:
                 if (!arguments.TryGetNotificationTypeArgument(out var type))

@@ -96,7 +96,7 @@ namespace Percentage.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The report was sent. Thank you!.
+        ///   Looks up a localized string similar to Sent. Thank you!.
         /// </summary>
         public static string ErrorReport_SendSuccess {
             get {
@@ -110,6 +110,60 @@ namespace Percentage.App.Resources {
         public static string ErrorReport_SendFailure {
             get {
                 return ResourceManager.GetString("ErrorReport_SendFailure", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Send all.
+        /// </summary>
+        public static string ErrorReport_SendAll {
+            get {
+                return ResourceManager.GetString("ErrorReport_SendAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Always send.
+        /// </summary>
+        public static string ErrorReport_AlwaysSend {
+            get {
+                return ResourceManager.GetString("ErrorReport_AlwaysSend", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete.
+        /// </summary>
+        public static string ErrorReport_Delete {
+            get {
+                return ResourceManager.GetString("ErrorReport_Delete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to There are no unsent error reports.
+        /// </summary>
+        public static string ErrorReport_Empty {
+            get {
+                return ResourceManager.GetString("ErrorReport_Empty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unsent error reports: {0}.
+        /// </summary>
+        public static string ErrorReport_ReminderTitle {
+            get {
+                return ResourceManager.GetString("ErrorReport_ReminderTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Please report errors to help improve the app. You can also have them sent automatically from now on.
+        /// </summary>
+        public static string ErrorReport_NotificationBody {
+            get {
+                return ResourceManager.GetString("ErrorReport_NotificationBody", resourceCulture);
             }
         }
 

@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.Reflection;
+using System.Runtime.ExceptionServices;
 using System.Runtime.InteropServices;
 using System.Windows;
 using Wpf.Ui.Tray.Controls;
@@ -95,10 +96,12 @@ public partial class SafeNotifyIcon : NotifyIcon
             if (shellIconDataHIcon != IntPtr.Zero && !DestroyIcon(shellIconDataHIcon))
             {
                 // The whole point of this class is to plug WPF-UI's HICON leak; if DestroyIcon
-                // ever fails, we want the failure to surface (About page picks it up) rather than
+                // ever fails, we want the failure to surface (as an error report) rather than
                 // resume leaking handles silently.
-                App.SetAppError(new Win32Exception(Marshal.GetLastPInvokeError(),
-                    $"DestroyIcon(0x{shellIconDataHIcon.ToInt64():X}) failed."));
+                // The text is always the same, so that a repeated failure counts as one error, and
+                // the service only accepts errors with a stack trace.
+                App.SetAppError(ExceptionDispatchInfo.SetCurrentStackTrace(
+                    new Win32Exception(Marshal.GetLastPInvokeError(), "DestroyIcon failed.")));
             }
         }
 

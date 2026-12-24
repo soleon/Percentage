@@ -268,12 +268,36 @@ Considere cerrar algunas aplicaciones o servicios en segundo plano para liberar 
         <comment>Button on the error report page that sends the report to the developer.</comment>
   </data>
     <data name="ErrorReport_SendSuccess" xml:space="preserve">
-    <value>El informe se ha enviado. ¡Gracias!</value>
+    <value>Enviado. ¡Gracias!</value>
         <comment>Snackbar message after an error report was sent.</comment>
   </data>
     <data name="ErrorReport_SendFailure" xml:space="preserve">
     <value>No se pudo enviar el informe. Comprueba tu conexión a Internet e inténtalo de nuevo.</value>
         <comment>Shown when an error report could not be sent, in a snackbar or in a MessageBox with Retry and Cancel buttons.</comment>
+  </data>
+    <data name="ErrorReport_SendAll" xml:space="preserve">
+    <value>Enviar todos</value>
+        <comment>Button on the error report page and in notifications that sends all unsent reports.</comment>
+  </data>
+    <data name="ErrorReport_AlwaysSend" xml:space="preserve">
+    <value>Enviar siempre</value>
+        <comment>Button in notifications that turns on Settings_SendErrorReports. Keep it short.</comment>
+  </data>
+    <data name="ErrorReport_Delete" xml:space="preserve">
+    <value>Eliminar</value>
+        <comment>Button on the error report page that deletes a report without sending it.</comment>
+  </data>
+    <data name="ErrorReport_Empty" xml:space="preserve">
+    <value>No hay informes de errores sin enviar.</value>
+        <comment>Shown on the error report page when all reports were sent or deleted.</comment>
+  </data>
+    <data name="ErrorReport_ReminderTitle" xml:space="preserve">
+    <value>Informes de errores sin enviar: {0}</value>
+        <comment>Title of the notification about unsent reports. {0} = the number of reports.</comment>
+  </data>
+    <data name="ErrorReport_NotificationBody" xml:space="preserve">
+    <value>Informa de los errores para ayudar a mejorar la aplicación. También puedes hacer que se envíen automáticamente a partir de ahora.</value>
+        <comment>Text of the notifications about an error and about unsent reports.</comment>
   </data>
     <data name="Copy_Tooltip" xml:space="preserve">
     <value>Copiar al portapapeles</value>
