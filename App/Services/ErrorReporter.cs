@@ -37,7 +37,8 @@ internal static partial class ErrorReporter
 
     /// <summary>The reports that wait for the user.</summary>
     internal static ErrorReportStore Store { get; } = new(Path.Combine(
-        // Windows redirects this folder for the Store app, and removes it when the user uninstalls the app.
+        // Windows redirects this folder for the Store app, and removes it when the user uninstalls the app,
+        // but maybe not when the portable version created it first.
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
         "Soleon_Innovation", "ErrorReports"));
 

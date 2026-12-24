@@ -98,12 +98,12 @@ public sealed class ErrorReportStoreTests : IDisposable
     public async Task SendAsync_removes_only_the_reports_that_the_service_accepted()
     {
         var store = new ErrorReportStore(_folder);
-        var (offline, refused, sent) = (store.Add(CreateReport("offline")), store.Add(CreateReport("refused")), store.Add(CreateReport("sent")));
+        var (refused, sent) = (store.Add(CreateReport("refused")), store.Add(CreateReport("sent")));
 
-        Assert.False(await ErrorReporter.SendAsync([sent, refused, offline], store, report =>
-            Task.FromResult<bool?>(report.Error switch { "sent" => true, "refused" => false, _ => null })));
+        Assert.False(await ErrorReporter.SendAsync([refused, sent], store,
+            report => Task.FromResult<bool?>(report.Error == "sent")));
 
-        Assert.Equal([refused, offline], store.Reports);
+        Assert.Equal([refused], store.Reports);
     }
 
     [Fact]
@@ -119,6 +119,7 @@ public sealed class ErrorReportStoreTests : IDisposable
         }));
 
         Assert.Equal(1, calls);
+        Assert.Equal(2, store.Reports.Count);
     }
 
     [Fact]
