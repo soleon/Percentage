@@ -263,6 +263,10 @@
     <value>Показать отчёт</value>
         <comment>Button on the error report page that shows the full report.</comment>
   </data>
+    <data name="ErrorReport_Hide" xml:space="preserve">
+    <value>Скрыть отчёт</value>
+        <comment>Replaces ErrorReport_Show while the full report is shown.</comment>
+  </data>
     <data name="ErrorReport_Send" xml:space="preserve">
     <value>Отправить отчёт</value>
         <comment>Button on the error report page that sends the report to the developer.</comment>

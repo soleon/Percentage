@@ -85,6 +85,15 @@ namespace Percentage.App.Resources {
                 return ResourceManager.GetString("ErrorReport_Show", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Hide report.
+        /// </summary>
+        public static string ErrorReport_Hide {
+            get {
+                return ResourceManager.GetString("ErrorReport_Hide", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   Looks up a localized string similar to Send report.

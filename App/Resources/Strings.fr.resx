@@ -263,6 +263,10 @@ Veuillez fermer des applications ou des services en arrière-plan pour libérer 
     <value>Afficher le rapport</value>
         <comment>Button on the error report page that shows the full report.</comment>
   </data>
+    <data name="ErrorReport_Hide" xml:space="preserve">
+    <value>Masquer le rapport</value>
+        <comment>Replaces ErrorReport_Show while the full report is shown.</comment>
+  </data>
     <data name="ErrorReport_Send" xml:space="preserve">
     <value>Envoyer le rapport</value>
         <comment>Button on the error report page that sends the report to the developer.</comment>

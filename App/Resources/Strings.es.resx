@@ -263,6 +263,10 @@ Considere cerrar algunas aplicaciones o servicios en segundo plano para liberar 
     <value>Mostrar informe</value>
         <comment>Button on the error report page that shows the full report.</comment>
   </data>
+    <data name="ErrorReport_Hide" xml:space="preserve">
+    <value>Ocultar informe</value>
+        <comment>Replaces ErrorReport_Show while the full report is shown.</comment>
+  </data>
     <data name="ErrorReport_Send" xml:space="preserve">
     <value>Enviar informe</value>
         <comment>Button on the error report page that sends the report to the developer.</comment>

@@ -64,12 +64,8 @@ public sealed partial class ErrorReportPage
 
     private void OnShowButtonClick(object sender, RoutedEventArgs e)
     {
-        var button = (FrameworkElement)sender;
-        var textBox = (UIElement)button.Tag;
-        textBox.Visibility = Visibility.Visible;
-        // The button has done its job; without it, the keyboard focus needs a new place.
-        textBox.Focus();
-        button.Visibility = Visibility.Collapsed;
+        var textBox = (UIElement)((FrameworkElement)sender).Tag;
+        textBox.Visibility = textBox.IsVisible ? Visibility.Collapsed : Visibility.Visible;
     }
 
     private async Task SendAsync(object sender, IReadOnlyList<PendingErrorReport> reports)

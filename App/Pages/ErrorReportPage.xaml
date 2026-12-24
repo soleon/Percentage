@@ -41,7 +41,8 @@
                                 <ui:Button Content="{loc:Localize ErrorReport_Show}"
                                            Margin="0,0,8,4"
                                            Tag="{Binding ElementName=ReportTextBox}"
-                                           Click="OnShowButtonClick" />
+                                           Click="OnShowButtonClick"
+                                           x:Name="ShowButton" />
                                 <ui:Button Content="{loc:Localize ErrorReport_Delete}"
                                            Margin="0,0,0,4"
                                            Click="OnDeleteButtonClick" />
@@ -56,6 +57,15 @@
                                      x:Name="ReportTextBox" />
                         </StackPanel>
                     </ui:Card>
+                    <DataTemplate.Triggers>
+                        <Trigger SourceName="ReportTextBox"
+                                 Property="Visibility"
+                                 Value="Visible">
+                            <Setter TargetName="ShowButton"
+                                    Property="Content"
+                                    Value="{loc:Localize ErrorReport_Hide}" />
+                        </Trigger>
+                    </DataTemplate.Triggers>
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
         </ItemsControl>

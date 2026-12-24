@@ -263,6 +263,10 @@ Please consider closing some running applications or background services to free
     <value>Show report</value>
         <comment>Button on the error report page that shows the full report.</comment>
   </data>
+    <data name="ErrorReport_Hide" xml:space="preserve">
+    <value>Hide report</value>
+        <comment>Replaces ErrorReport_Show while the full report is shown.</comment>
+  </data>
     <data name="ErrorReport_Send" xml:space="preserve">
     <value>Send report</value>
         <comment>Button on the error report page that sends the report to the developer.</comment>
