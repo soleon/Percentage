@@ -24,12 +24,14 @@ internal sealed class TrayIconPreview : Border
         Padding = new Thickness(4);
         VerticalAlignment = VerticalAlignment.Center;
 
+        DataContextChanged += (_, _) => Update();
+
         // The settings live as long as the app, so listen only while the preview is shown.
         Loaded += (_, _) =>
         {
             StopListening();
             Default.PropertyChanged += OnSettingsChanged;
-            BrushExtensions.TaskbarThemeChanged += OnTaskbarThemeChanged;
+            BrushExtensions.TaskbarThemeRefreshed += OnTaskbarThemeRefreshed;
             Update();
         };
         Unloaded += (_, _) => StopListening();
@@ -38,10 +40,10 @@ internal sealed class TrayIconPreview : Border
     private void StopListening()
     {
         Default.PropertyChanged -= OnSettingsChanged;
-        BrushExtensions.TaskbarThemeChanged -= OnTaskbarThemeChanged;
+        BrushExtensions.TaskbarThemeRefreshed -= OnTaskbarThemeRefreshed;
     }
 
-    private void OnTaskbarThemeChanged() => _ = Dispatcher.InvokeAsync(Update);
+    private void OnTaskbarThemeRefreshed() => _ = Dispatcher.InvokeAsync(Update);
 
     private void OnSettingsChanged(object? sender, PropertyChangedEventArgs e)
     {
