@@ -9,8 +9,8 @@
                 <ui:ThemesDictionary />
                 <ui:ControlsDictionary />
             </ResourceDictionary.MergedDictionaries>
-            <!-- Keep these styles here, not in a nested dictionary: the XAML compiler then adds an empty
-                 entry for a style that is based on its own type, and the first lookup finds nothing. -->
+            <!-- Keep these styles here, not in a nested dictionary: there, the first lookup of each style
+                 finds nothing. -->
             <Style TargetType="ui:CardControl"
                    BasedOn="{StaticResource DefaultUiCardControlStyle}">
                 <Setter Property="Margin"
