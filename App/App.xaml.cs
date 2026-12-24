@@ -4,6 +4,7 @@ using System.Globalization;
 using System.IO;
 using System.Windows;
 using System.Windows.Media;
+using System.Xml;
 using System.Xml.Linq;
 using Microsoft.Toolkit.Uwp.Notifications;
 using Percentage.App.Extensions;
@@ -273,14 +274,18 @@ public partial class App
         foreach (var candidate in candidates)
         {
             Directory.CreateDirectory(versionDir);
-            File.WriteAllBytes(currentPath, ReadWhenFree(() => File.ReadAllBytes(candidate)));
+            var content = ReadWhenFree(() => File.ReadAllBytes(candidate));
             try
             {
+                var document = XDocument.Load(new MemoryStream(content));
+                DeclareSettingsSection(document);
+                // Written once: a copy without the declaration would stay, because the next start only copies
+                // when there is no file.
+                document.Save(currentPath);
                 _ = GetUserConfigPath();
-                DeclareSettingsSection(currentPath);
                 return;
             }
-            catch (ConfigurationErrorsException)
+            catch (Exception ex) when (ex is ConfigurationErrorsException or XmlException)
             {
                 // The older copy is damaged too; try the next one.
                 File.Delete(currentPath);
@@ -290,9 +295,8 @@ public partial class App
 
     // The Store version comes with a .config file that declares the settings section, so its user.config does
     // not. The portable exe has no such file, and cannot read any setting without the declaration.
-    internal static void DeclareSettingsSection(string userConfigPath)
+    internal static void DeclareSettingsSection(XDocument document)
     {
-        var document = XDocument.Load(userConfigPath);
         if (document.Root!.Element("configSections") is not null)
         {
             return;
@@ -307,7 +311,6 @@ public partial class App
                     new XAttribute("type", typeof(ClientSettingsSection).AssemblyQualifiedName!),
                     new XAttribute("allowExeDefinition", "MachineToLocalUser"),
                     new XAttribute("requirePermission", "false")))));
-        document.Save(userConfigPath);
     }
 
     private void MigrateUserSettings()
