@@ -7,6 +7,8 @@ namespace Percentage.App.Extensions;
 /// <summary>Font helpers.</summary>
 internal static class FontExtensions
 {
+    private static readonly FontFamily DefaultFont = new(App.DefaultTrayIconFontFamily);
+
     /// <summary>
     ///     Returns <paramref name="family" />, or the default tray font when it is null or cannot be
     ///     loaded. Windows can list a font whose file is gone or damaged, and drawing text with it throws.
@@ -15,7 +17,7 @@ internal static class FontExtensions
     {
         if (family is null)
         {
-            return App.DefaultTrayIconFontFamily;
+            return DefaultFont;
         }
 
         try
@@ -25,7 +27,7 @@ internal static class FontExtensions
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or FormatException)
         {
-            return App.DefaultTrayIconFontFamily;
+            return DefaultFont;
         }
     }
 }

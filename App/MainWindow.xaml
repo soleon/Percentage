@@ -37,6 +37,9 @@
                                        Visibility="Collapsed"
                                        x:Name="ErrorReportItem"
                                        x:FieldModifier="private" />
+                <ui:NavigationViewItem Content="{loc:Localize Nav_BatteryLevels}"
+                                       TargetPageType="pages:BatteryLevelsPage"
+                                       Icon="{ui:SymbolIcon Battery520}" />
                 <ui:NavigationViewItem Content="{loc:Localize Nav_Settings}"
                                        TargetPageType="pages:SettingsPage"
                                        Icon="{ui:SymbolIcon Settings20}" />

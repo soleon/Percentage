@@ -1,0 +1,123 @@
+<Page x:Class="Percentage.App.Pages.BatteryLevelsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      xmlns:controls="clr-namespace:Percentage.App.Controls"
+      xmlns:loc="clr-namespace:Percentage.App.Localization"
+      xmlns:system="clr-namespace:System;assembly=System.Runtime">
+    <StackPanel>
+
+        <!-- Global look -->
+        <ui:CardExpander x:Name="GlobalExpander"
+                         x:FieldModifier="private">
+            <ui:CardExpander.Header>
+                <DockPanel>
+                    <controls:TrayIconPreview Margin="0,0,12,0" />
+                    <StackPanel VerticalAlignment="Center">
+                        <ui:TextBlock FontTypography="BodyStrong"
+                                      Text="{loc:Localize Levels_GlobalLook}" />
+                        <ui:TextBlock Text="{loc:Localize Levels_GlobalLookDescription}" />
+                    </StackPanel>
+                </DockPanel>
+            </ui:CardExpander.Header>
+            <controls:BatteryLookEditor IsGlobal="True" />
+        </ui:CardExpander>
+
+        <!-- Look while charging -->
+        <ui:CardExpander Margin="0,0,0,24"
+                         x:Name="ChargingExpander"
+                         x:FieldModifier="private">
+            <ui:CardExpander.Header>
+                <DockPanel>
+                    <controls:TrayIconPreview Margin="0,0,12,0" />
+                    <StackPanel VerticalAlignment="Center">
+                        <ui:TextBlock FontTypography="BodyStrong"
+                                      Text="{loc:Localize Settings_LevelCharging}" />
+                        <ui:TextBlock Text="{loc:Localize Levels_ChargingDescription}" />
+                    </StackPanel>
+                </DockPanel>
+            </ui:CardExpander.Header>
+            <controls:BatteryLookEditor />
+        </ui:CardExpander>
+
+        <!-- Levels -->
+        <ItemsControl Focusable="False"
+                      x:Name="LevelList"
+                      x:FieldModifier="private">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <ui:CardExpander AutomationProperties.Name="{Binding DisplayName}"
+                                     Loaded="OnLevelLoaded">
+                        <ui:CardExpander.Header>
+                            <DockPanel>
+                                <controls:TrayIconPreview Margin="0,0,12,0" />
+                                <ui:ToggleSwitch DockPanel.Dock="Right"
+                                                 Margin="12,0"
+                                                 ToolTip="{loc:Localize Levels_Notify}"
+                                                 AutomationProperties.Name="{loc:Localize Levels_Notify}"
+                                                 IsChecked="{Binding Notifies}" />
+                                <StackPanel VerticalAlignment="Center">
+                                    <ui:TextBlock FontTypography="BodyStrong"
+                                                  Text="{Binding DisplayName, Mode=OneWay}"
+                                                  TextTrimming="CharacterEllipsis"
+                                                  TextWrapping="NoWrap" />
+                                    <ui:TextBlock Text="{Binding Rule, Mode=OneWay}" />
+                                </StackPanel>
+                            </DockPanel>
+                        </ui:CardExpander.Header>
+                        <StackPanel>
+                            <ui:TextBlock FontTypography="BodyStrong"
+                                          Text="{loc:Localize Levels_Name}"
+                                          Margin="0,0,0,8" />
+                            <ui:TextBox MaxLength="50"
+                                        PlaceholderText="{Binding DefaultName, Mode=OneTime}"
+                                        AutomationProperties.Name="{loc:Localize Levels_Name}"
+                                        Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" />
+                            <ComboBox Margin="0,12,0,0"
+                                      AutomationProperties.Name="{Binding Rule, Mode=OneWay}"
+                                      SelectedValuePath="Tag"
+                                      SelectedValue="{Binding IsChargingLevel}">
+                                <ComboBoxItem Content="{loc:Localize Levels_DropsTo}">
+                                    <ComboBoxItem.Tag>
+                                        <system:Boolean>False</system:Boolean>
+                                    </ComboBoxItem.Tag>
+                                </ComboBoxItem>
+                                <ComboBoxItem Content="{loc:Localize Levels_ChargesTo}">
+                                    <ComboBoxItem.Tag>
+                                        <system:Boolean>True</system:Boolean>
+                                    </ComboBoxItem.Tag>
+                                </ComboBoxItem>
+                            </ComboBox>
+                            <DockPanel Margin="0,8,0,0">
+                                <TextBlock DockPanel.Dock="Right"
+                                           Width="40"
+                                           TextAlignment="Right"
+                                           Text="{Binding Percent, StringFormat={}{0}%}" />
+                                <Slider Minimum="0"
+                                        Maximum="100"
+                                        SmallChange="1"
+                                        LargeChange="5"
+                                        TickFrequency="1"
+                                        IsSnapToTickEnabled="True"
+                                        AutomationProperties.Name="{Binding Rule, Mode=OneWay}"
+                                        Value="{Binding Percent}" />
+                            </DockPanel>
+                            <controls:BatteryLookEditor />
+                            <ui:Button Appearance="Caution"
+                                       HorizontalAlignment="Right"
+                                       Icon="{ui:SymbolIcon Delete20}"
+                                       Content="{loc:Localize ErrorReport_Delete}"
+                                       Margin="0,16,0,0"
+                                       Click="OnDeleteButtonClick" />
+                        </StackPanel>
+                    </ui:CardExpander>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <ui:Button Appearance="Primary"
+                   Icon="{ui:SymbolIcon Add20}"
+                   Content="{loc:Localize Levels_Add}"
+                   Margin="0,8,0,0"
+                   Click="OnAddButtonClick" />
+    </StackPanel>
+</Page>

@@ -417,5 +417,17 @@ namespace Percentage.App.Properties {
                 this["SendErrorReports"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string BatteryLevels {
+            get {
+                return ((string)(this["BatteryLevels"]));
+            }
+            set {
+                this["BatteryLevels"] = value;
+            }
+        }
     }
 }

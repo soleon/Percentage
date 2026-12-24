@@ -1,12 +1,10 @@
-using System.Globalization;
 using System.Windows;
-using System.Windows.Media;
 using Windows.ApplicationModel;
 using Percentage.App.Extensions;
 using Percentage.App.Localization;
 using Percentage.App.Resources;
+using Percentage.App.Services;
 using Wpf.Ui.Controls;
-using Wpf.Ui.Markup;
 using MessageBox = Wpf.Ui.Controls.MessageBox;
 using static Percentage.App.Properties.Settings;
 using MessageBoxResult = Wpf.Ui.Controls.MessageBoxResult;
@@ -128,36 +126,8 @@ public partial class SettingsPage
             return;
         }
 
-        Default.BatteryCriticalColour = App.DefaultBatteryCriticalColour;
-        Default.BatteryLowColour = App.DefaultBatteryLowColour;
-        Default.BatteryChargingColour = App.DefaultBatteryChargingColour;
-        Default.BatteryNormalColour =
-            ((Brush)FindResource(nameof(ThemeResource.TextFillColorPrimaryBrush))).ToString(
-                CultureInfo.InvariantCulture);
-        Default.TrayIconFontFamily = App.DefaultTrayIconFontFamily;
-        Default.TrayIconFontBold = App.DefaultTrayIconFontBold;
-        Default.TrayIconFontUnderline = App.DefaultTrayIconFontUnderline;
-        Default.TrayIconFontSize = App.DefaultTrayIconFontSize;
-        Default.BatteryCriticalNotificationValue = App.DefaultBatteryCriticalNotificationValue;
-        Default.BatteryLowNotificationValue = App.DefaultBatteryLowNotificationValue;
-        Default.BatteryHighNotificationValue = App.DefaultBatteryHighNotificationValue;
-        Default.BatteryFullNotification = App.DefaultBatteryFullNotification;
-        Default.BatteryLowNotification = App.DefaultBatteryLowNotification;
-        Default.BatteryHighNotification = App.DefaultBatteryHighNotification;
-        Default.BatteryCriticalNotification = App.DefaultBatteryCriticalNotification;
+        BatteryLevelSettings.Reset();
         Default.HideAtStartup = App.DefaultHideAtStartup;
-        Default.IsAutoBatteryNormalColour = App.DefaultIsAutoBatteryNormalColour;
-        Default.IsAutoBatteryChargingColour = App.DefaultIsAutoBatteryChargingColour;
-        Default.IsAutoBatteryLowColour = App.DefaultIsAutoBatteryLowColour;
-        Default.IsAutoBatteryCriticalColour = App.DefaultIsAutoBatteryCriticalColour;
-        Default.BatteryCriticalBackgroundColour = string.Empty;
-        Default.BatteryLowBackgroundColour = string.Empty;
-        Default.BatteryChargingBackgroundColour = string.Empty;
-        Default.BatteryNormalBackgroundColour = string.Empty;
-        Default.IsAutoBatteryCriticalBackgroundColour = App.DefaultIsAutoBatteryCriticalBackgroundColour;
-        Default.IsAutoBatteryLowBackgroundColour = App.DefaultIsAutoBatteryLowBackgroundColour;
-        Default.IsAutoBatteryChargingBackgroundColour = App.DefaultIsAutoBatteryChargingBackgroundColour;
-        Default.IsAutoBatteryNormalBackgroundColour = App.DefaultIsAutoBatteryNormalBackgroundColour;
         Default.DoubleClickActivation = App.DefaultDoubleClickActivation;
         Default.ShutDownWithoutConfirmation = App.DefaultShutDownWithoutConfirmation;
         Default.Language = SupportedLanguages.SystemCultureName;

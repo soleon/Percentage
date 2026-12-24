@@ -503,10 +503,6 @@
     <value>トレイアイコンのフォント</value>
         <comment>Header of the tray icon font expander card on the Settings page.</comment>
   </data>
-    <data name="Settings_TrayIconFontDescription" xml:space="preserve">
-    <value>トレイアイコンのフォント、サイズ、スタイルを変更します</value>
-        <comment>Description below the tray icon font expander.</comment>
-  </data>
     <data name="Settings_FontSize" xml:space="preserve">
     <value>サイズ</value>
         <comment>Label next to the tray icon font size slider.</comment>
@@ -515,17 +511,9 @@
     <value>トレイアイコンの色</value>
         <comment>Header of the tray icon colour expander card on the Settings page.</comment>
   </data>
-    <data name="Settings_TrayIconColourDescription" xml:space="preserve">
-    <value>バッテリー残量レベルごとにトレイアイコンの色を変更します</value>
-        <comment>Description below the tray icon colour expander.</comment>
-  </data>
     <data name="Settings_TrayIconBackgroundColour" xml:space="preserve">
     <value>トレイアイコンの背景色</value>
         <comment>Header of the tray icon background colour expander card on the Settings page.</comment>
-  </data>
-    <data name="Settings_TrayIconBackgroundColourDescription" xml:space="preserve">
-    <value>バッテリー残量レベルごとにトレイアイコンの背景色を変更します</value>
-        <comment>Description below the tray icon background colour expander.</comment>
   </data>
     <data name="Settings_LevelCritical" xml:space="preserve">
     <value>非常に低い</value>
@@ -543,21 +531,9 @@
     <value>充電中</value>
         <comment>Label for the charging battery level (used in colour settings).</comment>
   </data>
-    <data name="Settings_LevelNormal" xml:space="preserve">
-    <value>標準</value>
-        <comment>Label for the normal battery level (used in colour settings).</comment>
-  </data>
     <data name="Settings_LevelFull" xml:space="preserve">
     <value>満充電</value>
         <comment>Label for the full (100%) battery level (used in notification settings).</comment>
-  </data>
-    <data name="Settings_BatteryLevelsAndNotifications" xml:space="preserve">
-    <value>バッテリーレベルと通知</value>
-        <comment>Header of the battery-levels-and-notifications expander card on the Settings page.</comment>
-  </data>
-    <data name="Settings_BatteryLevelsAndNotificationsDescription" xml:space="preserve">
-    <value>バッテリーレベルごとに通知を変更します</value>
-        <comment>Description below the battery levels and notifications expander.</comment>
   </data>
     <data name="Settings_PowerAndBattery" xml:space="preserve">
     <value>電源とバッテリー</value>
@@ -624,7 +600,7 @@
         <comment>Title of the reset-all-settings confirmation dialog.</comment>
   </data>
     <data name="Settings_ResetDialogContent" xml:space="preserve">
-    <value>すべての設定を既定値にリセットしますか?</value>
+    <value>すべての設定を既定値にリセットしますか?追加したバッテリーレベルも削除されます。</value>
         <comment>Body of the reset-all-settings confirmation dialog.</comment>
   </data>
     <data name="Settings_ResetDialogReset" xml:space="preserve">
@@ -656,5 +632,65 @@
     <data name="Readable_MinutePlural" xml:space="preserve">
     <value>{0} 分</value>
         <comment>Time-span fragment used when the minute count is greater than 1. {0} = integer number of minutes.</comment>
+  </data>
+    <data name="Nav_BatteryLevels" xml:space="preserve">
+    <value>バッテリーレベル</value>
+        <comment>Navigation menu item that opens the battery levels page.</comment>
+  </data>
+    <data name="Levels_GlobalLook" xml:space="preserve">
+    <value>共通の外観</value>
+        <comment>Title of the tray icon look (font and colours) that the battery levels share.</comment>
+  </data>
+    <data name="Levels_GlobalLookDescription" xml:space="preserve">
+    <value>独自の外観がないすべてのレベルで使用されます</value>
+        <comment>Description below the global look.</comment>
+  </data>
+    <data name="Levels_ChargingDescription" xml:space="preserve">
+    <value>バッテリーの充電中に共通の外観を変更します</value>
+        <comment>Description of the tray icon look while the battery is charging.</comment>
+  </data>
+    <data name="Levels_UseGlobal" xml:space="preserve">
+    <value>共通の外観を使用</value>
+        <comment>Switch next to a font or colour setting: use the one of the global look instead of an own one.</comment>
+  </data>
+    <data name="Levels_DropsTo" xml:space="preserve">
+    <value>バッテリーが次の値まで減ったとき</value>
+        <comment>Choice of when a battery level applies: at or below a percentage while the battery is not charging.</comment>
+  </data>
+    <data name="Levels_ChargesTo" xml:space="preserve">
+    <value>バッテリーが次の値まで充電されたとき</value>
+        <comment>Choice of when a battery level applies: at or above a percentage while the PC is plugged in.</comment>
+  </data>
+    <data name="Levels_DropsToRule" xml:space="preserve">
+    <value>{0}% まで減ったとき</value>
+        <comment>When a battery level applies, below its name. {0} = percentage.</comment>
+  </data>
+    <data name="Levels_ChargesToRule" xml:space="preserve">
+    <value>{0}% まで充電されたとき</value>
+        <comment>When a battery level applies, below its name. {0} = percentage.</comment>
+  </data>
+    <data name="Levels_Name" xml:space="preserve">
+    <value>名前</value>
+        <comment>Label of the text box for the name of a battery level.</comment>
+  </data>
+    <data name="Levels_Notify" xml:space="preserve">
+    <value>通知</value>
+        <comment>Label of the switch that turns the notification of a battery level on or off.</comment>
+  </data>
+    <data name="Levels_Add" xml:space="preserve">
+    <value>レベルを追加</value>
+        <comment>Button that adds a battery level.</comment>
+  </data>
+    <data name="Levels_NewLevel" xml:space="preserve">
+    <value>新しいレベル</value>
+        <comment>Name of a battery level that the user has not named yet.</comment>
+  </data>
+    <data name="Levels_DeleteDialogTitle" xml:space="preserve">
+    <value>バッテリーレベルの削除</value>
+        <comment>Title of the dialog that asks before a battery level is deleted.</comment>
+  </data>
+    <data name="Levels_DeleteDialogContent" xml:space="preserve">
+    <value>「{0}」を削除しますか?</value>
+        <comment>Text of the dialog that asks before a battery level is deleted. {0} = name of the level.</comment>
   </data>
 </root>

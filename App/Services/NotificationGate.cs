@@ -1,59 +1,75 @@
-using System.Windows;
-
 namespace Percentage.App.Services;
 
 /// <summary>
-///     Decides when a battery notification is shown. Critical and Low repeat every
-///     <see cref="ReminderInterval" /> while they apply, so the user keeps being prodded to plug in.
-///     High and Full are shown once, and again only after the battery has been used below their level.
+///     Decides when a battery notification is shown. Every level is shown once, and again only after the
+///     battery has clearly left it. A level that was passed on the way to a further one is not shown on
+///     the way back.
 /// </summary>
 internal sealed class NotificationGate
 {
-    internal static readonly TimeSpan ReminderInterval = TimeSpan.FromMinutes(5);
+    private const int NoChargeLevel = -1;
+    private const int NoDropLevel = 101;
 
     // Further below a level than a plugged-in PC drops between top-ups.
     private const int ClearlyBelowPercent = 10;
 
-    private (BatteryNotificationCategory Category, DateTime UtcTime) _lastReminder;
+    // Further above a level than the percentage flickers while the battery drains.
+    private const int ClearlyAbovePercent = 3;
 
-    // The highest High or Full level that needs no notification any more; 0 when there is none.
-    private int _shownLevel;
+    // "Charges to" levels up to this percentage need no notification any more.
+    private int _shownChargePercent = NoChargeLevel;
 
-    /// <summary>Whether to show <paramref name="category" /> now. A true result is recorded as shown.</summary>
-    public bool ShouldNotify(BatteryNotificationCategory category, int percent, PowerLineStatus lineStatus,
-        int highThresholdPercent, DateTime utcNow)
+    // "Drops to" levels from this percentage up need no notification any more.
+    private int _shownDropPercent = NoDropLevel;
+
+    /// <summary>
+    ///     Whether to show a notification for the level in <paramref name="decision" /> now. A true result
+    ///     is recorded as shown.
+    /// </summary>
+    public bool ShouldNotify(BatteryDecision decision, bool isPlugged, IReadOnlyList<BatteryLevel> levels)
     {
+        var (percent, level) = (decision.Percent, decision.Level);
+        if (percent < 0)
+        {
+            return false;
+        }
+
         // A plugged-in PC can hover just below the level for days, so there it must be clearly below.
         // That happens when the battery drained while the PC slept and was plugged in before it woke.
-        var margin = lineStatus == PowerLineStatus.Offline ? 1 : ClearlyBelowPercent;
-        if (percent >= 0 && percent <= _shownLevel - margin)
+        if (percent <= _shownChargePercent - (isPlugged ? ClearlyBelowPercent : 1))
         {
-            _shownLevel = percent < highThresholdPercent ? 0 : highThresholdPercent;
+            _shownChargePercent = BatteryEvaluator.FindChargeLevel(levels, percent)?.Percent ?? NoChargeLevel;
         }
 
-        switch (category)
+        if (percent >= _shownDropPercent + (decision.IsCharging ? 1 : ClearlyAbovePercent))
         {
-            case BatteryNotificationCategory.High or BatteryNotificationCategory.Full:
-                var level = category == BatteryNotificationCategory.Full ? 100 : highThresholdPercent;
-                if (level <= _shownLevel)
-                {
-                    return false;
-                }
+            _shownDropPercent = BatteryEvaluator.FindDropLevel(levels, percent)?.Percent ?? NoDropLevel;
+        }
 
-                _shownLevel = level;
-                return true;
-            case BatteryNotificationCategory.Critical or BatteryNotificationCategory.Low:
-                // Getting worse is shown at once. Duration() because the clock can be set back.
-                var isWorse = category == BatteryNotificationCategory.Critical && _lastReminder.Category != category;
-                if (!isWorse && (utcNow - _lastReminder.UtcTime).Duration() <= ReminderInterval)
-                {
-                    return false;
-                }
+        if (level is not { Notifies: true })
+        {
+            return false;
+        }
 
-                _lastReminder = (category, utcNow);
-                return true;
-            default:
+        if (level.IsChargingLevel)
+        {
+            if (level.Percent <= _shownChargePercent)
+            {
                 return false;
+            }
+
+            _shownChargePercent = level.Percent;
         }
+        else
+        {
+            if (level.Percent >= _shownDropPercent)
+            {
+                return false;
+            }
+
+            _shownDropPercent = level.Percent;
+        }
+
+        return true;
     }
 }

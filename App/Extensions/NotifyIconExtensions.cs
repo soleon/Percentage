@@ -27,21 +27,6 @@ internal static partial class NotifyIconExtensions
     extension(NotifyIcon notifyIcon)
     {
         /// <summary>
-        ///     Replaces the tray icon with the Segoe Fluent Icons full-battery glyph (U+F5FC). Used by
-        ///     <see cref="NotifyIconWindow" /> when the evaluator decides the device is at 100%.
-        /// </summary>
-        internal void SetBatteryFullIcon()
-        {
-            notifyIcon.SetIcon(new TextBlock
-            {
-                Text = "\uf5fc",
-                Foreground = BrushExtensions.GetBatteryNormalBrush(),
-                FontFamily = new FontFamily("Segoe Fluent Icons"),
-                FontSize = 16
-            }, BrushExtensions.GetBatteryNormalBackgroundBrush());
-        }
-
-        /// <summary>
         ///     Renders <paramref name="child" /> centred in a 16x16 DPI-aware bitmap and assigns it as
         ///     the tray icon. Reuses a thread-static <see cref="Grid" /> to avoid per-refresh allocation.
         /// </summary>

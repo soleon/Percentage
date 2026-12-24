@@ -69,150 +69,6 @@ namespace Percentage.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to You can send a report to the developer to help fix this.
-        /// </summary>
-        public static string ErrorReport_Description {
-            get {
-                return ResourceManager.GetString("ErrorReport_Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Show report.
-        /// </summary>
-        public static string ErrorReport_Show {
-            get {
-                return ResourceManager.GetString("ErrorReport_Show", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Hide report.
-        /// </summary>
-        public static string ErrorReport_Hide {
-            get {
-                return ResourceManager.GetString("ErrorReport_Hide", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Send report.
-        /// </summary>
-        public static string ErrorReport_Send {
-            get {
-                return ResourceManager.GetString("ErrorReport_Send", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Sent. Thank you!.
-        /// </summary>
-        public static string ErrorReport_SendSuccess {
-            get {
-                return ResourceManager.GetString("ErrorReport_SendSuccess", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The report could not be sent. Check your internet connection or try again later.
-        /// </summary>
-        public static string ErrorReport_SendFailure {
-            get {
-                return ResourceManager.GetString("ErrorReport_SendFailure", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Send all.
-        /// </summary>
-        public static string ErrorReport_SendAll {
-            get {
-                return ResourceManager.GetString("ErrorReport_SendAll", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Always send.
-        /// </summary>
-        public static string ErrorReport_AlwaysSend {
-            get {
-                return ResourceManager.GetString("ErrorReport_AlwaysSend", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Delete.
-        /// </summary>
-        public static string ErrorReport_Delete {
-            get {
-                return ResourceManager.GetString("ErrorReport_Delete", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to There are no unsent error reports.
-        /// </summary>
-        public static string ErrorReport_Empty {
-            get {
-                return ResourceManager.GetString("ErrorReport_Empty", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Unsent error reports: {0}.
-        /// </summary>
-        public static string ErrorReport_ReminderTitle {
-            get {
-                return ResourceManager.GetString("ErrorReport_ReminderTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Please report errors to help improve the app. You can also have them sent automatically.
-        /// </summary>
-        public static string ErrorReport_NotificationBody {
-            get {
-                return ResourceManager.GetString("ErrorReport_NotificationBody", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Copy to clipboard.
-        /// </summary>
-        public static string Copy_Tooltip {
-            get {
-                return ResourceManager.GetString("Copy_Tooltip", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Nothing to copy.
-        /// </summary>
-        public static string Copy_NothingToCopyTitle {
-            get {
-                return ResourceManager.GetString("Copy_NothingToCopyTitle", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to There was nothing to copy to the clipboard.
-        /// </summary>
-        public static string Copy_NothingToCopyBody {
-            get {
-                return ResourceManager.GetString("Copy_NothingToCopyBody", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Copied to clipboard.
-        /// </summary>
-        public static string Copy_CopiedTitle {
-            get {
-                return ResourceManager.GetString("Copy_CopiedTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to The application has run into an error.
         /// </summary>
         public static string About_ErrorTitle {
@@ -276,17 +132,6 @@ namespace Percentage.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Battery Percentage Icon version {0} has run into an error. Do you want to send a report to the developer?
-        ///
-        ///{1}.
-        /// </summary>
-        public static string App_ErrorReportBody {
-            get {
-                return ResourceManager.GetString("App_ErrorReportBody", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Battery Percentage Icon version {0} has run into an error. A report is sent to the developer automatically. You can turn this off in the settings.
         ///
         ///{1}.
@@ -294,6 +139,17 @@ namespace Percentage.App.Resources {
         public static string App_ErrorReportAutomaticBody {
             get {
                 return ResourceManager.GetString("App_ErrorReportAutomaticBody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Battery Percentage Icon version {0} has run into an error. Do you want to send a report to the developer?
+        ///
+        ///{1}.
+        /// </summary>
+        public static string App_ErrorReportBody {
+            get {
+                return ResourceManager.GetString("App_ErrorReportBody", resourceCulture);
             }
         }
         
@@ -533,6 +389,276 @@ namespace Percentage.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Always send.
+        /// </summary>
+        public static string ErrorReport_AlwaysSend {
+            get {
+                return ResourceManager.GetString("ErrorReport_AlwaysSend", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete.
+        /// </summary>
+        public static string ErrorReport_Delete {
+            get {
+                return ResourceManager.GetString("ErrorReport_Delete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You can send a report to the developer to help fix this.
+        /// </summary>
+        public static string ErrorReport_Description {
+            get {
+                return ResourceManager.GetString("ErrorReport_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to There are no unsent error reports.
+        /// </summary>
+        public static string ErrorReport_Empty {
+            get {
+                return ResourceManager.GetString("ErrorReport_Empty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Please report errors to help improve the app. You can also have them sent automatically.
+        /// </summary>
+        public static string ErrorReport_NotificationBody {
+            get {
+                return ResourceManager.GetString("ErrorReport_NotificationBody", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Copy to clipboard.
+        /// </summary>
+        public static string Copy_Tooltip {
+            get {
+                return ResourceManager.GetString("Copy_Tooltip", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nothing to copy.
+        /// </summary>
+        public static string Copy_NothingToCopyTitle {
+            get {
+                return ResourceManager.GetString("Copy_NothingToCopyTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to There was nothing to copy to the clipboard.
+        /// </summary>
+        public static string Copy_NothingToCopyBody {
+            get {
+                return ResourceManager.GetString("Copy_NothingToCopyBody", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Copied to clipboard.
+        /// </summary>
+        public static string Copy_CopiedTitle {
+            get {
+                return ResourceManager.GetString("Copy_CopiedTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unsent error reports: {0}.
+        /// </summary>
+        public static string ErrorReport_ReminderTitle {
+            get {
+                return ResourceManager.GetString("ErrorReport_ReminderTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Send report.
+        /// </summary>
+        public static string ErrorReport_Send {
+            get {
+                return ResourceManager.GetString("ErrorReport_Send", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Send all.
+        /// </summary>
+        public static string ErrorReport_SendAll {
+            get {
+                return ResourceManager.GetString("ErrorReport_SendAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The report could not be sent. Check your internet connection or try again later.
+        /// </summary>
+        public static string ErrorReport_SendFailure {
+            get {
+                return ResourceManager.GetString("ErrorReport_SendFailure", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sent. Thank you!.
+        /// </summary>
+        public static string ErrorReport_SendSuccess {
+            get {
+                return ResourceManager.GetString("ErrorReport_SendSuccess", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show report.
+        /// </summary>
+        public static string ErrorReport_Show {
+            get {
+                return ResourceManager.GetString("ErrorReport_Show", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Hide report.
+        /// </summary>
+        public static string ErrorReport_Hide {
+            get {
+                return ResourceManager.GetString("ErrorReport_Hide", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add level.
+        /// </summary>
+        public static string Levels_Add {
+            get {
+                return ResourceManager.GetString("Levels_Add", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to When the battery charges to.
+        /// </summary>
+        public static string Levels_ChargesTo {
+            get {
+                return ResourceManager.GetString("Levels_ChargesTo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Charges to {0}%.
+        /// </summary>
+        public static string Levels_ChargesToRule {
+            get {
+                return ResourceManager.GetString("Levels_ChargesToRule", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Changes the global look while the battery is charging.
+        /// </summary>
+        public static string Levels_ChargingDescription {
+            get {
+                return ResourceManager.GetString("Levels_ChargingDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Are you sure you want to delete “{0}”?.
+        /// </summary>
+        public static string Levels_DeleteDialogContent {
+            get {
+                return ResourceManager.GetString("Levels_DeleteDialogContent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete battery level.
+        /// </summary>
+        public static string Levels_DeleteDialogTitle {
+            get {
+                return ResourceManager.GetString("Levels_DeleteDialogTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to When the battery drops to.
+        /// </summary>
+        public static string Levels_DropsTo {
+            get {
+                return ResourceManager.GetString("Levels_DropsTo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Drops to {0}%.
+        /// </summary>
+        public static string Levels_DropsToRule {
+            get {
+                return ResourceManager.GetString("Levels_DropsToRule", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Global look.
+        /// </summary>
+        public static string Levels_GlobalLook {
+            get {
+                return ResourceManager.GetString("Levels_GlobalLook", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Used by every level that has no look of its own.
+        /// </summary>
+        public static string Levels_GlobalLookDescription {
+            get {
+                return ResourceManager.GetString("Levels_GlobalLookDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Name.
+        /// </summary>
+        public static string Levels_Name {
+            get {
+                return ResourceManager.GetString("Levels_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to New level.
+        /// </summary>
+        public static string Levels_NewLevel {
+            get {
+                return ResourceManager.GetString("Levels_NewLevel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Notification.
+        /// </summary>
+        public static string Levels_Notify {
+            get {
+                return ResourceManager.GetString("Levels_Notify", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use global look.
+        /// </summary>
+        public static string Levels_UseGlobal {
+            get {
+                return ResourceManager.GetString("Levels_UseGlobal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Battery Percentage Icon.
         /// </summary>
         public static string Main_WindowTitle {
@@ -551,11 +677,11 @@ namespace Percentage.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Error report.
+        ///   Looks up a localized string similar to Battery levels.
         /// </summary>
-        public static string Nav_ErrorReport {
+        public static string Nav_BatteryLevels {
             get {
-                return ResourceManager.GetString("Nav_ErrorReport", resourceCulture);
+                return ResourceManager.GetString("Nav_BatteryLevels", resourceCulture);
             }
         }
         
@@ -565,6 +691,15 @@ namespace Percentage.App.Resources {
         public static string Nav_Details {
             get {
                 return ResourceManager.GetString("Nav_Details", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Error report.
+        /// </summary>
+        public static string Nav_ErrorReport {
+            get {
+                return ResourceManager.GetString("Nav_ErrorReport", resourceCulture);
             }
         }
         
@@ -737,24 +872,6 @@ namespace Percentage.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Battery levels &amp; notifications.
-        /// </summary>
-        public static string Settings_BatteryLevelsAndNotifications {
-            get {
-                return ResourceManager.GetString("Settings_BatteryLevelsAndNotifications", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Change notifications for different battery levels.
-        /// </summary>
-        public static string Settings_BatteryLevelsAndNotificationsDescription {
-            get {
-                return ResourceManager.GetString("Settings_BatteryLevelsAndNotificationsDescription", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Double click activation.
         /// </summary>
         public static string Settings_DoubleClickActivation {
@@ -872,15 +989,6 @@ namespace Percentage.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Normal.
-        /// </summary>
-        public static string Settings_LevelNormal {
-            get {
-                return ResourceManager.GetString("Settings_LevelNormal", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Power &amp; battery.
         /// </summary>
         public static string Settings_PowerAndBattery {
@@ -895,24 +1003,6 @@ namespace Percentage.App.Resources {
         public static string Settings_PowerAndBatteryDescription {
             get {
                 return ResourceManager.GetString("Settings_PowerAndBatteryDescription", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Send error reports automatically.
-        /// </summary>
-        public static string Settings_SendErrorReports {
-            get {
-                return ResourceManager.GetString("Settings_SendErrorReports", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Send a report to the developer when the app runs into an error. Unsent error reports are sent too.
-        /// </summary>
-        public static string Settings_SendErrorReportsDescription {
-            get {
-                return ResourceManager.GetString("Settings_SendErrorReportsDescription", resourceCulture);
             }
         }
         
@@ -935,7 +1025,7 @@ namespace Percentage.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Are you sure you want to reset all settings to their default values?.
+        ///   Looks up a localized string similar to Are you sure you want to reset all settings to their default values? This also deletes the battery levels that you added..
         /// </summary>
         public static string Settings_ResetDialogContent {
             get {
@@ -958,6 +1048,24 @@ namespace Percentage.App.Resources {
         public static string Settings_ResetDialogTitle {
             get {
                 return ResourceManager.GetString("Settings_ResetDialogTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Send error reports automatically.
+        /// </summary>
+        public static string Settings_SendErrorReports {
+            get {
+                return ResourceManager.GetString("Settings_SendErrorReports", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Send a report to the developer when the app runs into an error. Unsent error reports are sent too.
+        /// </summary>
+        public static string Settings_SendErrorReportsDescription {
+            get {
+                return ResourceManager.GetString("Settings_SendErrorReportsDescription", resourceCulture);
             }
         }
         
@@ -989,15 +1097,6 @@ namespace Percentage.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Change tray icon background colour for different battery levels.
-        /// </summary>
-        public static string Settings_TrayIconBackgroundColourDescription {
-            get {
-                return ResourceManager.GetString("Settings_TrayIconBackgroundColourDescription", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Tray icon colour.
         /// </summary>
         public static string Settings_TrayIconColour {
@@ -1007,29 +1106,11 @@ namespace Percentage.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Change tray icon colour for different battery levels.
-        /// </summary>
-        public static string Settings_TrayIconColourDescription {
-            get {
-                return ResourceManager.GetString("Settings_TrayIconColourDescription", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Tray icon font.
         /// </summary>
         public static string Settings_TrayIconFont {
             get {
                 return ResourceManager.GetString("Settings_TrayIconFont", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Change tray icon font, size and style.
-        /// </summary>
-        public static string Settings_TrayIconFontDescription {
-            get {
-                return ResourceManager.GetString("Settings_TrayIconFontDescription", resourceCulture);
             }
         }
         

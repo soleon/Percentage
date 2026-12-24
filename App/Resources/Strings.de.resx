@@ -503,10 +503,6 @@ Bitte schließen Sie laufende Anwendungen oder Hintergrunddienste, um Speicher f
     <value>Schriftart des Tray-Symbols</value>
         <comment>Header of the tray icon font expander card on the Settings page.</comment>
   </data>
-    <data name="Settings_TrayIconFontDescription" xml:space="preserve">
-    <value>Schriftart, Größe und Stil des Tray-Symbols ändern</value>
-        <comment>Description below the tray icon font expander.</comment>
-  </data>
     <data name="Settings_FontSize" xml:space="preserve">
     <value>Größe</value>
         <comment>Label next to the tray icon font size slider.</comment>
@@ -515,17 +511,9 @@ Bitte schließen Sie laufende Anwendungen oder Hintergrunddienste, um Speicher f
     <value>Farbe des Tray-Symbols</value>
         <comment>Header of the tray icon colour expander card on the Settings page.</comment>
   </data>
-    <data name="Settings_TrayIconColourDescription" xml:space="preserve">
-    <value>Farbe des Tray-Symbols für verschiedene Akkustände ändern</value>
-        <comment>Description below the tray icon colour expander.</comment>
-  </data>
     <data name="Settings_TrayIconBackgroundColour" xml:space="preserve">
     <value>Hintergrundfarbe des Tray-Symbols</value>
         <comment>Header of the tray icon background colour expander card on the Settings page.</comment>
-  </data>
-    <data name="Settings_TrayIconBackgroundColourDescription" xml:space="preserve">
-    <value>Hintergrundfarbe des Tray-Symbols für verschiedene Akkustände ändern</value>
-        <comment>Description below the tray icon background colour expander.</comment>
   </data>
     <data name="Settings_LevelCritical" xml:space="preserve">
     <value>Kritisch</value>
@@ -543,21 +531,9 @@ Bitte schließen Sie laufende Anwendungen oder Hintergrunddienste, um Speicher f
     <value>Wird geladen</value>
         <comment>Label for the charging battery level (used in colour settings).</comment>
   </data>
-    <data name="Settings_LevelNormal" xml:space="preserve">
-    <value>Normal</value>
-        <comment>Label for the normal battery level (used in colour settings).</comment>
-  </data>
     <data name="Settings_LevelFull" xml:space="preserve">
     <value>Voll</value>
         <comment>Label for the full (100%) battery level (used in notification settings).</comment>
-  </data>
-    <data name="Settings_BatteryLevelsAndNotifications" xml:space="preserve">
-    <value>Akkustände &amp; Benachrichtigungen</value>
-        <comment>Header of the battery-levels-and-notifications expander card on the Settings page.</comment>
-  </data>
-    <data name="Settings_BatteryLevelsAndNotificationsDescription" xml:space="preserve">
-    <value>Benachrichtigungen für verschiedene Akkustände ändern</value>
-        <comment>Description below the battery levels and notifications expander.</comment>
   </data>
     <data name="Settings_PowerAndBattery" xml:space="preserve">
     <value>Energie &amp; Akku</value>
@@ -624,7 +600,7 @@ Um ihn wieder zu aktivieren, entfernen Sie alle Systemrichtlinien, die den autom
         <comment>Title of the reset-all-settings confirmation dialog.</comment>
   </data>
     <data name="Settings_ResetDialogContent" xml:space="preserve">
-    <value>Möchten Sie wirklich alle Einstellungen auf die Standardwerte zurücksetzen?</value>
+    <value>Möchten Sie wirklich alle Einstellungen auf die Standardwerte zurücksetzen? Dabei werden auch die von Ihnen hinzugefügten Akkustände gelöscht.</value>
         <comment>Body of the reset-all-settings confirmation dialog.</comment>
   </data>
     <data name="Settings_ResetDialogReset" xml:space="preserve">
@@ -656,5 +632,65 @@ Um ihn wieder zu aktivieren, entfernen Sie alle Systemrichtlinien, die den autom
     <data name="Readable_MinutePlural" xml:space="preserve">
     <value>{0} Minuten</value>
         <comment>Time-span fragment used when the minute count is greater than 1. {0} = integer number of minutes.</comment>
+  </data>
+    <data name="Nav_BatteryLevels" xml:space="preserve">
+    <value>Akkustände</value>
+        <comment>Navigation menu item that opens the battery levels page.</comment>
+  </data>
+    <data name="Levels_GlobalLook" xml:space="preserve">
+    <value>Allgemeine Darstellung</value>
+        <comment>Title of the tray icon look (font and colours) that the battery levels share.</comment>
+  </data>
+    <data name="Levels_GlobalLookDescription" xml:space="preserve">
+    <value>Gilt für jeden Akkustand ohne eigene Darstellung</value>
+        <comment>Description below the global look.</comment>
+  </data>
+    <data name="Levels_ChargingDescription" xml:space="preserve">
+    <value>Ändert die allgemeine Darstellung, während der Akku geladen wird</value>
+        <comment>Description of the tray icon look while the battery is charging.</comment>
+  </data>
+    <data name="Levels_UseGlobal" xml:space="preserve">
+    <value>Allgemeine Darstellung verwenden</value>
+        <comment>Switch next to a font or colour setting: use the one of the global look instead of an own one.</comment>
+  </data>
+    <data name="Levels_DropsTo" xml:space="preserve">
+    <value>Wenn der Akku sinkt auf</value>
+        <comment>Choice of when a battery level applies: at or below a percentage while the battery is not charging.</comment>
+  </data>
+    <data name="Levels_ChargesTo" xml:space="preserve">
+    <value>Wenn der Akku geladen ist auf</value>
+        <comment>Choice of when a battery level applies: at or above a percentage while the PC is plugged in.</comment>
+  </data>
+    <data name="Levels_DropsToRule" xml:space="preserve">
+    <value>Sinkt auf {0} %</value>
+        <comment>When a battery level applies, below its name. {0} = percentage.</comment>
+  </data>
+    <data name="Levels_ChargesToRule" xml:space="preserve">
+    <value>Geladen auf {0} %</value>
+        <comment>When a battery level applies, below its name. {0} = percentage.</comment>
+  </data>
+    <data name="Levels_Name" xml:space="preserve">
+    <value>Name</value>
+        <comment>Label of the text box for the name of a battery level.</comment>
+  </data>
+    <data name="Levels_Notify" xml:space="preserve">
+    <value>Benachrichtigung</value>
+        <comment>Label of the switch that turns the notification of a battery level on or off.</comment>
+  </data>
+    <data name="Levels_Add" xml:space="preserve">
+    <value>Akkustand hinzufügen</value>
+        <comment>Button that adds a battery level.</comment>
+  </data>
+    <data name="Levels_NewLevel" xml:space="preserve">
+    <value>Neuer Akkustand</value>
+        <comment>Name of a battery level that the user has not named yet.</comment>
+  </data>
+    <data name="Levels_DeleteDialogTitle" xml:space="preserve">
+    <value>Akkustand löschen</value>
+        <comment>Title of the dialog that asks before a battery level is deleted.</comment>
+  </data>
+    <data name="Levels_DeleteDialogContent" xml:space="preserve">
+    <value>Möchten Sie „{0}“ wirklich löschen?</value>
+        <comment>Text of the dialog that asks before a battery level is deleted. {0} = name of the level.</comment>
   </data>
 </root>

@@ -1,0 +1,148 @@
+<UserControl x:Class="Percentage.App.Controls.BatteryLookEditor"
+             x:ClassModifier="internal"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:controls="clr-namespace:Percentage.App.Controls"
+             xmlns:loc="clr-namespace:Percentage.App.Localization">
+    <UserControl.Resources>
+        <!-- Hidden for the global look, which has nothing to follow. -->
+        <Style TargetType="ui:ToggleSwitch"
+               BasedOn="{StaticResource {x:Type ui:ToggleSwitch}}"
+               x:Key="UseGlobalStyle">
+            <Setter Property="Content"
+                    Value="{loc:Localize Levels_UseGlobal}" />
+            <Setter Property="Margin"
+                    Value="12,0,0,0" />
+            <Setter Property="DockPanel.Dock"
+                    Value="Right" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsGlobal, RelativeSource={RelativeSource AncestorType=controls:BatteryLookEditor}}"
+                             Value="True">
+                    <Setter Property="Visibility"
+                            Value="Collapsed" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+    <StackPanel>
+        <DockPanel Margin="0,12,0,0">
+            <ui:ToggleSwitch Style="{StaticResource UseGlobalStyle}"
+                             IsChecked="{Binding UsesGlobalFont}"
+                             />
+            <ui:TextBlock FontTypography="BodyStrong"
+                          Text="{loc:Localize Settings_TrayIconFont}" />
+        </DockPanel>
+        <StackPanel Margin="0,8,0,0">
+            <StackPanel.Style>
+                <Style TargetType="StackPanel">
+                    <Style.Triggers>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding UsesGlobalFont}"
+                                           Value="True" />
+                                <Condition Binding="{Binding IsGlobal, RelativeSource={RelativeSource AncestorType=controls:BatteryLookEditor}}"
+                                           Value="False" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="Visibility"
+                                    Value="Collapsed" />
+                        </MultiDataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </StackPanel.Style>
+            <DockPanel>
+                <ToggleButton Content="{ui:SymbolIcon TextUnderline20}"
+                              VerticalAlignment="Stretch"
+                              IsChecked="{Binding IsFontUnderlined}"
+                              DockPanel.Dock="Right"
+                              Margin="5,0,0,0" />
+                <ToggleButton Content="{ui:SymbolIcon TextBold20}"
+                              VerticalAlignment="Stretch"
+                              IsChecked="{Binding IsFontBold}"
+                              DockPanel.Dock="Right" />
+                <ComboBox Margin="0,0,5,0"
+                          AutomationProperties.Name="{loc:Localize Settings_TrayIconFont}"
+                          SelectedValuePath="Source"
+                          SelectedValue="{Binding FontFamily}"
+                          ItemsSource="{x:Static Fonts.SystemFontFamilies}">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock FontFamily="{Binding Converter={x:Static controls:UsableFontConverter.Instance}}"
+                                       Text="{Binding Source}"
+                                       VerticalAlignment="Center" />
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+            </DockPanel>
+            <DockPanel>
+                <TextBlock Text="{loc:Localize Settings_FontSize}" />
+                <TextBlock DockPanel.Dock="Right"
+                           Text="{Binding FontSize}" />
+                <Slider Margin="12"
+                        TickPlacement="Both"
+                        Minimum="4"
+                        Maximum="28"
+                        IsSnapToTickEnabled="True"
+                        AutomationProperties.Name="{loc:Localize Settings_FontSize}"
+                        Value="{Binding FontSize}" />
+            </DockPanel>
+        </StackPanel>
+
+        <DockPanel Margin="0,12,0,0">
+            <ui:ToggleSwitch Style="{StaticResource UseGlobalStyle}"
+                             IsChecked="{Binding UsesGlobalForeground}" />
+            <ui:TextBlock FontTypography="BodyStrong"
+                          Text="{loc:Localize Settings_TrayIconColour}" />
+        </DockPanel>
+        <controls:AccentColourPicker Margin="0,8,0,0"
+                                     IsAutoColour="{Binding IsForegroundAuto}"
+                                     SelectedColour="{Binding Foreground}">
+            <controls:AccentColourPicker.Style>
+                <Style TargetType="controls:AccentColourPicker"
+                       BasedOn="{StaticResource {x:Type controls:AccentColourPicker}}">
+                    <Style.Triggers>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding UsesGlobalForeground}"
+                                           Value="True" />
+                                <Condition Binding="{Binding IsGlobal, RelativeSource={RelativeSource AncestorType=controls:BatteryLookEditor}}"
+                                           Value="False" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="Visibility"
+                                    Value="Collapsed" />
+                        </MultiDataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </controls:AccentColourPicker.Style>
+        </controls:AccentColourPicker>
+
+        <DockPanel Margin="0,12,0,0">
+            <ui:ToggleSwitch Style="{StaticResource UseGlobalStyle}"
+                             IsChecked="{Binding UsesGlobalBackground}" />
+            <ui:TextBlock FontTypography="BodyStrong"
+                          Text="{loc:Localize Settings_TrayIconBackgroundColour}" />
+        </DockPanel>
+        <controls:AccentColourPicker Margin="0,8,0,0"
+                                     IsAutoTransparent="True"
+                                     IsAutoColour="{Binding IsBackgroundAuto}"
+                                     SelectedColour="{Binding Background}">
+            <controls:AccentColourPicker.Style>
+                <Style TargetType="controls:AccentColourPicker"
+                       BasedOn="{StaticResource {x:Type controls:AccentColourPicker}}">
+                    <Style.Triggers>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding UsesGlobalBackground}"
+                                           Value="True" />
+                                <Condition Binding="{Binding IsGlobal, RelativeSource={RelativeSource AncestorType=controls:BatteryLookEditor}}"
+                                           Value="False" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="Visibility"
+                                    Value="Collapsed" />
+                        </MultiDataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </controls:AccentColourPicker.Style>
+        </controls:AccentColourPicker>
+    </StackPanel>
+</UserControl>

@@ -1,95 +1,110 @@
+using System.Collections.ObjectModel;
+using System.Globalization;
 using System.Windows;
-using static Percentage.App.Services.BatteryNotificationCategory;
 
 namespace Percentage.App.Tests;
 
 public sealed class NotificationGateTests
 {
-    private static readonly DateTime Start = new(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+    private const PowerLineStatus Plugged = PowerLineStatus.Online;
+    private const PowerLineStatus Battery = PowerLineStatus.Offline;
     private readonly NotificationGate _gate = new();
+    private readonly ObservableCollection<BatteryLevel> _levels = BatteryLevelSettings.CreateDefault().Levels;
 
-    private bool Notify(BatteryNotificationCategory category, int percent, PowerLineStatus line, int minutes = 0) =>
-        _gate.ShouldNotify(category, percent, line, 80, Start.AddMinutes(minutes));
-
-    [Fact]
-    public void High_is_shown_again_after_the_battery_was_used_below_the_threshold()
+    // The percentage of the level that is shown, or null for no notification.
+    private int? Notify(int percent, PowerLineStatus line, bool isCharging = false)
     {
-        Assert.True(Notify(High, 80, PowerLineStatus.Online));
-        Assert.False(Notify(High, 81, PowerLineStatus.Online, 10));
-        Assert.False(Notify(None, 50, PowerLineStatus.Offline, 100));
-        Assert.True(Notify(High, 80, PowerLineStatus.Online, 200));
+        var decision = BatteryEvaluator.Evaluate(
+            new BatteryReadings(isCharging ? BatteryChargeStatus.Charging : BatteryChargeStatus.High, line,
+                percent / 100f, 0, null, null, null, null), _levels, CultureInfo.InvariantCulture);
+        return _gate.ShouldNotify(decision, line == Plugged, _levels) ? decision.Level!.Percent : null;
     }
 
     [Fact]
-    public void High_is_not_repeated_while_plugged_in_or_when_draining_through_the_threshold()
+    public void Charge_level_is_shown_again_after_the_battery_was_used_below_it()
     {
-        Assert.True(Notify(High, 80, PowerLineStatus.Online));
-        Assert.False(Notify(None, 79, PowerLineStatus.Online, 10));
-        Assert.False(Notify(High, 80, PowerLineStatus.Online, 20));
-        Assert.False(Notify(None, 85, PowerLineStatus.Offline, 30));
-        Assert.False(Notify(High, 80, PowerLineStatus.Offline, 40));
+        Assert.Equal(80, Notify(80, Plugged, true));
+        Assert.Null(Notify(81, Plugged, true));
+        Assert.Null(Notify(79, Battery));
+        Assert.Equal(80, Notify(80, Plugged, true));
     }
 
     [Fact]
-    public void Full_is_shown_again_after_the_battery_was_used()
+    public void Charge_level_is_not_repeated_at_a_charge_limit()
     {
-        Assert.True(Notify(Full, 100, PowerLineStatus.Online));
-        Assert.False(Notify(Full, 100, PowerLineStatus.Offline, 10));
-        Assert.False(Notify(None, 95, PowerLineStatus.Offline, 20));
-        Assert.True(Notify(Full, 100, PowerLineStatus.Online, 30));
+        Assert.Equal(80, Notify(80, Plugged));
+        Assert.Null(Notify(79, Plugged));
+        Assert.Null(Notify(80, Plugged, true));
     }
 
     [Fact]
-    public void High_and_Full_are_not_repeated_by_top_ups_or_on_the_way_down()
+    public void Passed_charge_level_is_not_shown_by_top_ups_or_on_the_way_down()
     {
-        Assert.True(Notify(High, 80, PowerLineStatus.Online));
-        Assert.True(Notify(Full, 100, PowerLineStatus.Online, 60));
-        Assert.False(Notify(High, 97, PowerLineStatus.Online, 120));
-        Assert.False(Notify(Full, 100, PowerLineStatus.Online, 130));
-        Assert.False(Notify(None, 90, PowerLineStatus.Offline, 200));
-        Assert.False(Notify(High, 80, PowerLineStatus.Offline, 260));
+        Assert.Equal(80, Notify(80, Plugged, true));
+        Assert.Equal(100, Notify(100, Plugged));
+        Assert.Null(Notify(97, Plugged, true));
+        Assert.Null(Notify(100, Plugged));
+        Assert.Null(Notify(90, Battery));
+        Assert.Null(Notify(91, Plugged, true));
+        Assert.Equal(100, Notify(100, Plugged));
     }
 
     [Fact]
-    public void High_and_Full_are_shown_again_after_the_battery_drained_during_sleep()
+    public void Charge_levels_are_shown_again_after_the_battery_drained_during_sleep()
     {
-        Assert.True(Notify(Full, 100, PowerLineStatus.Online));
-        Assert.False(Notify(None, 62, PowerLineStatus.Online, 600));
-        Assert.True(Notify(High, 80, PowerLineStatus.Online, 630));
-        Assert.True(Notify(Full, 100, PowerLineStatus.Online, 660));
+        Assert.Equal(100, Notify(100, Plugged));
+        Assert.Null(Notify(62, Plugged, true));
+        Assert.Equal(80, Notify(80, Plugged, true));
+        Assert.Equal(100, Notify(100, Plugged));
     }
 
     [Fact]
-    public void Low_is_shown_after_the_clock_was_set_back()
+    public void Charge_level_is_shown_at_a_raised_percentage()
     {
-        Assert.True(Notify(Low, 20, PowerLineStatus.Offline, 480));
-        Assert.True(Notify(Low, 19, PowerLineStatus.Offline));
+        Assert.Equal(80, Notify(80, Plugged, true));
+        _levels[2].Percent = 90;
+        Assert.Null(Notify(85, Plugged, true));
+        Assert.Equal(90, Notify(90, Plugged, true));
     }
 
     [Fact]
-    public void High_is_shown_at_a_raised_threshold()
+    public void Drop_levels_are_shown_once_when_the_percentage_flickers()
     {
-        Assert.True(_gate.ShouldNotify(High, 80, PowerLineStatus.Online, 80, Start));
-        Assert.False(_gate.ShouldNotify(None, 85, PowerLineStatus.Online, 90, Start));
-        Assert.True(_gate.ShouldNotify(High, 90, PowerLineStatus.Online, 90, Start));
+        Assert.Equal(20, Notify(20, Battery));
+        Assert.Null(Notify(21, Battery));
+        Assert.Null(Notify(20, Battery));
+        Assert.Equal(10, Notify(10, Battery));
+        Assert.Null(Notify(11, Battery));
+        Assert.Null(Notify(10, Battery));
+        Assert.Null(Notify(3, Battery));
     }
 
     [Fact]
-    public void Critical_interrupts_Low_once_when_the_percentage_flickers()
+    public void Drop_level_is_shown_again_after_charging_above_it()
     {
-        Assert.True(Notify(Low, 11, PowerLineStatus.Offline));
-        Assert.True(Notify(Critical, 10, PowerLineStatus.Offline, 1));
-        Assert.False(Notify(Low, 11, PowerLineStatus.Offline, 2));
-        Assert.False(Notify(Critical, 10, PowerLineStatus.Offline, 3));
-        Assert.True(Notify(Critical, 9, PowerLineStatus.Offline, 7));
+        Assert.Equal(10, Notify(9, Battery));
+        Assert.Null(Notify(12, Plugged, true));
+        Assert.Null(Notify(12, Battery)); // The higher level was passed before.
+        Assert.Equal(10, Notify(10, Battery));
+        Assert.Null(Notify(21, Plugged, true));
+        Assert.Equal(20, Notify(20, Battery));
     }
 
     [Fact]
-    public void Low_repeats_only_after_the_reminder_interval()
+    public void Level_without_notification_is_not_shown()
     {
-        Assert.True(Notify(Low, 20, PowerLineStatus.Offline));
-        Assert.False(Notify(None, 21, PowerLineStatus.Offline, 1));
-        Assert.False(Notify(Low, 20, PowerLineStatus.Offline, 5));
-        Assert.True(Notify(Low, 20, PowerLineStatus.Offline, 6));
+        _levels[1].Notifies = false;
+        Assert.Null(Notify(20, Battery));
+    }
+
+    [Fact]
+    public void Missing_battery_changes_nothing()
+    {
+        Assert.Equal(20, Notify(20, Battery));
+        var unknown = BatteryEvaluator.Evaluate(
+            new BatteryReadings(BatteryChargeStatus.Unknown, Battery, 0, 0, null, null, null, null), _levels,
+            CultureInfo.InvariantCulture);
+        Assert.False(_gate.ShouldNotify(unknown, false, _levels));
+        Assert.Null(Notify(20, Battery));
     }
 }

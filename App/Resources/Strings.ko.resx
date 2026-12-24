@@ -503,10 +503,6 @@
     <value>트레이 아이콘 글꼴</value>
         <comment>Header of the tray icon font expander card on the Settings page.</comment>
   </data>
-    <data name="Settings_TrayIconFontDescription" xml:space="preserve">
-    <value>트레이 아이콘의 글꼴, 크기, 스타일을 변경합니다</value>
-        <comment>Description below the tray icon font expander.</comment>
-  </data>
     <data name="Settings_FontSize" xml:space="preserve">
     <value>크기</value>
         <comment>Label next to the tray icon font size slider.</comment>
@@ -515,17 +511,9 @@
     <value>트레이 아이콘 색상</value>
         <comment>Header of the tray icon colour expander card on the Settings page.</comment>
   </data>
-    <data name="Settings_TrayIconColourDescription" xml:space="preserve">
-    <value>배터리 잔량 수준에 따라 트레이 아이콘 색상을 변경합니다</value>
-        <comment>Description below the tray icon colour expander.</comment>
-  </data>
     <data name="Settings_TrayIconBackgroundColour" xml:space="preserve">
     <value>트레이 아이콘 배경색</value>
         <comment>Header of the tray icon background colour expander card on the Settings page.</comment>
-  </data>
-    <data name="Settings_TrayIconBackgroundColourDescription" xml:space="preserve">
-    <value>배터리 잔량 수준에 따라 트레이 아이콘 배경색을 변경합니다</value>
-        <comment>Description below the tray icon background colour expander.</comment>
   </data>
     <data name="Settings_LevelCritical" xml:space="preserve">
     <value>위험</value>
@@ -543,21 +531,9 @@
     <value>충전 중</value>
         <comment>Label for the charging battery level (used in colour settings).</comment>
   </data>
-    <data name="Settings_LevelNormal" xml:space="preserve">
-    <value>보통</value>
-        <comment>Label for the normal battery level (used in colour settings).</comment>
-  </data>
     <data name="Settings_LevelFull" xml:space="preserve">
     <value>완충</value>
         <comment>Label for the full (100%) battery level (used in notification settings).</comment>
-  </data>
-    <data name="Settings_BatteryLevelsAndNotifications" xml:space="preserve">
-    <value>배터리 잔량 및 알림</value>
-        <comment>Header of the battery-levels-and-notifications expander card on the Settings page.</comment>
-  </data>
-    <data name="Settings_BatteryLevelsAndNotificationsDescription" xml:space="preserve">
-    <value>배터리 잔량 수준에 따라 알림을 변경합니다</value>
-        <comment>Description below the battery levels and notifications expander.</comment>
   </data>
     <data name="Settings_PowerAndBattery" xml:space="preserve">
     <value>전원 및 배터리</value>
@@ -624,7 +600,7 @@
         <comment>Title of the reset-all-settings confirmation dialog.</comment>
   </data>
     <data name="Settings_ResetDialogContent" xml:space="preserve">
-    <value>모든 설정을 기본값으로 초기화하시겠습니까?</value>
+    <value>모든 설정을 기본값으로 초기화하시겠습니까? 추가한 배터리 수준도 삭제됩니다.</value>
         <comment>Body of the reset-all-settings confirmation dialog.</comment>
   </data>
     <data name="Settings_ResetDialogReset" xml:space="preserve">
@@ -656,5 +632,65 @@
     <data name="Readable_MinutePlural" xml:space="preserve">
     <value>{0}분</value>
         <comment>Time-span fragment used when the minute count is greater than 1. {0} = integer number of minutes.</comment>
+  </data>
+    <data name="Nav_BatteryLevels" xml:space="preserve">
+    <value>배터리 수준</value>
+        <comment>Navigation menu item that opens the battery levels page.</comment>
+  </data>
+    <data name="Levels_GlobalLook" xml:space="preserve">
+    <value>공통 모양</value>
+        <comment>Title of the tray icon look (font and colours) that the battery levels share.</comment>
+  </data>
+    <data name="Levels_GlobalLookDescription" xml:space="preserve">
+    <value>고유한 모양이 없는 모든 수준에 사용됩니다</value>
+        <comment>Description below the global look.</comment>
+  </data>
+    <data name="Levels_ChargingDescription" xml:space="preserve">
+    <value>배터리가 충전되는 동안 공통 모양을 변경합니다</value>
+        <comment>Description of the tray icon look while the battery is charging.</comment>
+  </data>
+    <data name="Levels_UseGlobal" xml:space="preserve">
+    <value>공통 모양 사용</value>
+        <comment>Switch next to a font or colour setting: use the one of the global look instead of an own one.</comment>
+  </data>
+    <data name="Levels_DropsTo" xml:space="preserve">
+    <value>배터리가 다음까지 떨어질 때</value>
+        <comment>Choice of when a battery level applies: at or below a percentage while the battery is not charging.</comment>
+  </data>
+    <data name="Levels_ChargesTo" xml:space="preserve">
+    <value>배터리가 다음까지 충전될 때</value>
+        <comment>Choice of when a battery level applies: at or above a percentage while the PC is plugged in.</comment>
+  </data>
+    <data name="Levels_DropsToRule" xml:space="preserve">
+    <value>{0}%까지 떨어질 때</value>
+        <comment>When a battery level applies, below its name. {0} = percentage.</comment>
+  </data>
+    <data name="Levels_ChargesToRule" xml:space="preserve">
+    <value>{0}%까지 충전될 때</value>
+        <comment>When a battery level applies, below its name. {0} = percentage.</comment>
+  </data>
+    <data name="Levels_Name" xml:space="preserve">
+    <value>이름</value>
+        <comment>Label of the text box for the name of a battery level.</comment>
+  </data>
+    <data name="Levels_Notify" xml:space="preserve">
+    <value>알림</value>
+        <comment>Label of the switch that turns the notification of a battery level on or off.</comment>
+  </data>
+    <data name="Levels_Add" xml:space="preserve">
+    <value>수준 추가</value>
+        <comment>Button that adds a battery level.</comment>
+  </data>
+    <data name="Levels_NewLevel" xml:space="preserve">
+    <value>새 수준</value>
+        <comment>Name of a battery level that the user has not named yet.</comment>
+  </data>
+    <data name="Levels_DeleteDialogTitle" xml:space="preserve">
+    <value>배터리 수준 삭제</value>
+        <comment>Title of the dialog that asks before a battery level is deleted.</comment>
+  </data>
+    <data name="Levels_DeleteDialogContent" xml:space="preserve">
+    <value>"{0}"을(를) 삭제하시겠습니까?</value>
+        <comment>Text of the dialog that asks before a battery level is deleted. {0} = name of the level.</comment>
   </data>
 </root>

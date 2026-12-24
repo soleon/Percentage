@@ -7,16 +7,7 @@ public sealed class BatteryEvaluatorTests
 {
     private static readonly CultureInfo Invariant = CultureInfo.InvariantCulture;
 
-    private static BatteryEvaluator.Thresholds DefaultThresholds()
-    {
-        return new BatteryEvaluator.Thresholds(10,
-            20,
-            80,
-            true,
-            true,
-            true,
-            true);
-    }
+    private readonly IReadOnlyList<BatteryLevel> _levels = BatteryLevelSettings.CreateDefault().Levels;
 
     private static BatteryReadings Readings(
         BatteryChargeStatus status = BatteryChargeStatus.High,
@@ -30,16 +21,16 @@ public sealed class BatteryEvaluatorTests
         new(status, line, percent, seconds, rateMilliwatts, fullMwh, remainingMwh, designMwh);
 
     [Fact]
-    public void Charging_at_high_threshold_returns_High_notification()
+    public void Charging_at_high_level_returns_High()
     {
         var d = BatteryEvaluator.Evaluate(
             Readings(BatteryChargeStatus.Charging, PowerLineStatus.Online, 0.80f,
                 rateMilliwatts: 5000, fullMwh: 50000, remainingMwh: 40000),
-            DefaultThresholds(), Invariant);
+            _levels, Invariant);
 
         Assert.Equal(BatterySituation.Charging, d.Situation);
-        Assert.Equal(BatteryVisualCategory.Charging, d.VisualCategory);
-        Assert.Equal(BatteryNotificationCategory.High, d.Notification);
+        Assert.True(d.IsCharging);
+        Assert.Equal(BatteryLevel.HighId, d.Level?.Id);
         Assert.Equal("80", d.TrayIconText);
     }
 
@@ -49,46 +40,58 @@ public sealed class BatteryEvaluatorTests
         var d = BatteryEvaluator.Evaluate(
             Readings(BatteryChargeStatus.Charging, PowerLineStatus.Online,
                 rateMilliwatts: -100, fullMwh: 50000, remainingMwh: 25000),
-            DefaultThresholds(), Invariant);
+            _levels, Invariant);
 
         Assert.Equal(BatterySituation.Charging, d.Situation);
         Assert.Null(d.TooltipTitle);
     }
 
-    [Fact]
-    public void Discharging_above_low_threshold_at_high_threshold_returns_High_notification()
+    [Theory]
+    [InlineData(PowerLineStatus.Offline, 50, null)]
+    [InlineData(PowerLineStatus.Offline, 90, null)] // "Charges to" ends when the PC is unplugged.
+    [InlineData(PowerLineStatus.Online, 80, BatteryLevel.HighId)] // Resting at a charge limit.
+    [InlineData(PowerLineStatus.Online, 15, BatteryLevel.LowId)] // A weak charger.
+    public void Without_charging_the_power_line_decides(PowerLineStatus line, int percent, string? expected)
+    {
+        var d = BatteryEvaluator.Evaluate(Readings(BatteryChargeStatus.High, line, percent / 100f), _levels, Invariant);
+
+        Assert.Equal(expected, d.Level?.Id);
+        Assert.False(d.IsCharging);
+    }
+
+    [Theory]
+    [InlineData(5)]
+    [InlineData(79)]
+    public void Charging_ignores_the_drop_levels(int percent)
     {
         var d = BatteryEvaluator.Evaluate(
-            Readings(BatteryChargeStatus.High, PowerLineStatus.Offline, 0.80f),
-            DefaultThresholds(), Invariant);
+            Readings(BatteryChargeStatus.Charging, PowerLineStatus.Online, percent / 100f),
+            _levels, Invariant);
 
-        Assert.Equal(BatteryVisualCategory.Normal, d.VisualCategory);
-        Assert.Equal(BatteryNotificationCategory.High, d.Notification);
+        Assert.Null(d.Level);
     }
 
     [Fact]
-    public void Discharging_below_critical_threshold_returns_Critical_visual_and_notification()
+    public void Discharging_below_critical_level_returns_Critical()
     {
         var d = BatteryEvaluator.Evaluate(
             Readings(BatteryChargeStatus.Critical, PowerLineStatus.Offline, 0.05f),
-            DefaultThresholds(), Invariant);
+            _levels, Invariant);
 
         Assert.Equal(BatterySituation.Discharging, d.Situation);
         Assert.Equal(5, d.Percent);
-        Assert.Equal(BatteryVisualCategory.Critical, d.VisualCategory);
-        Assert.Equal(BatteryNotificationCategory.Critical, d.Notification);
+        Assert.Equal(BatteryLevel.CriticalId, d.Level?.Id);
         Assert.Equal("5", d.TrayIconText);
     }
 
     [Fact]
-    public void Discharging_below_low_threshold_returns_Low_visual_and_notification()
+    public void Discharging_below_low_level_returns_Low()
     {
         var d = BatteryEvaluator.Evaluate(
             Readings(BatteryChargeStatus.Low, PowerLineStatus.Offline, 0.15f),
-            DefaultThresholds(), Invariant);
+            _levels, Invariant);
 
-        Assert.Equal(BatteryVisualCategory.Low, d.VisualCategory);
-        Assert.Equal(BatteryNotificationCategory.Low, d.Notification);
+        Assert.Equal(BatteryLevel.LowId, d.Level?.Id);
     }
 
     [Fact]
@@ -96,34 +99,30 @@ public sealed class BatteryEvaluatorTests
     {
         var d = BatteryEvaluator.Evaluate(
             Readings(BatteryChargeStatus.High, PowerLineStatus.Offline, 0.50f, 0),
-            DefaultThresholds(), Invariant);
+            _levels, Invariant);
 
         Assert.Null(d.TooltipTitle);
         Assert.NotEmpty(d.TooltipBody);
     }
 
     [Fact]
-    public void Hundred_percent_full_notification_disabled_returns_None()
+    public void Hundred_percent_returns_the_symbol_without_any_level()
     {
-        var thresholds = DefaultThresholds() with { FullNotificationEnabled = false };
-        var d = BatteryEvaluator.Evaluate(
-            Readings(percent: 1f),
-            thresholds, Invariant);
-
-        Assert.Equal(BatteryNotificationCategory.None, d.Notification);
-    }
-
-    [Fact]
-    public void Hundred_percent_unplugged_returns_Full_situation_and_full_notification_when_enabled()
-    {
-        var d = BatteryEvaluator.Evaluate(
-            Readings(BatteryChargeStatus.High, PowerLineStatus.Offline, 1f),
-            DefaultThresholds(), Invariant);
+        var d = BatteryEvaluator.Evaluate(Readings(percent: 1f), [], Invariant);
 
         Assert.Equal(BatterySituation.Full, d.Situation);
         Assert.Equal(100, d.Percent);
         Assert.Null(d.TrayIconText);
-        Assert.Equal(BatteryNotificationCategory.Full, d.Notification);
+        Assert.Null(d.Level);
+    }
+
+    [Fact]
+    public void Hundred_percent_plugged_in_returns_Full()
+    {
+        var d = BatteryEvaluator.Evaluate(
+            Readings(BatteryChargeStatus.High, PowerLineStatus.Online, 1f), _levels, Invariant);
+
+        Assert.Equal(BatteryLevel.FullId, d.Level?.Id);
     }
 
     [Fact]
@@ -131,11 +130,11 @@ public sealed class BatteryEvaluatorTests
     {
         var d = BatteryEvaluator.Evaluate(
             Readings(BatteryChargeStatus.NoSystemBattery),
-            DefaultThresholds(), Invariant);
+            _levels, Invariant);
 
         Assert.Equal(BatterySituation.NoBattery, d.Situation);
         Assert.Equal("❌", d.TrayIconText);
-        Assert.Equal(BatteryNotificationCategory.None, d.Notification);
+        Assert.Null(d.Level);
     }
 
     [Fact]
@@ -143,7 +142,7 @@ public sealed class BatteryEvaluatorTests
     {
         var d = BatteryEvaluator.Evaluate(
             Readings(BatteryChargeStatus.Unknown),
-            DefaultThresholds(), Invariant);
+            _levels, Invariant);
 
         Assert.Equal(BatterySituation.Unknown, d.Situation);
         Assert.Equal("❓", d.TrayIconText);

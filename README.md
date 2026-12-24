@@ -1,7 +1,7 @@
 # Battery Percentage Icon
 
 1. See your battery percentage and charging status in the Windows system tray.
-2. Get Windows notification when your battery is critical, low, high, and full.
+2. Get Windows notification when your battery is critical, low, high, and full, or at battery levels that you add yourself. Each level can have its own name, percentage, font and colours.
 3. See more battery details such as charge rate, designed capacity and battery health in the main app window.
 
 **Note**: the native battery percentage icon is also available in Windows 11 Build 26200.7019 or Build 26100.7019. See

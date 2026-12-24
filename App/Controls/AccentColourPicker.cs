@@ -9,8 +9,8 @@ namespace Percentage.App.Controls;
 ///     defers to the system accent (foreground use) or paints the swatch transparent (when
 ///     <see cref="IsAutoTransparent" /> is also true, used by the background-colour pickers).
 ///     <see cref="IsAutoColour" /> and <see cref="SelectedColour" /> are separate dependency
-///     properties so XAML can two-way bind each independently to its own
-///     <c>Settings.IsAutoBattery*Colour</c> and <c>Settings.Battery*Colour</c> field.
+///     properties so XAML can two-way bind each independently to its own property of a
+///     <see cref="Services.BatteryLook" />.
 /// </summary>
 public class AccentColourPicker : Control
 {
@@ -67,10 +67,6 @@ public class AccentColourPicker : Control
         nameof(IsAutoTransparent), typeof(bool), typeof(AccentColourPicker),
         new FrameworkPropertyMetadata(false));
 
-    /// <summary>Identifies the <see cref="Label" /> dependency property.</summary>
-    public static readonly DependencyProperty LabelProperty = DependencyProperty.Register(
-        nameof(Label), typeof(string), typeof(AccentColourPicker));
-
     /// <summary>Identifies the <see cref="SelectedColour" /> dependency property.</summary>
     public static readonly DependencyProperty SelectedColourProperty = DependencyProperty.Register(
         nameof(SelectedColour), typeof(object), typeof(AccentColourPicker),
@@ -97,13 +93,6 @@ public class AccentColourPicker : Control
     {
         get => (bool)GetValue(IsAutoTransparentProperty);
         set => SetValue(IsAutoTransparentProperty, value);
-    }
-
-    /// <summary>Localised label rendered to the left of the swatch combobox.</summary>
-    public string Label
-    {
-        get => (string)GetValue(LabelProperty);
-        set => SetValue(LabelProperty, value);
     }
 
     /// <summary>

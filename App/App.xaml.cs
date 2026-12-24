@@ -25,31 +25,14 @@ public partial class App
 {
     internal const string DefaultBatteryChargingColour = "#FF10893E";
     internal const string DefaultBatteryCriticalColour = "#FFE81123";
-    internal const bool DefaultBatteryCriticalNotification = true;
-    internal const int DefaultBatteryCriticalNotificationValue = 10;
-    internal const bool DefaultBatteryFullNotification = true;
-    internal const bool DefaultBatteryHighNotification = true;
-    internal const int DefaultBatteryHighNotificationValue = 80;
     internal const string DefaultBatteryLowColour = "#FFCA5010";
-    internal const bool DefaultBatteryLowNotification = true;
-    internal const int DefaultBatteryLowNotificationValue = 20;
     internal const bool DefaultDoubleClickActivation = false;
     internal const bool DefaultHideAtStartup = false;
-    internal const bool DefaultIsAutoBatteryChargingBackgroundColour = true;
-    internal const bool DefaultIsAutoBatteryChargingColour = false;
-    internal const bool DefaultIsAutoBatteryCriticalBackgroundColour = true;
-    internal const bool DefaultIsAutoBatteryCriticalColour = false;
-    internal const bool DefaultIsAutoBatteryLowBackgroundColour = true;
-    internal const bool DefaultIsAutoBatteryLowColour = false;
-    internal const bool DefaultIsAutoBatteryNormalBackgroundColour = true;
-    internal const bool DefaultIsAutoBatteryNormalColour = true;
     internal const bool DefaultSendErrorReports = false;
     internal const bool DefaultShutDownWithoutConfirmation = false;
-    internal const bool DefaultTrayIconFontBold = false;
+    internal const string DefaultTrayIconFontFamily = "Microsoft Sans Serif";
     internal const int DefaultTrayIconFontSize = 15;
-    internal const bool DefaultTrayIconFontUnderline = false;
     internal const string Id = "f05f920a-c997-4817-84bd-c54d87e40625";
-    internal static readonly FontFamily DefaultTrayIconFontFamily = new("Microsoft Sans Serif");
 
     private readonly Mutex _appMutex;
 
@@ -103,6 +86,19 @@ public partial class App
         {
             // For example, antivirus holds user.config. The values stay in memory and are saved
             // with the next change, so the app can still run.
+            SetAppError(ex);
+        }
+
+        // Also after a failed migration, because the tray icon needs the levels.
+        try
+        {
+            if (BatteryLevelSettings.Load())
+            {
+                Default.Save();
+            }
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
             SetAppError(ex);
         }
 
@@ -401,29 +397,11 @@ public partial class App
                 _ = ErrorReporter.SendFromNotificationAsync();
                 break;
             case ToastNotificationExtensions.Action.DisableBatteryNotification:
-                if (!arguments.TryGetNotificationTypeArgument(out var type))
+                if (arguments.TryGetLevelIdArgument(out var levelId))
                 {
-                    break;
-                }
-
-                switch (type)
-                {
-                    case ToastNotificationExtensions.NotificationType.Critical:
-                        Default.BatteryCriticalNotification = false;
-                        break;
-                    case ToastNotificationExtensions.NotificationType.Low:
-                        Default.BatteryLowNotification = false;
-                        break;
-                    case ToastNotificationExtensions.NotificationType.High:
-                        Default.BatteryHighNotification = false;
-                        break;
-                    case ToastNotificationExtensions.NotificationType.Full:
-                        Default.BatteryFullNotification = false;
-                        break;
-                    case ToastNotificationExtensions.NotificationType.None:
-                    default:
-                        throw new InvalidEnumArgumentException(nameof(type), (int)type,
-                            typeof(ToastNotificationExtensions.NotificationType));
+                    // The level can be gone, because a notification stays in the notification centre.
+                    _ = Dispatcher.InvokeAsync(() => BatteryLevelSettings.Current.Levels
+                        .FirstOrDefault(level => level.Id == levelId)?.Notifies = false);
                 }
 
                 break;

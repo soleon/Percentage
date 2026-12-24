@@ -5,7 +5,6 @@ using System.Reactive.Subjects;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Interop;
-using System.Windows.Threading;
 using Windows.System.Power;
 using Microsoft.Win32;
 using Percentage.App.Extensions;
@@ -15,7 +14,6 @@ using Percentage.App.Services;
 using Wpf.Ui.Appearance;
 using Wpf.Ui.Controls;
 using Application = System.Windows.Application;
-using Brush = System.Windows.Media.Brush;
 using static Percentage.App.Properties.Settings;
 using MessageBox = Wpf.Ui.Controls.MessageBox;
 using MessageBoxResult = Wpf.Ui.Controls.MessageBoxResult;
@@ -31,7 +29,6 @@ public partial class NotifyIconWindow
     private static readonly TimeSpan _debounceTimeSpan = TimeSpan.FromMilliseconds(500);
     private readonly Subject<bool> _batteryStatusUpdateSubject = new();
     private readonly NotificationGate _notificationGate = new();
-    private readonly DispatcherTimer _reminderTimer;
 
     // Windows broadcasts "TaskbarCreated" when Explorer has restarted and lost every tray icon.
     // This window is hidden from the taskbar and therefore owned, and owned windows do not reliably
@@ -49,15 +46,6 @@ public partial class NotifyIconWindow
     {
         SystemThemeWatcher.Watch(this);
         InitializeComponent();
-
-        // Low/critical reminders repeat every 5 minutes while the condition holds; with no
-        // periodic refresh, this one-shot timer guarantees an evaluation when the next one is due.
-        _reminderTimer = new DispatcherTimer { Interval = NotificationGate.ReminderInterval };
-        _reminderTimer.Tick += (_, _) =>
-        {
-            _reminderTimer.Stop();
-            _batteryStatusUpdateSubject.OnNext(false);
-        };
 
         // SystemEvents and PowerManager are static publishers that root their handler lambdas
         // for the process lifetime; attach them once in the constructor (not OnLoaded) so a
@@ -172,11 +160,11 @@ public partial class NotifyIconWindow
                 handler => Default.PropertyChanged -= handler)
             .Throttle(_debounceTimeSpan)
             .ObserveOn(AsyncOperationManager.SynchronizationContext)
-            .Subscribe(pattern =>
+            .Subscribe(_ =>
             {
                 try
                 {
-                    OnUserSettingsPropertyChanged(pattern.EventArgs.PropertyName);
+                    OnUserSettingsPropertyChanged();
                 }
                 catch (Exception ex)
                 {
@@ -213,7 +201,7 @@ public partial class NotifyIconWindow
     private void OnSystemSettingsMenuItemClick(object sender, RoutedEventArgs e) =>
         ExternalProcessExtensions.OpenPowerSettings();
 
-    private void OnUserSettingsPropertyChanged(string? propertyName)
+    private void OnUserSettingsPropertyChanged()
     {
         // Always save settings change immediately in case the app crashes, losing all changes.
         // ApplicationSettingsBase is wrapped via Synchronized() in the generated Settings class,
@@ -222,44 +210,6 @@ public partial class NotifyIconWindow
         // SetAppError instead of the dispatcher's MessageBox path so a transient I/O hiccup
         // doesn't interrupt the user with a modal dialog.
         _ = Task.Run(SaveSettings);
-
-        // The changed threshold wins and moves the others. The throttle can hide a threshold change
-        // behind a later change of another setting, so the order is always checked.
-        var critical = Default.BatteryCriticalNotificationValue;
-        var low = Default.BatteryLowNotificationValue;
-        var high = Default.BatteryHighNotificationValue;
-        switch (propertyName)
-        {
-            case nameof(Default.BatteryHighNotificationValue):
-                low = Math.Min(low, high);
-                critical = Math.Min(critical, low);
-                break;
-            case nameof(Default.BatteryLowNotificationValue):
-                critical = Math.Min(critical, low);
-                high = Math.Max(high, low);
-                break;
-            default:
-                low = Math.Max(low, critical);
-                high = Math.Max(high, low);
-                break;
-        }
-
-        // Assigning a setting raises PropertyChanged even when the value is the same.
-        if (Default.BatteryCriticalNotificationValue != critical)
-        {
-            Default.BatteryCriticalNotificationValue = critical;
-        }
-
-        if (Default.BatteryLowNotificationValue != low)
-        {
-            Default.BatteryLowNotificationValue = low;
-        }
-
-        if (Default.BatteryHighNotificationValue != high)
-        {
-            Default.BatteryHighNotificationValue = high;
-        }
-
         _batteryStatusUpdateSubject.OnNext(false);
     }
 
@@ -280,40 +230,13 @@ public partial class NotifyIconWindow
         }
     }
 
-    private void SetNotifyIconText(string text, Brush foreground, Brush? background)
-    {
-        try
-        {
-            _trayTextBlock.Text = text;
-            _trayTextBlock.Foreground = foreground;
-            _trayTextBlock.FontSize = Default.TrayIconFontSize;
-            _trayTextBlock.FontWeight = Default.TrayIconFontBold ? FontWeights.Bold : FontWeights.Normal;
-            _trayTextBlock.FontFamily = Default.TrayIconFontFamily.OrDefault(_trayTextBlock.FontWeight);
-            _trayTextBlock.TextDecorations = Default.TrayIconFontUnderline ? TextDecorations.Underline : null;
-
-            NotifyIcon.SetIcon(_trayTextBlock, background);
-        }
-        catch (Exception e)
-        {
-            App.SetAppError(e);
-        }
-    }
-
     private void UpdateBatteryStatus()
     {
         NotifyIcon.EnsureInTaskbar();
 
         var readings = SystemBatterySource.Read();
-        BatteryEvaluator.Thresholds thresholds = new(
-            Default.BatteryCriticalNotificationValue,
-            Default.BatteryLowNotificationValue,
-            Default.BatteryHighNotificationValue,
-            Default.BatteryFullNotification,
-            Default.BatteryHighNotification,
-            Default.BatteryLowNotification,
-            Default.BatteryCriticalNotification);
-
-        var decision = BatteryEvaluator.Evaluate(readings, thresholds, CultureInfo.CurrentCulture);
+        var settings = BatteryLevelSettings.Current;
+        var decision = BatteryEvaluator.Evaluate(readings, settings.Levels, CultureInfo.CurrentCulture);
 
         // Legacy parity: the Full case never prefixes the tooltip with the title even when the
         // toast title is set. The toast itself receives the title separately.
@@ -321,57 +244,22 @@ public partial class NotifyIconWindow
             ? decision.TooltipBody
             : decision.TooltipTitle + Environment.NewLine + decision.TooltipBody;
 
-        if (decision is { Situation: BatterySituation.Full, TrayIconText: null })
+        try
         {
-            NotifyIcon.SetBatteryFullIcon();
+            var look = TrayLook.Resolve(settings, decision.Level, decision.IsCharging);
+            look.ApplyTo(_trayTextBlock, decision.TrayIconText);
+            NotifyIcon.SetIcon(_trayTextBlock, look.Background);
         }
-        else if (decision.TrayIconText is { } trayText)
+        catch (Exception e)
         {
-            var foreground = decision.VisualCategory switch
-            {
-                BatteryVisualCategory.Charging => BrushExtensions.GetBatteryChargingBrush(),
-                BatteryVisualCategory.Low => BrushExtensions.GetBatteryLowBrush(),
-                BatteryVisualCategory.Critical => BrushExtensions.GetBatteryCriticalBrush(),
-                _ => BrushExtensions.GetBatteryNormalBrush()
-            };
-            var background = decision.VisualCategory switch
-            {
-                BatteryVisualCategory.Charging => BrushExtensions.GetBatteryChargingBackgroundBrush(),
-                BatteryVisualCategory.Low => BrushExtensions.GetBatteryLowBackgroundBrush(),
-                BatteryVisualCategory.Critical => BrushExtensions.GetBatteryCriticalBackgroundBrush(),
-                _ => BrushExtensions.GetBatteryNormalBackgroundBrush()
-            };
-            SetNotifyIconText(trayText, foreground, background);
+            // Without the icon, the notification matters even more.
+            App.SetAppError(e);
         }
 
-        if (!_notificationGate.ShouldNotify(decision.Notification, decision.Percent, readings.LineStatus,
-                thresholds.HighThresholdPercent, DateTime.UtcNow))
+        if (_notificationGate.ShouldNotify(decision, readings.LineStatus == PowerLineStatus.Online, settings.Levels))
         {
-            return;
-        }
-
-        ToastNotificationExtensions.ShowToastNotification(decision.TooltipTitle, decision.TooltipBody,
-            ToType(decision.Notification));
-
-        if (decision.Notification is BatteryNotificationCategory.Critical or BatteryNotificationCategory.Low)
-        {
-            // Stop first: Start() on a running DispatcherTimer does not restart its countdown.
-            _reminderTimer.Stop();
-            _reminderTimer.Start();
-        }
-
-        return;
-
-        static ToastNotificationExtensions.NotificationType ToType(BatteryNotificationCategory c)
-        {
-            return c switch
-            {
-                BatteryNotificationCategory.Critical => ToastNotificationExtensions.NotificationType.Critical,
-                BatteryNotificationCategory.Low => ToastNotificationExtensions.NotificationType.Low,
-                BatteryNotificationCategory.High => ToastNotificationExtensions.NotificationType.High,
-                BatteryNotificationCategory.Full => ToastNotificationExtensions.NotificationType.Full,
-                _ => ToastNotificationExtensions.NotificationType.None
-            };
+            ToastNotificationExtensions.ShowToastNotification(decision.Level!, decision.TooltipTitle,
+                decision.TooltipBody);
         }
     }
 

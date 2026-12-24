@@ -39,57 +39,19 @@
             </Setter.Value>
         </Setter>
     </Style>
-    <Style TargetType="controls:BatteryLevelNotificationSetter"
-           x:Key="{x:Type controls:BatteryLevelNotificationSetter}">
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate>
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto"
-                                              SharedSizeGroup="NameColumn" />
-                            <ColumnDefinition />
-                        </Grid.ColumnDefinitions>
-                        <TextBlock Text="{Binding StatusName, RelativeSource={RelativeSource TemplatedParent}}" />
-                        <DockPanel Grid.Column="1">
-                            <ui:ToggleSwitch DockPanel.Dock="Right"
-                                             IsChecked="{Binding IsChecked, RelativeSource={RelativeSource TemplatedParent}}"
-                                             Margin="12,0,0,0" />
-                            <TextBlock DockPanel.Dock="Right"
-                                       Width="34"
-                                       TextAlignment="Center"
-                                       Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, StringFormat={}{0}%}" />
-                            <Slider Margin="12,0"
-                                    TickPlacement="Both"
-                                    Minimum="0"
-                                    Maximum="100"
-                                    IsSnapToTickEnabled="True"
-                                    Value="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
-                                    TickFrequency="5" />
-                        </DockPanel>
-                    </Grid>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-    </Style>
     <Style TargetType="controls:AccentColourPicker">
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type controls:AccentColourPicker}">
                     <Grid>
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto"
-                                              SharedSizeGroup="AccentColourPickerLabelColumn" />
-                            <ColumnDefinition SharedSizeGroup="AccentColourPickerComboBoxColumn" />
+                            <ColumnDefinition />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Text="{TemplateBinding Label}"
-                                   VerticalAlignment="Center" />
                         <ComboBox ItemsSource="{x:Static controls:AccentColourPicker.AccentBrushes}"
                                   SelectedItem="{Binding SelectedColour, RelativeSource={RelativeSource TemplatedParent}}"
-                                  Margin="5,0,12,0"
+                                  Margin="0,0,12,0"
                                   MinWidth="75"
-                                  Grid.Column="1"
                                   IsEnabled="{Binding IsAutoColour, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static data:BooleanConverter.Instance}, ConverterParameter=Invert}">
                             <ComboBox.ItemTemplate>
                                 <DataTemplate>
@@ -355,7 +317,7 @@
                         <CheckBox IsChecked="{Binding IsAutoColour, RelativeSource={RelativeSource TemplatedParent}}"
                                   Content="{loc:Localize Settings_AutoColour}"
                                   ToolTip="{loc:Localize Settings_AutoColourTooltip}"
-                                  Grid.Column="2" />
+                                  Grid.Column="1" />
                     </Grid>
                 </ControlTemplate>
             </Setter.Value>
