@@ -16,7 +16,9 @@ public sealed partial class AboutPage : INotifyPropertyChanged
         Unloaded += (_, _) => App.AppErrorSet -= OnAppErrorSet;
     }
 
-    public static Exception? AppError => App.GetAppError();
+#pragma warning disable CA1822 // WPF ignores PropertyChanged for static properties, so the error would not appear live.
+    public Exception? AppError => App.GetAppError();
+#pragma warning restore CA1822
 
     public event PropertyChangedEventHandler? PropertyChanged;
 
@@ -29,7 +31,7 @@ public sealed partial class AboutPage : INotifyPropertyChanged
         ExternalProcessExtensions.OpenFeedbackLocation();
 
     private void OnGitHubIssuesLinkClick(object sender, RoutedEventArgs e) =>
-        ExternalProcessExtensions.OpenGitHubIssuesLocation();
+        ExternalProcessExtensions.OpenFeedbackLocation();
 
     private void OnPropertyChanged([CallerMemberName] string? propertyName = null) =>
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));

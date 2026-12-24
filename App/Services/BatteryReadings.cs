@@ -10,7 +10,7 @@ namespace Percentage.App.Services;
 /// </summary>
 /// <param name="ChargeStatus">Charge status flags from <c>GetSystemPowerStatus</c>.</param>
 /// <param name="LineStatus">AC vs battery from <c>GetSystemPowerStatus</c>.</param>
-/// <param name="BatteryLifePercent">0.0 - 1.0 fraction of remaining capacity.</param>
+/// <param name="BatteryLifePercent">0.0 - 1.0 fraction of remaining capacity; meaningless when there is no battery or its state is unknown.</param>
 /// <param name="BatteryLifeRemainingSeconds">Seconds remaining as reported by Windows; 0 / -1 when unknown.</param>
 /// <param name="ChargeRateInMilliwatts">
 ///     Aggregate charge rate (positive = charging, 0 = idle, &lt;0 = discharging); null

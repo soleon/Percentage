@@ -327,6 +327,14 @@
     <value>电池状态</value>
         <comment>Label for the battery status row on the Details page.</comment>
   </data>
+    <data name="Battery_StatusCharging" xml:space="preserve">
+    <value>充电中</value>
+        <comment>Value of the battery status row while the battery is charging.</comment>
+  </data>
+    <data name="Battery_StatusDischarging" xml:space="preserve">
+    <value>放电中</value>
+        <comment>Value of the battery status row while the battery is discharging.</comment>
+  </data>
     <data name="Battery_Time" xml:space="preserve">
     <value>电池时间</value>
         <comment>Label for the time remaining / time until full row on the Details page.</comment>

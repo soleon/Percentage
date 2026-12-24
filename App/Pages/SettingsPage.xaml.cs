@@ -1,4 +1,3 @@
-using System.ComponentModel;
 using System.Globalization;
 using System.Windows;
 using System.Windows.Media;
@@ -35,34 +34,14 @@ public partial class SettingsPage
         }
 
         AutoStartToggleSwitch.IsEnabled = false;
-        var state = await _startupTask.RequestEnableAsync();
         UnRegisterAutoStarEventHandling();
-
-        // The two policy states require Windows 10 versions newer than the manifest's
-        // 10.0.14393 (1607) baseline: DisabledByPolicy requires 10.0.16299 (1709) and
-        // EnabledByPolicy requires 10.0.17134 (1803). The OS itself never returns these
-        // enum values on older builds, but CA1416 sees the bare reference and cannot
-        // recognise a `when` guard on a `case` label, so we lift the policy arms out of
-        // the switch into version-guarded branches (per Microsoft Learn's CA1416 docs).
-        if (OperatingSystem.IsWindowsVersionAtLeast(10, 0, 17134) && state == StartupTaskState.EnabledByPolicy)
+        try
         {
-            AutoStartToggleSwitch.IsChecked = true;
-        }
-        else if (OperatingSystem.IsWindowsVersionAtLeast(10, 0, 16299) && state == StartupTaskState.DisabledByPolicy)
-        {
-            AutoStartToggleSwitch.IsChecked = false;
-            await new MessageBox
-            {
-                Title = Strings.Settings_AutoStartDisabledByPolicyDialogTitle,
-                Content = Strings.Settings_AutoStartDisabledByPolicyDialogContent
-            }.ShowDialogAsync();
-        }
-        else
-        {
+            var state = await _startupTask.RequestEnableAsync();
+            AutoStartToggleSwitch.IsChecked = IsAutoStartEnabled(state);
             switch (state)
             {
                 case StartupTaskState.Disabled:
-                    AutoStartToggleSwitch.IsChecked = false;
                     await new MessageBox
                     {
                         Title = Strings.Settings_AutoStartDisabledDialogTitle,
@@ -70,24 +49,33 @@ public partial class SettingsPage
                     }.ShowDialogAsync();
                     break;
                 case StartupTaskState.DisabledByUser:
-                    AutoStartToggleSwitch.IsChecked = false;
                     await new MessageBox
                     {
                         Title = Strings.Settings_AutoStartDisabledByUserDialogTitle,
                         Content = Strings.Settings_AutoStartDisabledByUserDialogContent
                     }.ShowDialogAsync();
                     break;
-                case StartupTaskState.Enabled:
-                    AutoStartToggleSwitch.IsChecked = true;
+                case StartupTaskState.DisabledByPolicy:
+                    await new MessageBox
+                    {
+                        Title = Strings.Settings_AutoStartDisabledByPolicyDialogTitle,
+                        Content = Strings.Settings_AutoStartDisabledByPolicyDialogContent
+                    }.ShowDialogAsync();
                     break;
-                default:
-                    throw new InvalidEnumArgumentException(nameof(state), (int)state, typeof(StartupTaskState));
             }
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
+            AutoStartToggleSwitch.IsChecked = false;
+            App.SetAppError(ex);
         }
 
         RegisterAutoStartEventHandling();
         AutoStartToggleSwitch.IsEnabled = true;
     }
+
+    private static bool IsAutoStartEnabled(StartupTaskState state) =>
+        state is StartupTaskState.Enabled or StartupTaskState.EnabledByPolicy;
 
     private void OnAutoStartChecked(object sender, RoutedEventArgs e) => _ = EnableAutoStartAsync();
 
@@ -102,7 +90,7 @@ public partial class SettingsPage
         try
         {
             _startupTask = await StartupTask.GetAsync(App.Id);
-            AutoStartToggleSwitch.IsChecked = _startupTask.State == StartupTaskState.Enabled;
+            AutoStartToggleSwitch.IsChecked = IsAutoStartEnabled(_startupTask.State);
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {

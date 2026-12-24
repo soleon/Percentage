@@ -335,6 +335,24 @@ namespace Percentage.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Charging.
+        /// </summary>
+        public static string Battery_StatusCharging {
+            get {
+                return ResourceManager.GetString("Battery_StatusCharging", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Discharging.
+        /// </summary>
+        public static string Battery_StatusDischarging {
+            get {
+                return ResourceManager.GetString("Battery_StatusDischarging", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Battery Time.
         /// </summary>
         public static string Battery_Time {

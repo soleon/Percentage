@@ -119,11 +119,6 @@
                                     </Border>
                                 </DataTemplate>
                             </ComboBox.ItemTemplate>
-                            <ComboBox.ItemsPanel>
-                                <ItemsPanelTemplate>
-                                    <WrapPanel Orientation="Horizontal" />
-                                </ItemsPanelTemplate>
-                            </ComboBox.ItemsPanel>
                             <ComboBox.Template>
                                 <ControlTemplate TargetType="ComboBox">
                                     <!--

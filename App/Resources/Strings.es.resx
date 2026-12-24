@@ -327,6 +327,14 @@ Considere cerrar algunas aplicaciones o servicios en segundo plano para liberar 
     <value>Estado</value>
         <comment>Label for the battery status row on the Details page.</comment>
   </data>
+    <data name="Battery_StatusCharging" xml:space="preserve">
+    <value>Cargando</value>
+        <comment>Value of the battery status row while the battery is charging.</comment>
+  </data>
+    <data name="Battery_StatusDischarging" xml:space="preserve">
+    <value>Descargando</value>
+        <comment>Value of the battery status row while the battery is discharging.</comment>
+  </data>
     <data name="Battery_Time" xml:space="preserve">
     <value>Tiempo de batería</value>
         <comment>Label for the time remaining / time until full row on the Details page.</comment>

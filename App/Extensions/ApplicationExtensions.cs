@@ -17,9 +17,16 @@ internal static class ApplicationExtensions
         /// </summary>
         internal MainWindow ActivateMainWindow()
         {
-            var window = app.Windows.OfType<MainWindow>().FirstOrDefault();
+            // A window whose constructor threw stays in the list without a handle and cannot be used.
+            var window = app.Windows.OfType<MainWindow>()
+                .FirstOrDefault(w => PresentationSource.FromVisual(w) is not null);
             if (window is not null)
             {
+                if (window.WindowState == WindowState.Minimized)
+                {
+                    SystemCommands.RestoreWindow(window);
+                }
+
                 window.Activate();
                 return window;
             }

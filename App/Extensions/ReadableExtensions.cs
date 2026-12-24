@@ -17,7 +17,7 @@ internal static class ReadableExtensions
             return Strings.Readable_LessThanOneMinute;
         }
 
-        var hours = timeSpan.Hours;
+        var hours = (int)timeSpan.TotalHours;
         var minutes = timeSpan.Minutes;
         var culture = CultureInfo.CurrentCulture;
 

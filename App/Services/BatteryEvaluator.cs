@@ -83,7 +83,7 @@ internal static class BatteryEvaluator
 
             // Use >= rather than == so a charging battery that jumps past the threshold
             // between two ticks still triggers the notification. Repeats are suppressed
-            // by NotifyIconWindow.CheckAndSendNotification's milestone-once-per-type rule.
+            // by NotificationGate.
             if (percent >= thresholds.HighThresholdPercent && thresholds.HighNotificationEnabled)
             {
                 notification = BatteryNotificationCategory.High;

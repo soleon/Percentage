@@ -13,7 +13,11 @@ namespace Percentage.App.Localization;
 /// </summary>
 public sealed class LocalizationManager : NotificationObject
 {
-    private CultureInfo _culture = CultureInfo.CurrentUICulture;
+    // The Windows display language, read before the Culture setter changes CurrentUICulture.
+    private static readonly CultureInfo SystemCulture = CultureInfo.CurrentUICulture;
+
+    // Not the system culture, so that applying that one the first time also sets the number format.
+    private CultureInfo _culture = CultureInfo.InvariantCulture;
     private bool _subscribed;
 
     private LocalizationManager()
@@ -57,7 +61,7 @@ public sealed class LocalizationManager : NotificationObject
     {
         if (string.IsNullOrEmpty(cultureName))
         {
-            return CultureInfo.InstalledUICulture;
+            return SystemCulture;
         }
 
         try
@@ -66,7 +70,7 @@ public sealed class LocalizationManager : NotificationObject
         }
         catch (CultureNotFoundException)
         {
-            return CultureInfo.InstalledUICulture;
+            return SystemCulture;
         }
     }
 

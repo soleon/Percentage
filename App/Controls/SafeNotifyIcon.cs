@@ -19,17 +19,22 @@ public partial class SafeNotifyIcon : NotifyIcon
     /// <summary>
     ///     Reflection field for the internal notification icon manager in Wpf.Ui.
     /// </summary>
-    private static readonly FieldInfo? InternalNotifyIconManagerField;
+    private static readonly FieldInfo InternalNotifyIconManagerField;
 
     /// <summary>
     ///     Reflection field for the hIcon field in Shell32.NOTIFYICONDATA.
     /// </summary>
-    private static readonly FieldInfo? Shell32NotifyIconDataHIconField;
+    private static readonly FieldInfo Shell32NotifyIconDataHIconField;
+
+    /// <summary>
+    ///     Reflection method for Shell32.Shell_NotifyIcon.
+    /// </summary>
+    private static readonly MethodInfo Shell32NotifyIconMethod;
 
     /// <summary>
     ///     Reflection property for ShellIconData in INotifyIcon.
     /// </summary>
-    private static readonly PropertyInfo? ShellIconDataProperty;
+    private static readonly PropertyInfo ShellIconDataProperty;
 
     /// <summary>
     ///     Initialises static members of the <see cref="SafeNotifyIcon" /> class.
@@ -63,6 +68,10 @@ public partial class SafeNotifyIcon : NotifyIcon
             shell32NotifyIconDataType.GetField("hIcon", BindingFlags.Public | BindingFlags.Instance) ??
             throw new InvalidOperationException(
                 "Unable to get Wpf.Ui.Tray.Interop.Shell32.NOTIFYICONDATA.hIcon field.");
+
+        Shell32NotifyIconMethod =
+            shell32Type.GetMethod("Shell_NotifyIcon", BindingFlags.Public | BindingFlags.Static) ??
+            throw new InvalidOperationException("Unable to get Wpf.Ui.Tray.Interop.Shell32.Shell_NotifyIcon method.");
     }
 
     /// <summary>
@@ -81,17 +90,7 @@ public partial class SafeNotifyIcon : NotifyIcon
         // System.Drawing.Icon. Its finalizer destroys that handle, so it must not be destroyed here.
         if (e.Property == IconProperty && e.OldValue is not null)
         {
-            var internalNotifyIconManager = InternalNotifyIconManagerField?.GetValue(this) ??
-                                            throw new InvalidOperationException(
-                                                "Unable to get internal notify icon manager.");
-
-            var shellIconData = ShellIconDataProperty?.GetValue(internalNotifyIconManager) ??
-                                throw new InvalidOperationException(
-                                    "Unable to get ShellIconData from internal notify icon manager.");
-
-            var shellIconDataHIcon = (IntPtr)(Shell32NotifyIconDataHIconField?.GetValue(shellIconData) ??
-                                              throw new InvalidOperationException(
-                                                  "Unable to get ShellIconData.hIcon."));
+            var shellIconDataHIcon = (IntPtr)Shell32NotifyIconDataHIconField.GetValue(GetShellIconData())!;
 
             if (shellIconDataHIcon != IntPtr.Zero && !DestroyIcon(shellIconDataHIcon))
             {
@@ -105,4 +104,19 @@ public partial class SafeNotifyIcon : NotifyIcon
 
         base.OnPropertyChanged(e);
     }
+
+    /// <summary>
+    ///     Adds the icon to the taskbar again if it is missing, because Explorer has restarted or was too
+    ///     busy to accept it. Windows ignores this when the icon is present. WPF-UI's own
+    ///     <see cref="NotifyIcon.Register" /> would leave an icon handle and a hidden window behind each time.
+    /// </summary>
+    public void EnsureInTaskbar()
+    {
+        const int nimAdd = 0;
+        Shell32NotifyIconMethod.Invoke(null,
+            [Enum.ToObject(Shell32NotifyIconMethod.GetParameters()[0].ParameterType, nimAdd), GetShellIconData()]);
+    }
+
+    private object? GetShellIconData() =>
+        ShellIconDataProperty.GetValue(InternalNotifyIconManagerField.GetValue(this));
 }

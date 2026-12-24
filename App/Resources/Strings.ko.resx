@@ -327,6 +327,14 @@
     <value>배터리 상태</value>
         <comment>Label for the battery status row on the Details page.</comment>
   </data>
+    <data name="Battery_StatusCharging" xml:space="preserve">
+    <value>충전 중</value>
+        <comment>Value of the battery status row while the battery is charging.</comment>
+  </data>
+    <data name="Battery_StatusDischarging" xml:space="preserve">
+    <value>방전 중</value>
+        <comment>Value of the battery status row while the battery is discharging.</comment>
+  </data>
     <data name="Battery_Time" xml:space="preserve">
     <value>배터리 시간</value>
         <comment>Label for the time remaining / time until full row on the Details page.</comment>

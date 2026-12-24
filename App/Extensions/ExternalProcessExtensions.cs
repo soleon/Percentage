@@ -13,12 +13,8 @@ internal static class ExternalProcessExtensions
     public static void OpenDonationLocation() =>
         StartShellExecutedProgress("https://www.paypal.com/donate/?hosted_button_id=EFS3E8WPF8SJL");
 
-    /// <summary>Opens the GitHub issue tracker so the user can file feedback.</summary>
+    /// <summary>Opens the GitHub issue tracker.</summary>
     internal static void OpenFeedbackLocation() =>
-        StartShellExecutedProgress("https://github.com/soleon/Percentage/issues");
-
-    /// <summary>Opens the GitHub issue tracker for an existing issue lookup.</summary>
-    internal static void OpenGitHubIssuesLocation() =>
         StartShellExecutedProgress("https://github.com/soleon/Percentage/issues");
 
     /// <summary>Opens Windows Settings &gt; System &gt; Power &amp; sleep.</summary>

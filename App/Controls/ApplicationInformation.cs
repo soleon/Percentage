@@ -25,6 +25,8 @@ public sealed class ApplicationInformation : KeyValueItemsControl
         // language could have changed while this control was detached and unsubscribed.
         Loaded += (_, _) =>
         {
+            // Inside a CardExpander, Loaded is raised twice but Unloaded only once.
+            LocalizationManager.Instance.PropertyChanged -= OnLocalizationChanged;
             LocalizationManager.Instance.PropertyChanged += OnLocalizationChanged;
             RebuildItemsSource();
         };

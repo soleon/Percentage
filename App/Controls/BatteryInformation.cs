@@ -2,11 +2,10 @@ using System.ComponentModel;
 using System.Globalization;
 using System.Reactive.Linq;
 using System.Reactive.Subjects;
-using System.Text.RegularExpressions;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Media;
 using Windows.Devices.Power;
+using Windows.System.Power;
+using Codify.System.ComponentModel;
 using Percentage.App.Extensions;
 using Percentage.App.Localization;
 using Percentage.App.Resources;
@@ -23,7 +22,7 @@ namespace Percentage.App.Controls;
 ///     <see cref="SystemBatterySource" /> + <c>Battery.AggregateBattery</c>.
 /// </summary>
 #pragma warning disable CA1001 // _updateSubject is a Subject<bool> whose only Dispose effect is OnCompleted; this control's lifetime is bounded by the host page (DetailsPage).
-public partial class BatteryInformation : KeyValueItemsControl
+public class BatteryInformation : KeyValueItemsControl
 #pragma warning restore CA1001
 {
     private readonly BatteryInformationObservableValue _batteryHealth =
@@ -72,30 +71,14 @@ public partial class BatteryInformation : KeyValueItemsControl
     /// </summary>
     public BatteryInformation()
     {
-        RebuildItemsSource();
-
         IDisposable? updateSubscription = null;
         Loaded += (_, _) =>
         {
-            // This is a hack to get around a strange timing bug.
-            // When the control is loaded, the CardControl in the item containers may have a null style.
-            // This loop finds any CardControl in the item container that has a null style and sets the correct default
-            // style to it.
-            for (var i = 0; i < ItemContainerGenerator.Items.Count; i++)
-            {
-                if (ItemContainerGenerator.ContainerFromIndex(i) is ContentPresenter presenter &&
-                    VisualTreeHelper.GetChildrenCount(presenter) > 0 &&
-                    VisualTreeHelper.GetChild(presenter, 0) is CardControl { Style: null } card &&
-                    FindResource(typeof(CardControl)) is Style style)
-                {
-                    card.Style = style;
-                }
-            }
+            // WPF can raise Loaded twice in a row, so drop any earlier subscriptions first.
+            Unsubscribe();
 
             // try/catch so a transient battery/WMI failure surfaces through SetAppError
             // instead of terminating the Rx chain and silently freezing this control.
-            // Disposed on Unloaded: the cached page re-runs Loaded on every visit.
-            updateSubscription?.Dispose();
             updateSubscription = _updateSubject.Throttle(TimeSpan.FromMilliseconds(500))
                 .ObserveOn(AsyncOperationManager.SynchronizationContext)
                 .Subscribe(_ =>
@@ -121,25 +104,28 @@ public partial class BatteryInformation : KeyValueItemsControl
             // (rendered as headers) and the values (e.g. "Unknown", "Connected") refresh live.
             LocalizationManager.Instance.PropertyChanged += OnLocalizationChanged;
 
-            // The DetailsPage uses NavigationCacheMode="Enabled", so this control may have been
-            // unloaded (and unsubscribed) when the user changed the language on another page.
-            // Rebuild now to pick up any culture change that happened while we were detached.
             RebuildItemsSource();
         };
 
         Unloaded += (_, _) =>
         {
+            Unsubscribe();
+
+            // WPF keeps bound KeyValuePair rows in a static table, and each row holds an icon that
+            // refers to the whole window. Without this, every closed window stays in memory.
+            ItemsSource = null;
+        };
+        return;
+
+        void Unsubscribe()
+        {
             updateSubscription?.Dispose();
-            updateSubscription = null;
             _battery.ReportUpdated -= OnBatteryReportUpdated;
             LocalizationManager.Instance.PropertyChanged -= OnLocalizationChanged;
-        };
+        }
     }
 
     private void OnBatteryReportUpdated(Battery sender, object args) => _updateSubject.OnNext(false);
-
-    [GeneratedRegex(@"\B[A-Z]")]
-    private static partial Regex WordStartLetterRegex();
 
     private void OnLocalizationChanged(object? sender, PropertyChangedEventArgs e)
     {
@@ -182,9 +168,9 @@ public partial class BatteryInformation : KeyValueItemsControl
 
     private void Update()
     {
-        var readings = SystemBatterySource.Instance.Read();
+        var readings = SystemBatterySource.Read();
 
-        _batteryLifePercent.Value = readings.ChargeStatus == BatteryChargeStatus.NoSystemBattery
+        _batteryLifePercent.Value = readings.ChargeStatus is BatteryChargeStatus.NoSystemBattery or BatteryChargeStatus.Unknown
             ? Strings.Battery_ValueUnknown
             : readings.BatteryLifePercent.ToString("P", CultureInfo.CurrentCulture);
 
@@ -211,9 +197,11 @@ public partial class BatteryInformation : KeyValueItemsControl
                 }
                 else
                 {
-                    _batteryTime.Value = string.Format(CultureInfo.CurrentCulture, Strings.Battery_TimeRemaining,
-                        ReadableExtensions.GetReadableTimeSpan(
-                            TimeSpan.FromSeconds(readings.BatteryLifeRemainingSeconds)));
+                    _batteryTime.Value = readings.BatteryLifeRemainingSeconds > 0
+                        ? string.Format(CultureInfo.CurrentCulture, Strings.Battery_TimeRemaining,
+                            ReadableExtensions.GetReadableTimeSpan(
+                                TimeSpan.FromSeconds(readings.BatteryLifeRemainingSeconds)))
+                        : Strings.Battery_ValueUnknown;
                 }
 
                 _chargeRate.Value = rate + " mW";
@@ -243,24 +231,31 @@ public partial class BatteryInformation : KeyValueItemsControl
             _batteryHealth.Value = Strings.Battery_ValueUnknown;
         }
 
-        // BatteryReport.Status (Windows.System.Power.BatteryStatus enum) is the friendly
-        // status string ("Charging", "Discharging", etc.). Not exposed via BatteryReadings
-        // because the rest of the evaluator uses BatteryChargeStatus instead; this single
-        // direct call is cheap.
-        var aggregateReport = Battery.AggregateBattery.GetReport();
-        _batteryStatus.Value = WordStartLetterRegex().Replace(aggregateReport.Status.ToString(), " $0");
+        // Not exposed via BatteryReadings because the evaluator uses BatteryChargeStatus instead;
+        // this single direct call is cheap.
+        _batteryStatus.Value = Battery.AggregateBattery.GetReport().Status switch
+        {
+            BatteryStatus.Charging => Strings.Battery_StatusCharging,
+            BatteryStatus.Discharging => Strings.Battery_StatusDischarging,
+            BatteryStatus.Idle => Strings.Battery_ValueNotCharging,
+            _ => Strings.Tray_NoBattery
+        };
     }
 
-    private sealed class BatteryInformationObservableValue(SymbolRegular icon, Func<string> nameProvider)
-        : SymbolIconObservableValue<string>(icon)
+    // One row. Its value fires its own PropertyChanged, so an update does not rebuild the whole list.
+    private sealed class BatteryInformationObservableValue(SymbolRegular symbol, Func<string> nameProvider)
+        : NotificationObject
     {
         internal string Name => nameProvider();
-    }
 
-    private class SymbolIconObservableValue<T>(SymbolRegular symbol) : ObservableValue<T>
-    {
         public SymbolIcon SymbolIcon { get; } = new(symbol);
 
-        public override string? ToString() => Value?.ToString();
+        public string? Value
+        {
+            get;
+            set => SetValue(ref field, value);
+        }
+
+        public override string? ToString() => Value;
     }
 }

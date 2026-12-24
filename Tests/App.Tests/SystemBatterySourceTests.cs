@@ -3,10 +3,10 @@
 public sealed class SystemBatterySourceTests
 {
     [Theory]
-    [InlineData(0, 0f)]
-    [InlineData(80, 0.8f)]
-    [InlineData(100, 1f)]
-    [InlineData(255, 1f)]
-    public void ToLifeFraction_caps_the_unknown_marker_at_full(byte percent, float expected) =>
-        Assert.Equal(expected, SystemBatterySource.ToLifeFraction(percent));
+    [InlineData(1, 80, BatteryChargeStatus.High)]
+    [InlineData(1, 255, BatteryChargeStatus.Unknown)]
+    [InlineData(255, 255, BatteryChargeStatus.Unknown)]
+    [InlineData(128, 255, BatteryChargeStatus.NoSystemBattery)]
+    internal void ToChargeStatus_is_unknown_when_a_battery_has_no_percentage(byte flag, byte percent,
+        BatteryChargeStatus expected) => Assert.Equal(expected, SystemBatterySource.ToChargeStatus(flag, percent));
 }

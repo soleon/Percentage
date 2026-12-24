@@ -1,4 +1,5 @@
-﻿using System.Windows;
+﻿using System.Runtime.InteropServices;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
@@ -11,11 +12,17 @@ namespace Percentage.App.Extensions;
 ///     into the 16x16 tray-icon bitmap WPF-UI hands to Windows. Owns a thread-static container
 ///     <see cref="Grid" /> that survives across refreshes to avoid allocating one per tick.
 /// </summary>
-internal static class NotifyIconExtensions
+internal static partial class NotifyIconExtensions
 {
     private const double DefaultNotifyIconSize = 16;
 
     [ThreadStatic] private static Grid? _container;
+
+    [LibraryImport("user32.dll", EntryPoint = "FindWindowW", StringMarshalling = StringMarshalling.Utf16)]
+    private static partial IntPtr FindWindow(string className, string? windowName);
+
+    [LibraryImport("user32.dll")]
+    private static partial uint GetDpiForWindow(IntPtr hWnd);
 
     extension(NotifyIcon notifyIcon)
     {
@@ -63,7 +70,12 @@ internal static class NotifyIconExtensions
             container.Measure(new Size(DefaultNotifyIconSize, DefaultNotifyIconSize));
             container.Arrange(new Rect(0, 0, DefaultNotifyIconSize, DefaultNotifyIconSize));
 
-            var dpiScale = VisualTreeHelper.GetDpi(child);
+            // An element outside any window only knows the scale from sign-in, but the taskbar's scale
+            // can change while the app runs. The result is 0 while Explorer is not running.
+            var taskbarDpi = GetDpiForWindow(FindWindow("Shell_TrayWnd", null));
+            var dpiScale = taskbarDpi == 0
+                ? VisualTreeHelper.GetDpi(child)
+                : new DpiScale(taskbarDpi / 96d, taskbarDpi / 96d);
 
             // RenderTargetBitmap retains unmanaged MIL bitmap memory until GC; without a periodic
             // reclaim, repeated tray refreshes eventually trip MILERR_WIN32ERROR

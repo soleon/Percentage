@@ -6,23 +6,16 @@ using Windows.Devices.Power;
 namespace Percentage.App.Services;
 
 /// <summary>
-///     Default <see cref="IBatterySource" />: pulls a snapshot from the Win32
+///     Reads the OS battery state: pulls a snapshot from the Win32
 ///     <c>GetSystemPowerStatus</c> function together with
 ///     <see cref="Battery.AggregateBattery" />'s <see cref="BatteryReport" /> so both legs read in
 ///     lockstep on each refresh.
 /// </summary>
-internal sealed partial class SystemBatterySource : IBatterySource
+internal static partial class SystemBatterySource
 {
-    private SystemBatterySource()
-    {
-    }
-
-    /// <summary>Singleton instance; the source is stateless so a single shared reader is enough.</summary>
-    public static SystemBatterySource Instance { get; } = new();
-
     /// <summary>Reads one synchronised <see cref="BatteryReadings" /> snapshot.</summary>
     /// <exception cref="Win32Exception">Windows could not report the power status.</exception>
-    public BatteryReadings Read()
+    public static BatteryReadings Read()
     {
         if (!GetSystemPowerStatus(out var powerStatus))
         {
@@ -32,9 +25,9 @@ internal sealed partial class SystemBatterySource : IBatterySource
         var report = Battery.AggregateBattery.GetReport();
 
         return new BatteryReadings(
-            (BatteryChargeStatus)powerStatus.BatteryFlag,
+            ToChargeStatus(powerStatus.BatteryFlag, powerStatus.BatteryLifePercent),
             (PowerLineStatus)powerStatus.AcLineStatus,
-            ToLifeFraction(powerStatus.BatteryLifePercent),
+            powerStatus.BatteryLifePercent / 100f,
             powerStatus.BatteryLifeTime,
             report.ChargeRateInMilliwatts,
             report.FullChargeCapacityInMilliwattHours,
@@ -43,10 +36,16 @@ internal sealed partial class SystemBatterySource : IBatterySource
     }
 
     /// <summary>
-    ///     Converts the Win32 battery percentage to a 0.0 - 1.0 fraction. Windows reports 255 when the
-    ///     percentage is unknown, which is capped at 1.0.
+    ///     Returns the charge status flags, or <see cref="BatteryChargeStatus.Unknown" /> when there is
+    ///     a battery but Windows does not know its percentage, which it reports as 255.
     /// </summary>
-    internal static float ToLifeFraction(byte batteryLifePercent) => Math.Min(batteryLifePercent / 100f, 1f);
+    internal static BatteryChargeStatus ToChargeStatus(byte batteryFlag, byte batteryLifePercent)
+    {
+        var status = (BatteryChargeStatus)batteryFlag;
+        return batteryLifePercent == byte.MaxValue && status != BatteryChargeStatus.NoSystemBattery
+            ? BatteryChargeStatus.Unknown
+            : status;
+    }
 
     [LibraryImport("kernel32.dll", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]

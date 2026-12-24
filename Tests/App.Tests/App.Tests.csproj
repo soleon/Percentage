@@ -23,7 +23,4 @@
     <ItemGroup>
         <ProjectReference Include="..\..\App\App.csproj"/>
     </ItemGroup>
-    <ItemGroup>
-        <Using Include="Xunit"/>
-    </ItemGroup>
 </Project>

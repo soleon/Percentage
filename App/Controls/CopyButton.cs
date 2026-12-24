@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 using System.Windows;
 using Percentage.App.Resources;
 using Wpf.Ui.Controls;
@@ -50,8 +51,16 @@ public class CopyButton : Button
         }
         else
         {
-            Clipboard.SetText(targetStringValue);
-            snackbarService?.Show(Strings.Copy_CopiedTitle, targetStringValue, ControlAppearance.Success);
+            try
+            {
+                Clipboard.SetText(targetStringValue);
+                snackbarService?.Show(Strings.Copy_CopiedTitle, targetStringValue, ControlAppearance.Success);
+            }
+            catch (COMException e)
+            {
+                // Another program holds the clipboard open.
+                snackbarService?.Show(Strings.Copy_Tooltip, e.Message, ControlAppearance.Caution);
+            }
         }
 
         base.OnClick();

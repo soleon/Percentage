@@ -48,9 +48,7 @@
             </ui:CardControl.Header>
             <ui:ToggleSwitch x:Name="AutoStartToggleSwitch"
                              x:FieldModifier="private"
-                             IsEnabled="False"
-                             Checked="OnAutoStartChecked"
-                             Unchecked="OnAutoStartUnchecked" />
+                             IsEnabled="False" />
         </ui:CardControl>
 
         <!-- Hide at startup -->
@@ -117,7 +115,7 @@
                               ItemsSource="{x:Static Fonts.SystemFontFamilies}">
                         <ComboBox.ItemTemplate>
                             <DataTemplate>
-                                <TextBlock FontFamily="{Binding}"
+                                <TextBlock FontFamily="{Binding Converter={x:Static controls:UsableFontConverter.Instance}}"
                                            Text="{Binding Source}"
                                            VerticalAlignment="Center" />
                             </DataTemplate>

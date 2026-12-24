@@ -78,16 +78,26 @@ public partial class App
 
         TaskScheduler.UnobservedTaskException += (_, e) =>
         {
-            HandleException(e.Exception);
+            // Raised on the finalizer thread: waiting for the dialog there would stop all finalizers.
+            _ = Dispatcher.InvokeAsync(() => HandleException(e.Exception));
             e.SetObserved();
         };
 
         InitializeComponent();
 
         // User settings migration for backward compatibility.
-        MigrateUserSettings();
+        try
+        {
+            MigrateUserSettings();
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
+            // For example, antivirus holds user.config. The values stay in memory and are saved
+            // with the next change, so the app can still run.
+            SetAppError(ex);
+        }
 
-        // Apply the user's chosen language (or fall back to OS UI culture) before the first
+        // Apply the user's chosen language (or the Windows display language) before the first
         // window loads, so every binding resolves against the right culture from the start.
         LocalizationManager.Instance.ApplyFromSettings();
 
@@ -143,29 +153,65 @@ public partial class App
 
     // MSIX Store updates (and EXE relocation) put the new user.config in a sibling
     // hash folder; Settings.Default.Upgrade() can't see across hash folders, so copy
-    // the most recent sibling user.config forward before Settings first loads.
+    // the most recent user.config forward before Settings first loads.
     private static void TryMigratePreviousUserConfig()
     {
-        string currentPath;
         try
         {
-            currentPath = ConfigurationManager
-                .OpenExeConfiguration(ConfigurationUserLevel.PerUserRoamingAndLocal)
-                .FilePath;
+            string currentPath;
+            try
+            {
+                currentPath = GetUserConfigPath();
+            }
+            catch (ConfigurationErrorsException ex) when (Path.GetFileName(ex.Filename) == "user.config" &&
+                                                          ex.InnerException is not (IOException
+                                                              or UnauthorizedAccessException))
+            {
+                // A damaged file (for example after power loss) fails every settings read, so the
+                // app would never start again. Move it aside and continue with an older copy or
+                // the defaults; the About page shows the cause.
+                SetAppError(ex);
+                currentPath = ex.Filename!;
+                File.Move(currentPath, currentPath + ".bad", true);
+            }
+
+            if (!File.Exists(currentPath))
+            {
+                CopyPreviousUserConfig(currentPath);
+            }
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            // Surface the cause through SetAppError so the About page can show it; the app
-            // still boots with default settings rather than crashing on a bad config file.
+            // Best-effort: on failure the app falls back to defaults, but surface the cause so
+            // the user can report a disk-full / ACL / antivirus issue from the About page.
             SetAppError(ex);
-            return;
         }
+    }
 
-        if (string.IsNullOrEmpty(currentPath) || File.Exists(currentPath))
+    // Throws ConfigurationErrorsException when the file exists but cannot be read or parsed.
+    private static string GetUserConfigPath() => ReadWhenFree(() => ConfigurationManager
+        .OpenExeConfiguration(ConfigurationUserLevel.PerUserRoamingAndLocal)
+        .FilePath);
+
+    // Another program, such as a backup tool, may hold a settings file for a moment. The app cannot
+    // start without its settings, so wait up to 2 seconds.
+    private static T ReadWhenFree<T>(Func<T> read)
+    {
+        for (var attempt = 1;; attempt++)
         {
-            return;
+            try
+            {
+                return read();
+            }
+            catch (Exception ex) when ((ex is IOException || ex.InnerException is IOException) && attempt < 20)
+            {
+                Thread.Sleep(100);
+            }
         }
+    }
 
+    private static void CopyPreviousUserConfig(string currentPath)
+    {
         var versionDir = Path.GetDirectoryName(currentPath);
         var hashDir = Path.GetDirectoryName(versionDir);
         var companyDir = Path.GetDirectoryName(hashDir);
@@ -175,34 +221,35 @@ public partial class App
         }
 
         // Hash folders look like "Percentage.App_Url_<hash>" or "Percentage.App_Path_<hash>".
-        // Match siblings by assembly-name prefix, ignoring an evidence type.
+        // Match by assembly-name prefix, ignoring an evidence type.
         var prefix = Path.GetFileName(hashDir).Split('_').FirstOrDefault();
         if (string.IsNullOrEmpty(prefix))
         {
             return;
         }
 
-        var mostRecent = Directory
+        // This exe's own folder comes first: it holds the older versions of a portable exe that
+        // was replaced in place, and other copies of the app may have different settings.
+        var candidates = Directory
             .EnumerateDirectories(companyDir, prefix + "_*")
-            .Where(d => !string.Equals(d, hashDir, StringComparison.OrdinalIgnoreCase))
             .SelectMany(d => Directory.EnumerateFiles(d, "user.config", SearchOption.AllDirectories))
-            .OrderByDescending(File.GetLastWriteTimeUtc)
-            .FirstOrDefault();
-        if (mostRecent is null)
-        {
-            return;
-        }
-
-        try
+            .OrderByDescending(f => f.StartsWith(hashDir + Path.DirectorySeparatorChar,
+                StringComparison.OrdinalIgnoreCase))
+            .ThenByDescending(File.GetLastWriteTimeUtc);
+        foreach (var candidate in candidates)
         {
             Directory.CreateDirectory(versionDir);
-            File.Copy(mostRecent, currentPath);
-        }
-        catch (Exception ex) when (ex is not OutOfMemoryException)
-        {
-            // Best-effort: on failure the app falls back to defaults, but surface the cause so
-            // the user can report a disk-full / ACL / antivirus issue from the About page.
-            SetAppError(ex);
+            File.WriteAllBytes(currentPath, ReadWhenFree(() => File.ReadAllBytes(candidate)));
+            try
+            {
+                _ = GetUserConfigPath();
+                return;
+            }
+            catch (ConfigurationErrorsException)
+            {
+                // The older copy is damaged too; try the next one.
+                File.Delete(currentPath);
+            }
         }
     }
 
@@ -244,7 +291,17 @@ public partial class App
 
     protected override void OnExit(ExitEventArgs e)
     {
-        // Save user settings when exiting the app.
+        // A change made just before exit may still wait in the debounced save. Save before
+        // releasing the mutex, so that the next instance cannot read the old settings.
+        try
+        {
+            Default.Save();
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
+            // The app is closing, so there is no page left to show the error on.
+        }
+
         _appMutex.Dispose();
         base.OnExit(e);
     }
