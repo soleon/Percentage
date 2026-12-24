@@ -99,8 +99,8 @@ const github = (env, path, content) => fetch(`https://api.github.com/repos/${env
     headers: {
         Accept: 'application/vnd.github+json',
         Authorization: `Bearer ${env.GITHUB_TOKEN}`,
-        'User-Agent': 'percentage-reports',
-        'X-GitHub-Api-Version': '2022-11-28'
+        // No API version: GitHub refuses a version that it no longer supports.
+        'User-Agent': 'percentage-reports'
     },
     body: JSON.stringify(content)
 });

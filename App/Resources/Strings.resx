@@ -300,7 +300,7 @@ Please consider closing some running applications or background services to free
         <comment>Title of the notification about unsent reports. {0} = the number of reports.</comment>
   </data>
     <data name="ErrorReport_NotificationBody" xml:space="preserve">
-    <value>Please report errors to help improve the app. You can also have them sent automatically from now on.</value>
+    <value>Please report errors to help improve the app. You can also have them sent automatically.</value>
         <comment>Text of the notifications about an error and about unsent reports.</comment>
   </data>
     <data name="Copy_Tooltip" xml:space="preserve">
@@ -572,7 +572,7 @@ Please consider closing some running applications or background services to free
         <comment>Header of the automatic error reports toggle card on the Settings page.</comment>
   </data>
     <data name="Settings_SendErrorReportsDescription" xml:space="preserve">
-    <value>Send a report to the developer when the app runs into an error</value>
+    <value>Send a report to the developer when the app runs into an error. Unsent error reports are sent too.</value>
         <comment>Description of the automatic error reports toggle card on the Settings page.</comment>
   </data>
     <data name="Settings_ResetAll" xml:space="preserve">

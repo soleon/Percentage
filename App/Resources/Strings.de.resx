@@ -300,7 +300,7 @@ Bitte schließen Sie laufende Anwendungen oder Hintergrunddienste, um Speicher f
         <comment>Title of the notification about unsent reports. {0} = the number of reports.</comment>
   </data>
     <data name="ErrorReport_NotificationBody" xml:space="preserve">
-    <value>Bitte melden Sie Fehler, um die App zu verbessern. Sie können sie ab jetzt auch automatisch senden lassen.</value>
+    <value>Bitte melden Sie Fehler, um die App zu verbessern. Sie können sie auch automatisch senden lassen.</value>
         <comment>Text of the notifications about an error and about unsent reports.</comment>
   </data>
     <data name="Copy_Tooltip" xml:space="preserve">
@@ -572,7 +572,7 @@ Bitte schließen Sie laufende Anwendungen oder Hintergrunddienste, um Speicher f
         <comment>Header of the automatic error reports toggle card on the Settings page.</comment>
   </data>
     <data name="Settings_SendErrorReportsDescription" xml:space="preserve">
-    <value>Einen Bericht an den Entwickler senden, wenn in der App ein Fehler auftritt</value>
+    <value>Einen Bericht an den Entwickler senden, wenn in der App ein Fehler auftritt. Nicht gesendete Fehlerberichte werden ebenfalls gesendet.</value>
         <comment>Description of the automatic error reports toggle card on the Settings page.</comment>
   </data>
     <data name="Settings_ResetAll" xml:space="preserve">

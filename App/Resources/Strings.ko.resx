@@ -300,7 +300,7 @@
         <comment>Title of the notification about unsent reports. {0} = the number of reports.</comment>
   </data>
     <data name="ErrorReport_NotificationBody" xml:space="preserve">
-    <value>앱 개선을 위해 오류를 보고해 주세요. 앞으로는 자동으로 보내도록 설정할 수도 있습니다.</value>
+    <value>앱 개선을 위해 오류를 보고해 주세요. 자동으로 보내도록 설정할 수도 있습니다.</value>
         <comment>Text of the notifications about an error and about unsent reports.</comment>
   </data>
     <data name="Copy_Tooltip" xml:space="preserve">
@@ -572,7 +572,7 @@
         <comment>Header of the automatic error reports toggle card on the Settings page.</comment>
   </data>
     <data name="Settings_SendErrorReportsDescription" xml:space="preserve">
-    <value>앱에서 오류가 발생하면 개발자에게 보고서를 보냅니다</value>
+    <value>앱에서 오류가 발생하면 개발자에게 보고서를 보냅니다. 보내지 않은 오류 보고서도 함께 보냅니다.</value>
         <comment>Description of the automatic error reports toggle card on the Settings page.</comment>
   </data>
     <data name="Settings_ResetAll" xml:space="preserve">

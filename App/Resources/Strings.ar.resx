@@ -300,7 +300,7 @@
         <comment>Title of the notification about unsent reports. {0} = the number of reports.</comment>
   </data>
     <data name="ErrorReport_NotificationBody" xml:space="preserve">
-    <value>يُرجى الإبلاغ عن الأخطاء للمساعدة في تحسين التطبيق. يمكنك أيضًا إرسالها تلقائيًا من الآن فصاعدًا.</value>
+    <value>يُرجى الإبلاغ عن الأخطاء للمساعدة في تحسين التطبيق. يمكنك أيضًا إرسالها تلقائيًا.</value>
         <comment>Text of the notifications about an error and about unsent reports.</comment>
   </data>
     <data name="Copy_Tooltip" xml:space="preserve">
@@ -572,7 +572,7 @@
         <comment>Header of the automatic error reports toggle card on the Settings page.</comment>
   </data>
     <data name="Settings_SendErrorReportsDescription" xml:space="preserve">
-    <value>إرسال تقرير إلى المطوّر عند حدوث خطأ في التطبيق</value>
+    <value>إرسال تقرير إلى المطوّر عند حدوث خطأ في التطبيق. تُرسل أيضًا تقارير الأخطاء غير المرسلة.</value>
         <comment>Description of the automatic error reports toggle card on the Settings page.</comment>
   </data>
     <data name="Settings_ResetAll" xml:space="preserve">

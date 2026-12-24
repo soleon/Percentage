@@ -300,7 +300,7 @@
         <comment>Title of the notification about unsent reports. {0} = the number of reports.</comment>
   </data>
     <data name="ErrorReport_NotificationBody" xml:space="preserve">
-    <value>דווח על שגיאות כדי לעזור לשפר את היישום. ניתן גם לשלוח אותן באופן אוטומטי מעכשיו.</value>
+    <value>דווח על שגיאות כדי לעזור לשפר את היישום. ניתן גם לשלוח אותן באופן אוטומטי.</value>
         <comment>Text of the notifications about an error and about unsent reports.</comment>
   </data>
     <data name="Copy_Tooltip" xml:space="preserve">
@@ -572,7 +572,7 @@
         <comment>Header of the automatic error reports toggle card on the Settings page.</comment>
   </data>
     <data name="Settings_SendErrorReportsDescription" xml:space="preserve">
-    <value>שליחת דוח למפתח כאשר היישום נתקל בשגיאה</value>
+    <value>שליחת דוח למפתח כאשר היישום נתקל בשגיאה. גם דוחות שגיאה שלא נשלחו יישלחו.</value>
         <comment>Description of the automatic error reports toggle card on the Settings page.</comment>
   </data>
     <data name="Settings_ResetAll" xml:space="preserve">

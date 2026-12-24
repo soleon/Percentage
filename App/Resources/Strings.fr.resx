@@ -300,7 +300,7 @@ Veuillez fermer des applications ou des services en arrière-plan pour libérer 
         <comment>Title of the notification about unsent reports. {0} = the number of reports.</comment>
   </data>
     <data name="ErrorReport_NotificationBody" xml:space="preserve">
-    <value>Signalez les erreurs pour aider à améliorer l'application. Vous pouvez aussi les faire envoyer automatiquement à partir de maintenant.</value>
+    <value>Signalez les erreurs pour aider à améliorer l'application. Vous pouvez aussi les faire envoyer automatiquement.</value>
         <comment>Text of the notifications about an error and about unsent reports.</comment>
   </data>
     <data name="Copy_Tooltip" xml:space="preserve">
@@ -572,7 +572,7 @@ Veuillez fermer des applications ou des services en arrière-plan pour libérer 
         <comment>Header of the automatic error reports toggle card on the Settings page.</comment>
   </data>
     <data name="Settings_SendErrorReportsDescription" xml:space="preserve">
-    <value>Envoyer un rapport au développeur lorsque l'application rencontre une erreur</value>
+    <value>Envoyer un rapport au développeur lorsque l'application rencontre une erreur. Les rapports d'erreur non envoyés sont également envoyés.</value>
         <comment>Description of the automatic error reports toggle card on the Settings page.</comment>
   </data>
     <data name="Settings_ResetAll" xml:space="preserve">

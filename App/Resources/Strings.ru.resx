@@ -572,7 +572,7 @@
         <comment>Header of the automatic error reports toggle card on the Settings page.</comment>
   </data>
     <data name="Settings_SendErrorReportsDescription" xml:space="preserve">
-    <value>Отправлять отчёт разработчику, когда в приложении возникает ошибка</value>
+    <value>Отправлять отчёт разработчику, когда в приложении возникает ошибка. Неотправленные отчёты об ошибках также будут отправлены.</value>
         <comment>Description of the automatic error reports toggle card on the Settings page.</comment>
   </data>
     <data name="Settings_ResetAll" xml:space="preserve">

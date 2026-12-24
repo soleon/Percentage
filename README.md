@@ -29,10 +29,10 @@ Microsoft certification process.
 ## Error reports
 
 When the app runs into an error, it asks if you want to send a report to the developer. Reports that you do not send stay
-on your PC, and the app reminds you of them once a day. You can read, send or delete them on the "Error report" page. You
-can also turn on "Send error reports automatically" in the settings, which is off by default and also sends the saved
-reports. A report contains the error, the app language, and the app, .NET and Windows versions. Your user name is
-removed. See the
+on your PC, and the app reminds you of them after it starts and then once a day. You can read, send or delete them on the
+"Error report" page. You can also turn on "Send error reports automatically" in the settings, which is off by default and
+also sends the saved reports. A report contains the error, the app language, and the app, .NET and Windows versions. The
+name of your user folder is removed. See the
 [privacy policy](https://soleon.github.io/Percentage/privacy-policy.htm) for the details.
 
 ## Screenshots

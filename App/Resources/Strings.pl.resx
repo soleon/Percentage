@@ -300,7 +300,7 @@ Rozważ zamknięcie uruchomionych aplikacji lub usług w tle, aby zwolnić pami�
         <comment>Title of the notification about unsent reports. {0} = the number of reports.</comment>
   </data>
     <data name="ErrorReport_NotificationBody" xml:space="preserve">
-    <value>Zgłaszaj błędy, aby pomóc ulepszyć aplikację. Od teraz mogą być też wysyłane automatycznie.</value>
+    <value>Zgłaszaj błędy, aby pomóc ulepszyć aplikację. Mogą być też wysyłane automatycznie.</value>
         <comment>Text of the notifications about an error and about unsent reports.</comment>
   </data>
     <data name="Copy_Tooltip" xml:space="preserve">
@@ -572,7 +572,7 @@ Rozważ zamknięcie uruchomionych aplikacji lub usług w tle, aby zwolnić pami�
         <comment>Header of the automatic error reports toggle card on the Settings page.</comment>
   </data>
     <data name="Settings_SendErrorReportsDescription" xml:space="preserve">
-    <value>Wysyłaj raport do dewelopera, gdy w aplikacji wystąpi błąd</value>
+    <value>Wysyłaj raport do dewelopera, gdy w aplikacji wystąpi błąd. Niewysłane raporty o błędach też zostaną wysłane.</value>
         <comment>Description of the automatic error reports toggle card on the Settings page.</comment>
   </data>
     <data name="Settings_ResetAll" xml:space="preserve">

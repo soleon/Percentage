@@ -300,7 +300,7 @@ Considere cerrar algunas aplicaciones o servicios en segundo plano para liberar 
         <comment>Title of the notification about unsent reports. {0} = the number of reports.</comment>
   </data>
     <data name="ErrorReport_NotificationBody" xml:space="preserve">
-    <value>Informa de los errores para ayudar a mejorar la aplicación. También puedes hacer que se envíen automáticamente a partir de ahora.</value>
+    <value>Informa de los errores para ayudar a mejorar la aplicación. También puedes hacer que se envíen automáticamente.</value>
         <comment>Text of the notifications about an error and about unsent reports.</comment>
   </data>
     <data name="Copy_Tooltip" xml:space="preserve">
@@ -572,7 +572,7 @@ Considere cerrar algunas aplicaciones o servicios en segundo plano para liberar 
         <comment>Header of the automatic error reports toggle card on the Settings page.</comment>
   </data>
     <data name="Settings_SendErrorReportsDescription" xml:space="preserve">
-    <value>Enviar un informe al desarrollador cuando la aplicación encuentre un error</value>
+    <value>Enviar un informe al desarrollador cuando la aplicación encuentre un error. También se envían los informes de errores sin enviar.</value>
         <comment>Description of the automatic error reports toggle card on the Settings page.</comment>
   </data>
     <data name="Settings_ResetAll" xml:space="preserve">

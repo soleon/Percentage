@@ -300,7 +300,7 @@
         <comment>Title of the notification about unsent reports. {0} = the number of reports.</comment>
   </data>
     <data name="ErrorReport_NotificationBody" xml:space="preserve">
-    <value>アプリの改善のため、エラーの報告にご協力ください。今後は自動的に送信することもできます。</value>
+    <value>アプリの改善のため、エラーの報告にご協力ください。自動的に送信することもできます。</value>
         <comment>Text of the notifications about an error and about unsent reports.</comment>
   </data>
     <data name="Copy_Tooltip" xml:space="preserve">
@@ -572,7 +572,7 @@
         <comment>Header of the automatic error reports toggle card on the Settings page.</comment>
   </data>
     <data name="Settings_SendErrorReportsDescription" xml:space="preserve">
-    <value>アプリでエラーが発生したときに開発者にレポートを送信します</value>
+    <value>アプリでエラーが発生したときに開発者にレポートを送信します。未送信のエラー レポートも送信されます。</value>
         <comment>Description of the automatic error reports toggle card on the Settings page.</comment>
   </data>
     <data name="Settings_ResetAll" xml:space="preserve">

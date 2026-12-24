@@ -168,7 +168,7 @@ namespace Percentage.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Please report errors to help improve the app. You can also have them sent automatically from now on.
+        ///   Looks up a localized string similar to Please report errors to help improve the app. You can also have them sent automatically.
         /// </summary>
         public static string ErrorReport_NotificationBody {
             get {
@@ -908,7 +908,7 @@ namespace Percentage.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Send a report to the developer when the app runs into an error.
+        ///   Looks up a localized string similar to Send a report to the developer when the app runs into an error. Unsent error reports are sent too.
         /// </summary>
         public static string Settings_SendErrorReportsDescription {
             get {

@@ -300,7 +300,7 @@ Si consiglia di chiudere applicazioni o servizi in background per liberare memor
         <comment>Title of the notification about unsent reports. {0} = the number of reports.</comment>
   </data>
     <data name="ErrorReport_NotificationBody" xml:space="preserve">
-    <value>Segnala gli errori per aiutare a migliorare l'app. Puoi anche farli inviare automaticamente da ora in poi.</value>
+    <value>Segnala gli errori per aiutare a migliorare l'app. Puoi anche farli inviare automaticamente.</value>
         <comment>Text of the notifications about an error and about unsent reports.</comment>
   </data>
     <data name="Copy_Tooltip" xml:space="preserve">
@@ -572,7 +572,7 @@ Si consiglia di chiudere applicazioni o servizi in background per liberare memor
         <comment>Header of the automatic error reports toggle card on the Settings page.</comment>
   </data>
     <data name="Settings_SendErrorReportsDescription" xml:space="preserve">
-    <value>Invia una segnalazione allo sviluppatore quando l'app riscontra un errore</value>
+    <value>Invia una segnalazione allo sviluppatore quando l'app riscontra un errore. Vengono inviate anche le segnalazioni di errore non inviate.</value>
         <comment>Description of the automatic error reports toggle card on the Settings page.</comment>
   </data>
     <data name="Settings_ResetAll" xml:space="preserve">

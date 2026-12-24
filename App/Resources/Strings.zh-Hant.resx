@@ -300,7 +300,7 @@
         <comment>Title of the notification about unsent reports. {0} = the number of reports.</comment>
   </data>
     <data name="ErrorReport_NotificationBody" xml:space="preserve">
-    <value>請回報錯誤，協助改進應用程式。您也可以讓應用程式今後自動傳送報告。</value>
+    <value>請回報錯誤，協助改進應用程式。您也可以讓應用程式自動傳送報告。</value>
         <comment>Text of the notifications about an error and about unsent reports.</comment>
   </data>
     <data name="Copy_Tooltip" xml:space="preserve">
@@ -572,7 +572,7 @@
         <comment>Header of the automatic error reports toggle card on the Settings page.</comment>
   </data>
     <data name="Settings_SendErrorReportsDescription" xml:space="preserve">
-    <value>應用程式遇到錯誤時向開發者傳送報告</value>
+    <value>應用程式遇到錯誤時向開發者傳送報告。未傳送的錯誤報告也會一併傳送。</value>
         <comment>Description of the automatic error reports toggle card on the Settings page.</comment>
   </data>
     <data name="Settings_ResetAll" xml:space="preserve">
