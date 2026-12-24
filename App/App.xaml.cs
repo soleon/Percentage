@@ -4,6 +4,7 @@ using System.Globalization;
 using System.IO;
 using System.Windows;
 using System.Windows.Media;
+using System.Xml.Linq;
 using Microsoft.Toolkit.Uwp.Notifications;
 using Percentage.App.Extensions;
 using Percentage.App.Localization;
@@ -276,6 +277,7 @@ public partial class App
             try
             {
                 _ = GetUserConfigPath();
+                DeclareSettingsSection(currentPath);
                 return;
             }
             catch (ConfigurationErrorsException)
@@ -284,6 +286,28 @@ public partial class App
                 File.Delete(currentPath);
             }
         }
+    }
+
+    // The Store version comes with a .config file that declares the settings section, so its user.config does
+    // not. The portable exe has no such file, and cannot read any setting without the declaration.
+    internal static void DeclareSettingsSection(string userConfigPath)
+    {
+        var document = XDocument.Load(userConfigPath);
+        if (document.Root!.Element("configSections") is not null)
+        {
+            return;
+        }
+
+        document.Root.AddFirst(new XElement("configSections",
+            new XElement("sectionGroup",
+                new XAttribute("name", "userSettings"),
+                new XAttribute("type", typeof(UserSettingsGroup).AssemblyQualifiedName!),
+                new XElement("section",
+                    new XAttribute("name", typeof(Properties.Settings).FullName!),
+                    new XAttribute("type", typeof(ClientSettingsSection).AssemblyQualifiedName!),
+                    new XAttribute("allowExeDefinition", "MachineToLocalUser"),
+                    new XAttribute("requirePermission", "false")))));
+        document.Save(userConfigPath);
     }
 
     private void MigrateUserSettings()
