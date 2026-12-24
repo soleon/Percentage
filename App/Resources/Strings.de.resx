@@ -90,20 +90,14 @@ Bitte schließen Sie laufende Anwendungen oder Hintergrunddienste, um Speicher f
     <data name="App_ErrorReportBody" xml:space="preserve">
     <value>Akku-Prozentsymbol Version {0} ist auf einen Fehler gestoßen. Möchten Sie einen Bericht an den Entwickler senden?
 
-{1}
-
-{2}</value>
-        <comment>MessageBox body with Yes and No buttons for general unhandled exceptions. {0} = app version. {1} = ErrorReport_Contents. {2} = exception details.</comment>
+{1}</value>
+        <comment>MessageBox body with Yes and No buttons for general unhandled exceptions. {0} = app version. {1} = the report.</comment>
   </data>
     <data name="App_ErrorReportAutomaticBody" xml:space="preserve">
     <value>Akku-Prozentsymbol Version {0} ist auf einen Fehler gestoßen. Ein Bericht wird automatisch an den Entwickler gesendet. Sie können dies in den Einstellungen ausschalten.
 
 {1}</value>
-        <comment>MessageBox body for general unhandled exceptions when automatic error reports are on. {0} = app version. {1} = exception details.</comment>
-  </data>
-    <data name="ErrorReport_Contents" xml:space="preserve">
-    <value>Ein Bericht enthält den Fehler, die App-Sprache sowie die Versionen der App, von .NET und von Windows. Ihr Benutzername wird entfernt. Der Bericht wird über Cloudflare an das private GitHub-Projekt des Entwicklers gesendet.</value>
-        <comment>Explains what an error report contains and who gets it. Shown in the error MessageBox, on the About page and on the Settings page.</comment>
+        <comment>MessageBox body for general unhandled exceptions when automatic error reports are on. {0} = app version. {1} = the report.</comment>
   </data>
 
     <!-- Main window and navigation -->
@@ -122,6 +116,10 @@ Bitte schließen Sie laufende Anwendungen oder Hintergrunddienste, um Speicher f
     <data name="Nav_About" xml:space="preserve">
     <value>Info</value>
         <comment>Navigation menu entry for the about page.</comment>
+  </data>
+    <data name="Nav_ErrorReport" xml:space="preserve">
+    <value>Fehlerbericht</value>
+        <comment>Navigation item and title of the error report page. Only shown after an error.</comment>
   </data>
 
     <!-- Tray context menu -->
@@ -277,15 +275,23 @@ Bitte schließen Sie laufende Anwendungen oder Hintergrunddienste, um Speicher f
     <value>Vollständige Fehlerdetails kopieren</value>
         <comment>Tooltip on the About page button that copies the full error to the clipboard.</comment>
   </data>
-    <data name="About_SendReport" xml:space="preserve">
-    <value>Bericht senden</value>
-        <comment>Button on the About page that sends the captured error to the developer.</comment>
+    <data name="ErrorReport_Description" xml:space="preserve">
+    <value>Sie können einen Bericht an den Entwickler senden, um bei der Behebung zu helfen.</value>
+        <comment>Text on the error report page, below About_ErrorTitle.</comment>
   </data>
-    <data name="About_SendReportSuccess" xml:space="preserve">
+    <data name="ErrorReport_Show" xml:space="preserve">
+    <value>Bericht anzeigen</value>
+        <comment>Button on the error report page that shows the full report.</comment>
+  </data>
+    <data name="ErrorReport_Send" xml:space="preserve">
+    <value>Bericht senden</value>
+        <comment>Button on the error report page that sends the report to the developer.</comment>
+  </data>
+    <data name="ErrorReport_SendSuccess" xml:space="preserve">
     <value>Der Bericht wurde gesendet. Vielen Dank!</value>
         <comment>Snackbar message after an error report was sent.</comment>
   </data>
-    <data name="About_SendReportFailure" xml:space="preserve">
+    <data name="ErrorReport_SendFailure" xml:space="preserve">
     <value>Der Bericht konnte nicht gesendet werden. Sie können den Fehler stattdessen kopieren und auf GitHub melden.</value>
         <comment>Snackbar message when an error report could not be sent.</comment>
   </data>
@@ -556,6 +562,10 @@ Bitte schließen Sie laufende Anwendungen oder Hintergrunddienste, um Speicher f
     <data name="Settings_SendErrorReports" xml:space="preserve">
     <value>Fehlerberichte automatisch senden</value>
         <comment>Header of the automatic error reports toggle card on the Settings page.</comment>
+  </data>
+    <data name="Settings_SendErrorReportsDescription" xml:space="preserve">
+    <value>Einen Bericht an den Entwickler senden, wenn in der App ein Fehler auftritt</value>
+        <comment>Description of the automatic error reports toggle card on the Settings page.</comment>
   </data>
     <data name="Settings_ResetAll" xml:space="preserve">
     <value>Alle Einstellungen zurücksetzen</value>

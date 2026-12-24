@@ -90,20 +90,14 @@
     <data name="App_ErrorReportBody" xml:space="preserve">
     <value>אייקון אחוזי הסוללה גרסה {0} נתקל בשגיאה. האם לשלוח דוח למפתח?
 
-{1}
-
-{2}</value>
-        <comment>MessageBox body with Yes and No buttons for general unhandled exceptions. {0} = app version. {1} = ErrorReport_Contents. {2} = exception details.</comment>
+{1}</value>
+        <comment>MessageBox body with Yes and No buttons for general unhandled exceptions. {0} = app version. {1} = the report.</comment>
   </data>
     <data name="App_ErrorReportAutomaticBody" xml:space="preserve">
     <value>אייקון אחוזי הסוללה גרסה {0} נתקל בשגיאה. דוח נשלח למפתח באופן אוטומטי. ניתן לכבות זאת בהגדרות.
 
 {1}</value>
-        <comment>MessageBox body for general unhandled exceptions when automatic error reports are on. {0} = app version. {1} = exception details.</comment>
-  </data>
-    <data name="ErrorReport_Contents" xml:space="preserve">
-    <value>הדוח מכיל את השגיאה, את שפת היישום ואת הגרסאות של היישום, של ‎.NET ושל Windows. שם המשתמש שלך מוסר. הדוח עובר דרך Cloudflare אל פרויקט ה-GitHub הפרטי של המפתח.</value>
-        <comment>Explains what an error report contains and who gets it. Shown in the error MessageBox, on the About page and on the Settings page.</comment>
+        <comment>MessageBox body for general unhandled exceptions when automatic error reports are on. {0} = app version. {1} = the report.</comment>
   </data>
 
     <!-- Main window and navigation -->
@@ -122,6 +116,10 @@
     <data name="Nav_About" xml:space="preserve">
     <value>אודות</value>
         <comment>Navigation menu entry for the about page.</comment>
+  </data>
+    <data name="Nav_ErrorReport" xml:space="preserve">
+    <value>דוח שגיאה</value>
+        <comment>Navigation item and title of the error report page. Only shown after an error.</comment>
   </data>
 
     <!-- Tray context menu -->
@@ -277,15 +275,23 @@
     <value>העתק את כל פרטי השגיאה</value>
         <comment>Tooltip on the About page button that copies the full error to the clipboard.</comment>
   </data>
-    <data name="About_SendReport" xml:space="preserve">
-    <value>שלח דוח</value>
-        <comment>Button on the About page that sends the captured error to the developer.</comment>
+    <data name="ErrorReport_Description" xml:space="preserve">
+    <value>ניתן לשלוח דוח למפתח כדי לעזור לתקן זאת.</value>
+        <comment>Text on the error report page, below About_ErrorTitle.</comment>
   </data>
-    <data name="About_SendReportSuccess" xml:space="preserve">
+    <data name="ErrorReport_Show" xml:space="preserve">
+    <value>הצג דוח</value>
+        <comment>Button on the error report page that shows the full report.</comment>
+  </data>
+    <data name="ErrorReport_Send" xml:space="preserve">
+    <value>שלח דוח</value>
+        <comment>Button on the error report page that sends the report to the developer.</comment>
+  </data>
+    <data name="ErrorReport_SendSuccess" xml:space="preserve">
     <value>הדוח נשלח. תודה!</value>
         <comment>Snackbar message after an error report was sent.</comment>
   </data>
-    <data name="About_SendReportFailure" xml:space="preserve">
+    <data name="ErrorReport_SendFailure" xml:space="preserve">
     <value>לא ניתן היה לשלוח את הדוח. ניתן במקום זאת להעתיק את השגיאה ולדווח עליה ב-GitHub.</value>
         <comment>Snackbar message when an error report could not be sent.</comment>
   </data>
@@ -556,6 +562,10 @@
     <data name="Settings_SendErrorReports" xml:space="preserve">
     <value>שלח דוחות שגיאה באופן אוטומטי</value>
         <comment>Header of the automatic error reports toggle card on the Settings page.</comment>
+  </data>
+    <data name="Settings_SendErrorReportsDescription" xml:space="preserve">
+    <value>שליחת דוח למפתח כאשר היישום נתקל בשגיאה</value>
+        <comment>Description of the automatic error reports toggle card on the Settings page.</comment>
   </data>
     <data name="Settings_ResetAll" xml:space="preserve">
     <value>אפס את כל ההגדרות</value>

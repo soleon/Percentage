@@ -90,20 +90,14 @@ Si consiglia di chiudere applicazioni o servizi in background per liberare memor
     <data name="App_ErrorReportBody" xml:space="preserve">
     <value>Icona percentuale batteria versione {0} ha riscontrato un errore. Vuoi inviare una segnalazione allo sviluppatore?
 
-{1}
-
-{2}</value>
-        <comment>MessageBox body with Yes and No buttons for general unhandled exceptions. {0} = app version. {1} = ErrorReport_Contents. {2} = exception details.</comment>
+{1}</value>
+        <comment>MessageBox body with Yes and No buttons for general unhandled exceptions. {0} = app version. {1} = the report.</comment>
   </data>
     <data name="App_ErrorReportAutomaticBody" xml:space="preserve">
     <value>Icona percentuale batteria versione {0} ha riscontrato un errore. Una segnalazione viene inviata automaticamente allo sviluppatore. Puoi disattivare questa opzione nelle impostazioni.
 
 {1}</value>
-        <comment>MessageBox body for general unhandled exceptions when automatic error reports are on. {0} = app version. {1} = exception details.</comment>
-  </data>
-    <data name="ErrorReport_Contents" xml:space="preserve">
-    <value>Una segnalazione contiene l'errore, la lingua dell'app e le versioni dell'app, di .NET e di Windows. Il tuo nome utente viene rimosso. La segnalazione passa da Cloudflare e arriva nel progetto GitHub privato dello sviluppatore.</value>
-        <comment>Explains what an error report contains and who gets it. Shown in the error MessageBox, on the About page and on the Settings page.</comment>
+        <comment>MessageBox body for general unhandled exceptions when automatic error reports are on. {0} = app version. {1} = the report.</comment>
   </data>
 
     <!-- Main window and navigation -->
@@ -122,6 +116,10 @@ Si consiglia di chiudere applicazioni o servizi in background per liberare memor
     <data name="Nav_About" xml:space="preserve">
     <value>Informazioni</value>
         <comment>Navigation menu entry for the about page.</comment>
+  </data>
+    <data name="Nav_ErrorReport" xml:space="preserve">
+    <value>Segnalazione errore</value>
+        <comment>Navigation item and title of the error report page. Only shown after an error.</comment>
   </data>
 
     <!-- Tray context menu -->
@@ -277,15 +275,23 @@ Si consiglia di chiudere applicazioni o servizi in background per liberare memor
     <value>Copia tutti i dettagli dell'errore</value>
         <comment>Tooltip on the About page button that copies the full error to the clipboard.</comment>
   </data>
-    <data name="About_SendReport" xml:space="preserve">
-    <value>Invia segnalazione</value>
-        <comment>Button on the About page that sends the captured error to the developer.</comment>
+    <data name="ErrorReport_Description" xml:space="preserve">
+    <value>Puoi inviare una segnalazione allo sviluppatore per aiutare a risolvere il problema.</value>
+        <comment>Text on the error report page, below About_ErrorTitle.</comment>
   </data>
-    <data name="About_SendReportSuccess" xml:space="preserve">
+    <data name="ErrorReport_Show" xml:space="preserve">
+    <value>Mostra segnalazione</value>
+        <comment>Button on the error report page that shows the full report.</comment>
+  </data>
+    <data name="ErrorReport_Send" xml:space="preserve">
+    <value>Invia segnalazione</value>
+        <comment>Button on the error report page that sends the report to the developer.</comment>
+  </data>
+    <data name="ErrorReport_SendSuccess" xml:space="preserve">
     <value>La segnalazione è stata inviata. Grazie!</value>
         <comment>Snackbar message after an error report was sent.</comment>
   </data>
-    <data name="About_SendReportFailure" xml:space="preserve">
+    <data name="ErrorReport_SendFailure" xml:space="preserve">
     <value>Impossibile inviare la segnalazione. Puoi copiare l'errore e segnalarlo su GitHub.</value>
         <comment>Snackbar message when an error report could not be sent.</comment>
   </data>
@@ -556,6 +562,10 @@ Si consiglia di chiudere applicazioni o servizi in background per liberare memor
     <data name="Settings_SendErrorReports" xml:space="preserve">
     <value>Invia automaticamente le segnalazioni di errore</value>
         <comment>Header of the automatic error reports toggle card on the Settings page.</comment>
+  </data>
+    <data name="Settings_SendErrorReportsDescription" xml:space="preserve">
+    <value>Invia una segnalazione allo sviluppatore quando l'app riscontra un errore</value>
+        <comment>Description of the automatic error reports toggle card on the Settings page.</comment>
   </data>
     <data name="Settings_ResetAll" xml:space="preserve">
     <value>Reimposta tutte le impostazioni</value>

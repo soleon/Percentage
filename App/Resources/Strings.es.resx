@@ -90,20 +90,14 @@ Considere cerrar algunas aplicaciones o servicios en segundo plano para liberar 
     <data name="App_ErrorReportBody" xml:space="preserve">
     <value>El icono de porcentaje de batería versión {0} ha encontrado un error. ¿Quieres enviar un informe al desarrollador?
 
-{1}
-
-{2}</value>
-        <comment>MessageBox body with Yes and No buttons for general unhandled exceptions. {0} = app version. {1} = ErrorReport_Contents. {2} = exception details.</comment>
+{1}</value>
+        <comment>MessageBox body with Yes and No buttons for general unhandled exceptions. {0} = app version. {1} = the report.</comment>
   </data>
     <data name="App_ErrorReportAutomaticBody" xml:space="preserve">
     <value>El icono de porcentaje de batería versión {0} ha encontrado un error. Se envía un informe al desarrollador automáticamente. Puedes desactivarlo en la configuración.
 
 {1}</value>
-        <comment>MessageBox body for general unhandled exceptions when automatic error reports are on. {0} = app version. {1} = exception details.</comment>
-  </data>
-    <data name="ErrorReport_Contents" xml:space="preserve">
-    <value>Un informe contiene el error, el idioma de la aplicación y las versiones de la aplicación, de .NET y de Windows. Tu nombre de usuario se elimina. El informe se envía a través de Cloudflare al proyecto privado de GitHub del desarrollador.</value>
-        <comment>Explains what an error report contains and who gets it. Shown in the error MessageBox, on the About page and on the Settings page.</comment>
+        <comment>MessageBox body for general unhandled exceptions when automatic error reports are on. {0} = app version. {1} = the report.</comment>
   </data>
 
     <!-- Main window and navigation -->
@@ -122,6 +116,10 @@ Considere cerrar algunas aplicaciones o servicios en segundo plano para liberar 
     <data name="Nav_About" xml:space="preserve">
     <value>Acerca de</value>
         <comment>Navigation menu entry for the about page.</comment>
+  </data>
+    <data name="Nav_ErrorReport" xml:space="preserve">
+    <value>Informe de error</value>
+        <comment>Navigation item and title of the error report page. Only shown after an error.</comment>
   </data>
 
     <!-- Tray context menu -->
@@ -277,15 +275,23 @@ Considere cerrar algunas aplicaciones o servicios en segundo plano para liberar 
     <value>Copiar todos los detalles del error</value>
         <comment>Tooltip on the About page button that copies the full error to the clipboard.</comment>
   </data>
-    <data name="About_SendReport" xml:space="preserve">
-    <value>Enviar informe</value>
-        <comment>Button on the About page that sends the captured error to the developer.</comment>
+    <data name="ErrorReport_Description" xml:space="preserve">
+    <value>Puedes enviar un informe al desarrollador para ayudar a solucionarlo.</value>
+        <comment>Text on the error report page, below About_ErrorTitle.</comment>
   </data>
-    <data name="About_SendReportSuccess" xml:space="preserve">
+    <data name="ErrorReport_Show" xml:space="preserve">
+    <value>Mostrar informe</value>
+        <comment>Button on the error report page that shows the full report.</comment>
+  </data>
+    <data name="ErrorReport_Send" xml:space="preserve">
+    <value>Enviar informe</value>
+        <comment>Button on the error report page that sends the report to the developer.</comment>
+  </data>
+    <data name="ErrorReport_SendSuccess" xml:space="preserve">
     <value>El informe se ha enviado. ¡Gracias!</value>
         <comment>Snackbar message after an error report was sent.</comment>
   </data>
-    <data name="About_SendReportFailure" xml:space="preserve">
+    <data name="ErrorReport_SendFailure" xml:space="preserve">
     <value>No se pudo enviar el informe. Puedes copiar el error e informar de él en GitHub.</value>
         <comment>Snackbar message when an error report could not be sent.</comment>
   </data>
@@ -556,6 +562,10 @@ Considere cerrar algunas aplicaciones o servicios en segundo plano para liberar 
     <data name="Settings_SendErrorReports" xml:space="preserve">
     <value>Enviar informes de errores automáticamente</value>
         <comment>Header of the automatic error reports toggle card on the Settings page.</comment>
+  </data>
+    <data name="Settings_SendErrorReportsDescription" xml:space="preserve">
+    <value>Enviar un informe al desarrollador cuando la aplicación encuentre un error</value>
+        <comment>Description of the automatic error reports toggle card on the Settings page.</comment>
   </data>
     <data name="Settings_ResetAll" xml:space="preserve">
     <value>Restablecer toda la configuración</value>

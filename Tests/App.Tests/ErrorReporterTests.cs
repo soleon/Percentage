@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Percentage.App.Services;
 
 namespace Percentage.App.Tests;
@@ -20,6 +21,14 @@ public sealed class ErrorReporterTests
         Assert.Equal("text", ErrorReporter.RemoveUserName("text", string.Empty));
 
     [Fact]
-    public void Describe_includes_the_type_of_an_object_that_is_not_an_exception() =>
-        Assert.Equal("Error type: System.String\r\nfailure", ErrorReporter.Describe("failure"));
+    public void CreateReport_includes_the_type_of_an_object_that_is_not_an_exception() =>
+        Assert.Equal("Error type: System.String\r\nfailure", ErrorReporter.CreateReport("failure").Error);
+
+    [Fact]
+    public void ToString_shows_every_value_that_is_sent()
+    {
+        var report = ErrorReporter.CreateReport("failure");
+        var sent = JsonSerializer.SerializeToElement(report).EnumerateObject().Select(field => field.Value.GetString()!);
+        Assert.All(sent, value => Assert.Contains(value, report.ToString()));
+    }
 }

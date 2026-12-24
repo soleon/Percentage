@@ -78,29 +78,47 @@ namespace Percentage.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to You can send a report to the developer to help fix this.
+        /// </summary>
+        public static string ErrorReport_Description {
+            get {
+                return ResourceManager.GetString("ErrorReport_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show report.
+        /// </summary>
+        public static string ErrorReport_Show {
+            get {
+                return ResourceManager.GetString("ErrorReport_Show", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Send report.
         /// </summary>
-        public static string About_SendReport {
+        public static string ErrorReport_Send {
             get {
-                return ResourceManager.GetString("About_SendReport", resourceCulture);
+                return ResourceManager.GetString("ErrorReport_Send", resourceCulture);
             }
         }
         
         /// <summary>
         ///   Looks up a localized string similar to The report was sent. Thank you!.
         /// </summary>
-        public static string About_SendReportSuccess {
+        public static string ErrorReport_SendSuccess {
             get {
-                return ResourceManager.GetString("About_SendReportSuccess", resourceCulture);
+                return ResourceManager.GetString("ErrorReport_SendSuccess", resourceCulture);
             }
         }
         
         /// <summary>
         ///   Looks up a localized string similar to The report could not be sent. You can copy the error and report it on GitHub instead.
         /// </summary>
-        public static string About_SendReportFailure {
+        public static string ErrorReport_SendFailure {
             get {
-                return ResourceManager.GetString("About_SendReportFailure", resourceCulture);
+                return ResourceManager.GetString("ErrorReport_SendFailure", resourceCulture);
             }
         }
 
@@ -237,9 +255,7 @@ namespace Percentage.App.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Battery Percentage Icon version {0} has run into an error. Do you want to send a report to the developer?
         ///
-        ///{1}
-        ///
-        ///{2}.
+        ///{1}.
         /// </summary>
         public static string App_ErrorReportBody {
             get {
@@ -255,15 +271,6 @@ namespace Percentage.App.Resources {
         public static string App_ErrorReportAutomaticBody {
             get {
                 return ResourceManager.GetString("App_ErrorReportAutomaticBody", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to A report contains the error, the app language, and the app, .NET and Windows versions. Your user name is removed. The report goes through Cloudflare to the developer's private GitHub project.
-        /// </summary>
-        public static string ErrorReport_Contents {
-            get {
-                return ResourceManager.GetString("ErrorReport_Contents", resourceCulture);
             }
         }
         
@@ -517,6 +524,15 @@ namespace Percentage.App.Resources {
         public static string Nav_About {
             get {
                 return ResourceManager.GetString("Nav_About", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Error report.
+        /// </summary>
+        public static string Nav_ErrorReport {
+            get {
+                return ResourceManager.GetString("Nav_ErrorReport", resourceCulture);
             }
         }
         
@@ -865,6 +881,15 @@ namespace Percentage.App.Resources {
         public static string Settings_SendErrorReports {
             get {
                 return ResourceManager.GetString("Settings_SendErrorReports", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Send a report to the developer when the app runs into an error.
+        /// </summary>
+        public static string Settings_SendErrorReportsDescription {
+            get {
+                return ResourceManager.GetString("Settings_SendErrorReportsDescription", resourceCulture);
             }
         }
         

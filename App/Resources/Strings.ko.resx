@@ -90,20 +90,14 @@
     <data name="App_ErrorReportBody" xml:space="preserve">
     <value>배터리 잔량 아이콘 버전 {0}에서 오류가 발생했습니다. 개발자에게 보고서를 보내시겠습니까?
 
-{1}
-
-{2}</value>
-        <comment>MessageBox body with Yes and No buttons for general unhandled exceptions. {0} = app version. {1} = ErrorReport_Contents. {2} = exception details.</comment>
+{1}</value>
+        <comment>MessageBox body with Yes and No buttons for general unhandled exceptions. {0} = app version. {1} = the report.</comment>
   </data>
     <data name="App_ErrorReportAutomaticBody" xml:space="preserve">
     <value>배터리 잔량 아이콘 버전 {0}에서 오류가 발생했습니다. 보고서가 개발자에게 자동으로 전송됩니다. 설정에서 이 기능을 끌 수 있습니다.
 
 {1}</value>
-        <comment>MessageBox body for general unhandled exceptions when automatic error reports are on. {0} = app version. {1} = exception details.</comment>
-  </data>
-    <data name="ErrorReport_Contents" xml:space="preserve">
-    <value>보고서에는 오류, 앱 언어, 그리고 앱, .NET 및 Windows 버전이 포함됩니다. 사용자 이름은 제거됩니다. 보고서는 Cloudflare를 거쳐 개발자의 비공개 GitHub 프로젝트로 전송됩니다.</value>
-        <comment>Explains what an error report contains and who gets it. Shown in the error MessageBox, on the About page and on the Settings page.</comment>
+        <comment>MessageBox body for general unhandled exceptions when automatic error reports are on. {0} = app version. {1} = the report.</comment>
   </data>
 
     <!-- Main window and navigation -->
@@ -122,6 +116,10 @@
     <data name="Nav_About" xml:space="preserve">
     <value>정보</value>
         <comment>Navigation menu entry for the about page.</comment>
+  </data>
+    <data name="Nav_ErrorReport" xml:space="preserve">
+    <value>오류 보고서</value>
+        <comment>Navigation item and title of the error report page. Only shown after an error.</comment>
   </data>
 
     <!-- Tray context menu -->
@@ -277,15 +275,23 @@
     <value>전체 오류 세부 정보 복사</value>
         <comment>Tooltip on the About page button that copies the full error to the clipboard.</comment>
   </data>
-    <data name="About_SendReport" xml:space="preserve">
-    <value>보고서 보내기</value>
-        <comment>Button on the About page that sends the captured error to the developer.</comment>
+    <data name="ErrorReport_Description" xml:space="preserve">
+    <value>개발자에게 보고서를 보내 문제 해결을 도울 수 있습니다.</value>
+        <comment>Text on the error report page, below About_ErrorTitle.</comment>
   </data>
-    <data name="About_SendReportSuccess" xml:space="preserve">
+    <data name="ErrorReport_Show" xml:space="preserve">
+    <value>보고서 표시</value>
+        <comment>Button on the error report page that shows the full report.</comment>
+  </data>
+    <data name="ErrorReport_Send" xml:space="preserve">
+    <value>보고서 보내기</value>
+        <comment>Button on the error report page that sends the report to the developer.</comment>
+  </data>
+    <data name="ErrorReport_SendSuccess" xml:space="preserve">
     <value>보고서를 보냈습니다. 감사합니다!</value>
         <comment>Snackbar message after an error report was sent.</comment>
   </data>
-    <data name="About_SendReportFailure" xml:space="preserve">
+    <data name="ErrorReport_SendFailure" xml:space="preserve">
     <value>보고서를 보낼 수 없습니다. 대신 오류를 복사하여 GitHub에 신고할 수 있습니다.</value>
         <comment>Snackbar message when an error report could not be sent.</comment>
   </data>
@@ -556,6 +562,10 @@
     <data name="Settings_SendErrorReports" xml:space="preserve">
     <value>오류 보고서 자동으로 보내기</value>
         <comment>Header of the automatic error reports toggle card on the Settings page.</comment>
+  </data>
+    <data name="Settings_SendErrorReportsDescription" xml:space="preserve">
+    <value>앱에서 오류가 발생하면 개발자에게 보고서를 보냅니다</value>
+        <comment>Description of the automatic error reports toggle card on the Settings page.</comment>
   </data>
     <data name="Settings_ResetAll" xml:space="preserve">
     <value>모든 설정 초기화</value>

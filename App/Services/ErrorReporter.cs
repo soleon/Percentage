@@ -26,13 +26,22 @@ internal static partial class ErrorReporter
     private static readonly HashSet<string> AutomaticReports = [];
     private static Task _lastReport = Task.CompletedTask;
 
-    /// <summary>Returns the full error text, without the user's name.</summary>
-    internal static string Describe(object error)
+    internal static ErrorReport CreateReport(object error)
     {
         var text = error is Exception exception
             ? exception.ToString()
             : $"Error type: {error.GetType().FullName}\r\n{error}";
-        return RemoveUserName(text, Environment.GetFolderPath(Environment.SpecialFolder.UserProfile));
+        text = RemoveUserName(text, Environment.GetFolderPath(Environment.SpecialFolder.UserProfile));
+        return new ErrorReport(
+            // Includes the commit, so the line numbers can be matched to the source.
+            Assembly.GetExecutingAssembly()
+                .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion,
+            PackageExtensions.IsPackaged ? "store" : "portable",
+            RuntimeInformation.RuntimeIdentifier,
+            RuntimeInformation.OSDescription,
+            RuntimeInformation.FrameworkDescription,
+            CultureInfo.CurrentUICulture.Name,
+            text.Length > MaxErrorLength ? text[..MaxErrorLength] : text);
     }
 
     internal static string RemoveUserName(string text, string profileFolder)
@@ -50,7 +59,7 @@ internal static partial class ErrorReporter
     ///     Sends the error if the user turned on automatic reports, and returns whether they did. The same
     ///     error is sent once per run, because some errors repeat with every battery change.
     /// </summary>
-    internal static bool TrySendAutomatically(string error)
+    internal static bool TrySendAutomatically(ErrorReport report)
     {
         try
         {
@@ -67,24 +76,24 @@ internal static partial class ErrorReporter
 
         lock (AutomaticReports)
         {
-            if (AutomaticReports.Count >= MaxAutomaticReports || !AutomaticReports.Add(error))
+            if (AutomaticReports.Count >= MaxAutomaticReports || !AutomaticReports.Add(report.Error))
             {
                 return true;
             }
         }
 
         // shortcut: a report is lost when the PC is offline; keep it on disk if reports go missing.
-        _ = SendAsync(error);
+        _ = SendAsync(report);
         return true;
     }
 
-    /// <summary>Sends the error and returns whether the service accepted it.</summary>
-    internal static Task<bool> SendAsync(string error)
+    /// <summary>Sends the report and returns whether the service accepted it.</summary>
+    internal static Task<bool> SendAsync(ErrorReport report)
     {
         // Not on the calling thread: finding the proxy server can block for seconds.
-        var report = Task.Run(() => PostAsync(error));
-        _lastReport = report;
-        return report;
+        var sending = Task.Run(() => PostAsync(report));
+        _lastReport = sending;
+        return sending;
     }
 
     /// <summary>Gives the last report a moment to leave before the process ends.</summary>
@@ -93,24 +102,13 @@ internal static partial class ErrorReporter
         _lastReport.Wait(TimeSpan.FromSeconds(5));
 #pragma warning restore VSTHRD002
 
-    private static async Task<bool> PostAsync(string error)
+    private static async Task<bool> PostAsync(ErrorReport report)
     {
         try
         {
             using var client = new HttpClient();
             client.Timeout = TimeSpan.FromSeconds(10);
-            using var response = await client.PostAsJsonAsync(ServiceUri, new
-            {
-                // Includes the commit, so the line numbers can be matched to the source.
-                Version = Assembly.GetExecutingAssembly()
-                    .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion,
-                Flavour = PackageExtensions.IsPackaged ? "store" : "portable",
-                Arch = RuntimeInformation.RuntimeIdentifier,
-                Os = RuntimeInformation.OSDescription,
-                Runtime = RuntimeInformation.FrameworkDescription,
-                Language = CultureInfo.CurrentUICulture.Name,
-                Error = error.Length > MaxErrorLength ? error[..MaxErrorLength] : error
-            }).ConfigureAwait(false);
+            using var response = await client.PostAsJsonAsync(ServiceUri, report).ConfigureAwait(false);
             return response.IsSuccessStatusCode;
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
@@ -121,4 +119,18 @@ internal static partial class ErrorReporter
 
     [GeneratedRegex("""[a-z]:[\\/]Users[\\/][^\\/:*?"<>|\r\n]+""", RegexOptions.IgnoreCase)]
     private static partial Regex UserFolder();
+}
+
+/// <summary>Everything that is sent. The user reviews the text of <see cref="ToString" />, so it must show every value.</summary>
+internal sealed record ErrorReport(
+    string? Version,
+    string Flavour,
+    string Arch,
+    string Os,
+    string Runtime,
+    string Language,
+    string Error)
+{
+    public override string ToString() =>
+        $"App: {Version} ({Flavour}, {Arch})\r\nWindows: {Os}\r\nRuntime: {Runtime}\r\nLanguage: {Language}\r\n\r\n{Error}";
 }

@@ -14,7 +14,7 @@
     <Grid>
         <ui:NavigationView Padding="42,0,42,12"
                            IsPaneOpen="False"
-                           OpenPaneLength="110"
+                           OpenPaneLength="175"
                            TitleBar="{Binding ElementName=TitleBar}"
                            BreadcrumbBar="{Binding ElementName=BreadcrumbBar}"
                            x:Name="NavigationView"
@@ -31,6 +31,12 @@
                                        Icon="{ui:SymbolIcon TextBulletListSquare24}" />
             </ui:NavigationView.MenuItems>
             <ui:NavigationView.FooterMenuItems>
+                <ui:NavigationViewItem Content="{loc:Localize Nav_ErrorReport}"
+                                       TargetPageType="pages:ErrorReportPage"
+                                       Icon="{ui:SymbolIcon Warning20}"
+                                       Visibility="Collapsed"
+                                       x:Name="ErrorReportItem"
+                                       x:FieldModifier="private" />
                 <ui:NavigationViewItem Content="{loc:Localize Nav_Settings}"
                                        TargetPageType="pages:SettingsPage"
                                        Icon="{ui:SymbolIcon Settings20}" />

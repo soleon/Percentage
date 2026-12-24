@@ -108,10 +108,10 @@ public partial class App
         }
 
         // Only now, because this reads the settings.
-        AppErrorSet += e => ErrorReporter.TrySendAutomatically(ErrorReporter.Describe(e));
+        AppErrorSet += e => ErrorReporter.TrySendAutomatically(ErrorReporter.CreateReport(e));
         if (_appError is { } earlierError)
         {
-            ErrorReporter.TrySendAutomatically(ErrorReporter.Describe(earlierError));
+            ErrorReporter.TrySendAutomatically(ErrorReporter.CreateReport(earlierError));
         }
 
         // Apply the user's chosen language (or the Windows display language) before the first
@@ -150,38 +150,37 @@ public partial class App
         }
         else
         {
-            var details = ErrorReporter.Describe(exception);
-            if (ErrorReporter.TrySendAutomatically(details))
+            var report = ErrorReporter.CreateReport(exception);
+            if (ErrorReporter.TrySendAutomatically(report))
             {
                 MessageBox.Show(
-                    string.Format(CultureInfo.CurrentCulture, Strings.App_ErrorReportAutomaticBody, version, details),
+                    string.Format(CultureInfo.CurrentCulture, Strings.App_ErrorReportAutomaticBody, version, report),
                     Strings.App_GeneralErrorTitle,
                     MessageBoxButton.OK,
                     MessageBoxImage.Error);
             }
             // "No" is the default, so that a key press meant for another window cannot send the report.
             else if (MessageBox.Show(
-                         string.Format(CultureInfo.CurrentCulture, Strings.App_ErrorReportBody, version,
-                             Strings.ErrorReport_Contents, details),
+                         string.Format(CultureInfo.CurrentCulture, Strings.App_ErrorReportBody, version, report),
                          Strings.App_GeneralErrorTitle,
                          MessageBoxButton.YesNo,
                          MessageBoxImage.Error,
                          MessageBoxResult.No) == MessageBoxResult.Yes)
             {
-                return SendErrorReportAsync(version, details);
+                return SendErrorReportAsync(version, report);
             }
         }
 
         return Task.CompletedTask;
     }
 
-    private static async Task SendErrorReportAsync(string version, string details)
+    private static async Task SendErrorReportAsync(string version, ErrorReport report)
     {
-        if (!await ErrorReporter.SendAsync(details).ConfigureAwait(false))
+        if (!await ErrorReporter.SendAsync(report).ConfigureAwait(false))
         {
             // Explains how to report the error by hand.
             MessageBox.Show(
-                string.Format(CultureInfo.CurrentCulture, Strings.App_GeneralErrorBody, version, details),
+                string.Format(CultureInfo.CurrentCulture, Strings.App_GeneralErrorBody, version, report),
                 Strings.App_GeneralErrorTitle,
                 MessageBoxButton.OK,
                 MessageBoxImage.Error);

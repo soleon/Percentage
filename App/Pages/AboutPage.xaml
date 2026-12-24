@@ -5,7 +5,6 @@
       xmlns:controls="clr-namespace:Percentage.App.Controls"
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-      xmlns:data="clr-namespace:Codify.System.Windows.Data;assembly=Codify.System.Windows"
       xmlns:loc="clr-namespace:Percentage.App.Localization"
       mc:Ignorable="d"
       DataContext="{Binding RelativeSource={RelativeSource Self}}"
@@ -21,37 +20,8 @@
                     <TextBlock Text="{loc:Localize About_AppInfo}" />
                 </DockPanel>
             </ui:CardExpander.Header>
-            <StackPanel>
-                <controls:ApplicationInformation x:Name="ApplicationInformation"
-                                                 x:FieldModifier="private" />
-                <ui:CardControl Icon="{ui:SymbolIcon Warning20}"
-                                Visibility="{Binding AppError, Converter={x:Static data:VisibilityConverter.Instance}}"
-                                Background="{DynamicResource InfoBarWarningSeverityBackgroundBrush}">
-                    <ui:CardControl.Header>
-                        <StackPanel>
-                            <ui:TextBlock FontTypography="BodyStrong"
-                                          Text="{loc:Localize About_ErrorTitle}" />
-                            <ui:TextBlock TextWrapping="Wrap">
-                                <Run Text="{loc:Localize About_ErrorMessageBefore}" />
-                                <Hyperlink NavigateUri="https://github.com/soleon/Percentage/issues"
-                                           Click="OnGitHubIssuesLinkClick">
-                                    <Run Text="{loc:Localize About_ErrorLinkText}" />
-                                </Hyperlink>
-                                .
-                            </ui:TextBlock>
-                            <ui:TextBlock Text="{loc:Localize ErrorReport_Contents}"
-                                          TextWrapping="Wrap" />
-                        </StackPanel>
-                    </ui:CardControl.Header>
-                    <StackPanel Orientation="Horizontal">
-                        <ui:Button Content="{loc:Localize About_SendReport}"
-                                   Margin="0,0,8,0"
-                                   Click="OnSendReportButtonClick" />
-                        <controls:CopyButton TargetObject="{Binding AppError}"
-                                             ToolTip="{loc:Localize About_CopyErrorTooltip}" />
-                    </StackPanel>
-                </ui:CardControl>
-            </StackPanel>
+            <controls:ApplicationInformation x:Name="ApplicationInformation"
+                                             x:FieldModifier="private" />
         </ui:CardExpander>
         <ui:CardControl Icon="{ui:SymbolIcon Mail20}"
                         Header="{loc:Localize About_ReportIssue}">
