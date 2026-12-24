@@ -32,6 +32,9 @@ internal static class BrushExtensions
 
     private static volatile bool _isTaskbarLight;
 
+    /// <summary>Raised on a background thread when the taskbar became light or dark.</summary>
+    internal static event Action? TaskbarThemeChanged;
+
     /// <summary>About the colour of the taskbar, so that a preview shows how readable an icon is there.</summary>
     internal static Brush TaskbarBrush => SystemParameters.HighContrast ? SystemColors.WindowBrush
         : _isTaskbarLight ? LightTaskbarBackgroundBrush : DarkTaskbarBackgroundBrush;
@@ -73,9 +76,14 @@ internal static class BrushExtensions
     {
         try
         {
-            _isTaskbarLight = Registry.GetValue(
+            var isTaskbarLight = Registry.GetValue(
                 @"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize",
                 "SystemUsesLightTheme", 1) is not 0;
+            if (isTaskbarLight != _isTaskbarLight)
+            {
+                _isTaskbarLight = isTaskbarLight;
+                TaskbarThemeChanged?.Invoke();
+            }
         }
         catch (Exception e) when (e is IOException or SecurityException)
         {

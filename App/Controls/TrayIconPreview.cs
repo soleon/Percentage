@@ -27,12 +27,21 @@ internal sealed class TrayIconPreview : Border
         // The settings live as long as the app, so listen only while the preview is shown.
         Loaded += (_, _) =>
         {
-            Default.PropertyChanged -= OnSettingsChanged;
+            StopListening();
             Default.PropertyChanged += OnSettingsChanged;
+            BrushExtensions.TaskbarThemeChanged += OnTaskbarThemeChanged;
             Update();
         };
-        Unloaded += (_, _) => Default.PropertyChanged -= OnSettingsChanged;
+        Unloaded += (_, _) => StopListening();
     }
+
+    private void StopListening()
+    {
+        Default.PropertyChanged -= OnSettingsChanged;
+        BrushExtensions.TaskbarThemeChanged -= OnTaskbarThemeChanged;
+    }
+
+    private void OnTaskbarThemeChanged() => _ = Dispatcher.InvokeAsync(Update);
 
     private void OnSettingsChanged(object? sender, PropertyChangedEventArgs e)
     {

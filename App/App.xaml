@@ -27,8 +27,10 @@
                     <Style TargetType="ui:TextBlock">
                         <Setter Property="VerticalAlignment"
                                 Value="Center" />
-                        <Setter Property="Appearance"
-                                Value="Secondary" />
+                        <!-- Not Appearance="Secondary": WPF-UI looks up its brush only once, so the text would keep
+                             the colour of the old theme when Windows switches between light and dark. -->
+                        <Setter Property="Foreground"
+                                Value="{DynamicResource TextFillColorSecondaryBrush}" />
                         <Setter Property="TextWrapping"
                                 Value="WrapWithOverflow" />
                     </Style>

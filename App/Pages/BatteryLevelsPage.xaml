@@ -93,12 +93,14 @@
                                            Width="40"
                                            TextAlignment="Right"
                                            Text="{Binding Percent, StringFormat={}{0}%}" />
-                                <Slider Minimum="0"
+                                <!-- A marker every 5%, but every percentage can be chosen, so no snapping. -->
+                                <Slider Margin="0,12,12,12"
+                                        TickPlacement="Both"
+                                        TickFrequency="5"
+                                        Minimum="0"
                                         Maximum="100"
                                         SmallChange="1"
                                         LargeChange="5"
-                                        TickFrequency="1"
-                                        IsSnapToTickEnabled="True"
                                         AutomationProperties.Name="{Binding Rule, Mode=OneWay}"
                                         Value="{Binding Percent}" />
                             </DockPanel>
