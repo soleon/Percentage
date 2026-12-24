@@ -94,6 +94,51 @@ public sealed class ErrorReportStoreTests : IDisposable
         }
     }
 
+    [Fact]
+    public async Task SendAsync_removes_only_the_reports_that_the_service_accepted()
+    {
+        var store = new ErrorReportStore(_folder);
+        var (offline, refused, sent) = (store.Add(CreateReport("offline")), store.Add(CreateReport("refused")), store.Add(CreateReport("sent")));
+
+        Assert.False(await ErrorReporter.SendAsync([sent, refused, offline], store, report =>
+            Task.FromResult<bool?>(report.Error switch { "sent" => true, "refused" => false, _ => null })));
+
+        Assert.Equal([refused, offline], store.Reports);
+    }
+
+    [Fact]
+    public async Task SendAsync_stops_when_the_service_cannot_be_reached()
+    {
+        var store = new ErrorReportStore(_folder);
+        var calls = 0;
+
+        Assert.False(await ErrorReporter.SendAsync([store.Add(CreateReport("1")), store.Add(CreateReport("2"))], store, _ =>
+        {
+            calls++;
+            return Task.FromResult<bool?>(null);
+        }));
+
+        Assert.Equal(1, calls);
+    }
+
+    [Fact]
+    public async Task SendAsync_skips_a_report_that_the_user_deletes_meanwhile()
+    {
+        var store = new ErrorReportStore(_folder);
+        var (first, second) = (store.Add(CreateReport("first")), store.Add(CreateReport("second")));
+        List<string> posted = [];
+
+        Assert.True(await ErrorReporter.SendAsync([first, second], store, report =>
+        {
+            posted.Add(report.Error);
+            store.Remove(second);
+            return Task.FromResult<bool?>(true);
+        }));
+
+        Assert.Equal(["first"], posted);
+        Assert.Empty(store.Reports);
+    }
+
     private static ErrorReport CreateReport(string error) => ErrorReporter.CreateReport("x") with { Error = error };
 
     private ErrorReportStore LoadStore()

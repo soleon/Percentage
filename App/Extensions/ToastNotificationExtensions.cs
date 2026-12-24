@@ -97,9 +97,10 @@ internal static class ToastNotificationExtensions
         {
             ToastNotificationManagerCompat.History.Remove(ErrorReportTag);
         }
-        catch (COMException)
+        catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            // There is no notification to remove when Windows cannot show any.
+            // There is no notification to remove when Windows cannot show any. An error that escapes
+            // here would become a new report, which is removed again after sending, and so on.
         }
     }
 
@@ -109,9 +110,9 @@ internal static class ToastNotificationExtensions
         {
             builder.Show(toast => toast.Tag = ErrorReportTag);
         }
-        catch (COMException e)
+        catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            App.SetAppError(e);
+            App.SetAppError(ex);
         }
     }
 

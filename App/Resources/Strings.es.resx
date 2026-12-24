@@ -253,7 +253,7 @@ Considere cerrar algunas aplicaciones o servicios en segundo plano para liberar 
   </data>
     <data name="About_ErrorTitle" xml:space="preserve">
     <value>La aplicación ha encontrado un error</value>
-        <comment>Header shown on the About page when the app captured an unhandled exception.</comment>
+        <comment>Title on the error report page and of the notification about an error.</comment>
   </data>
     <data name="ErrorReport_Description" xml:space="preserve">
     <value>Puedes enviar un informe al desarrollador para ayudar a solucionarlo.</value>

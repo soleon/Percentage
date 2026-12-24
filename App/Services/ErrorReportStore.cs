@@ -41,14 +41,15 @@ internal sealed class ErrorReportStore(string folder)
     /// <summary>Adds the reports of earlier runs.</summary>
     internal void Load()
     {
-        var saved = ReadFiles();
-        if (saved.Count == 0)
-        {
-            return;
-        }
-
         lock (_lock)
         {
+            // Inside the lock, so that a report that is sent in the meantime does not come back.
+            var saved = ReadFiles();
+            if (saved.Count == 0)
+            {
+                return;
+            }
+
             _reports.AddRange(saved.ExceptBy(_reports.Select(report => report.Id), report => report.Id)
                 .OrderByDescending(report => report.Time));
             RemoveOldest();

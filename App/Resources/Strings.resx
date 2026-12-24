@@ -253,7 +253,7 @@ Please consider closing some running applications or background services to free
   </data>
     <data name="About_ErrorTitle" xml:space="preserve">
     <value>The application has run into an error</value>
-        <comment>Header shown on the About page when the app captured an unhandled exception.</comment>
+        <comment>Title on the error report page and of the notification about an error.</comment>
   </data>
     <data name="ErrorReport_Description" xml:space="preserve">
     <value>You can send a report to the developer to help fix this.</value>

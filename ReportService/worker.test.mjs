@@ -102,6 +102,7 @@ test('rejects anything that is not a report', async () => {
     assert.equal(await send({}, 'GET'), 405);
     for (const bad of [
         { version: 'x' }, { version: undefined }, { flavour: 'other' }, { os: '@someone' }, { language: '' },
+        { language: undefined }, { version: 2.2 }, { version: ['2.2.2'] },
         { error: 'Buy now' }, { error: 5 }, { error: undefined }, { error: GDI_ERROR + 'x'.repeat(60_000) }
     ]) {
         assert.equal(await send(bad), 400, JSON.stringify(bad).slice(0, 80));

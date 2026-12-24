@@ -24,6 +24,12 @@ public sealed class ErrorReporterTests
     public void CreateReport_includes_the_type_of_an_object_that_is_not_an_exception() =>
         Assert.Equal("Error type: System.String\r\nfailure", ErrorReporter.CreateReport("failure").Error);
 
+    [Theory]
+    [InlineData(@"Access to the path 'C:\App\1ra2wdhl.tmp' is denied.", @"Access to the path 'C:\App\*.tmp' is denied.")]
+    [InlineData(@"C:\App\0fz3kq1x.newcfg : not enough space", @"C:\App\*.newcfg : not enough space")]
+    public void CreateReport_removes_random_file_names(string text, string expected) =>
+        Assert.EndsWith(expected, ErrorReporter.CreateReport(text).Error);
+
     [Fact]
     public void ToString_shows_every_value_that_is_sent()
     {

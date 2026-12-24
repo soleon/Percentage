@@ -253,7 +253,7 @@ Considere fechar alguns aplicativos ou serviços em segundo plano para liberar m
   </data>
     <data name="About_ErrorTitle" xml:space="preserve">
     <value>O aplicativo encontrou um erro</value>
-        <comment>Header shown on the About page when the app captured an unhandled exception.</comment>
+        <comment>Title on the error report page and of the notification about an error.</comment>
   </data>
     <data name="ErrorReport_Description" xml:space="preserve">
     <value>Você pode enviar um relatório ao desenvolvedor para ajudar a corrigir isso.</value>

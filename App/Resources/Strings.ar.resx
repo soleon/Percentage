@@ -80,13 +80,13 @@
         <comment>MessageBox title for unhandled exceptions other than OutOfMemoryException.</comment>
   </data>
     <data name="App_ErrorReportBody" xml:space="preserve">
-    <value>واجه أيقونة نسبة البطارية الإصدار {0} خطأً. هل تريد إرسال تقرير إلى المطوّر؟
+    <value>واجهت أيقونة نسبة البطارية الإصدار {0} خطأً. هل تريد إرسال تقرير إلى المطوّر؟
 
 {1}</value>
         <comment>MessageBox body with Yes and No buttons for general unhandled exceptions. {0} = app version. {1} = the report.</comment>
   </data>
     <data name="App_ErrorReportAutomaticBody" xml:space="preserve">
-    <value>واجه أيقونة نسبة البطارية الإصدار {0} خطأً. يتم إرسال تقرير إلى المطوّر تلقائيًا. يمكنك إيقاف ذلك من الإعدادات.
+    <value>واجهت أيقونة نسبة البطارية الإصدار {0} خطأً. يتم إرسال تقرير إلى المطوّر تلقائيًا. يمكنك إيقاف ذلك من الإعدادات.
 
 {1}</value>
         <comment>MessageBox body for general unhandled exceptions when automatic error reports are on. {0} = app version. {1} = the report.</comment>
@@ -253,7 +253,7 @@
   </data>
     <data name="About_ErrorTitle" xml:space="preserve">
     <value>واجه التطبيق خطأً</value>
-        <comment>Header shown on the About page when the app captured an unhandled exception.</comment>
+        <comment>Title on the error report page and of the notification about an error.</comment>
   </data>
     <data name="ErrorReport_Description" xml:space="preserve">
     <value>يمكنك إرسال تقرير إلى المطوّر للمساعدة في إصلاح ذلك.</value>

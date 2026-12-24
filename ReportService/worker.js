@@ -22,7 +22,8 @@ export default {
         const report = await request.json().catch(() => null);
         const error = report?.error;
         if (typeof error !== 'string' || error.length > MAX_ERROR_LENGTH ||
-            !Object.entries(FIELDS).every(([name, pattern]) => pattern.test(report[name]))) return status(400);
+            !Object.entries(FIELDS).every(([name, pattern]) =>
+                typeof report[name] === 'string' && pattern.test(report[name]))) return status(400);
 
         const signature = getSignature(error);
         if (!signature) return status(400);
@@ -49,6 +50,7 @@ async function file(report, { title, key }, env) {
     // Only report 1, 2, 4, 8, ... of each app version reaches GitHub, so a common error cannot flood it.
     if (count & (count - 1)) return 202;
 
+    // shortcut: two first reports at the same moment open two issues; close one by hand.
     const body = format(report, count);
     const response = issue
         ? await github(env, `issues/${issue}/comments`, { body })

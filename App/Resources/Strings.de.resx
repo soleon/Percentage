@@ -253,7 +253,7 @@ Bitte schließen Sie laufende Anwendungen oder Hintergrunddienste, um Speicher f
   </data>
     <data name="About_ErrorTitle" xml:space="preserve">
     <value>Die Anwendung ist auf einen Fehler gestoßen</value>
-        <comment>Header shown on the About page when the app captured an unhandled exception.</comment>
+        <comment>Title on the error report page and of the notification about an error.</comment>
   </data>
     <data name="ErrorReport_Description" xml:space="preserve">
     <value>Sie können einen Bericht an den Entwickler senden, um bei der Behebung zu helfen.</value>

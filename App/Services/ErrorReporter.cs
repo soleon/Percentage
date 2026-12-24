@@ -145,6 +145,9 @@ internal static partial class ErrorReporter
             ? exception.ToString()
             : $"Error type: {error.GetType().FullName}\r\n{error}";
         text = RemoveUserName(text, Environment.GetFolderPath(Environment.SpecialFolder.UserProfile));
+        // .NET saves the settings through a file with a random name. Without that name, the same error has
+        // the same text every time.
+        text = RandomFileName().Replace(text, @"\*.$1");
         return new ErrorReport(
             // Includes the commit, so the line numbers can be matched to the source.
             Assembly.GetExecutingAssembly()
@@ -192,34 +195,45 @@ internal static partial class ErrorReporter
     // Not on the calling thread: finding the proxy server can block for seconds.
     internal static Task<bool> SendAsync(IReadOnlyList<PendingErrorReport> reports) => Task.Run(async () =>
     {
-        var isSent = true;
         await SendLock.WaitAsync();
         try
         {
-            // Another button or the automatic setting can have sent some while this waited.
-            foreach (var report in reports.Intersect(Store.Reports))
-            {
-                switch (await PostAsync(report.Report))
-                {
-                    case true:
-                        Store.Remove(report);
-                        break;
-                    case false:
-                        isSent = false;
-                        break;
-                    case null:
-                        // The others would have to wait for the timeout too.
-                        return false;
-                }
-            }
+            return await SendAsync(reports, Store, PostAsync);
         }
         finally
         {
             SendLock.Release();
         }
+    });
+
+    internal static async Task<bool> SendAsync(IReadOnlyList<PendingErrorReport> reports, ErrorReportStore store,
+        Func<ErrorReport, Task<bool?>> post)
+    {
+        var isSent = true;
+        foreach (var report in reports)
+        {
+            // The user can delete a report, and another button can send it, while the ones before it are sent.
+            if (!store.Reports.Contains(report))
+            {
+                continue;
+            }
+
+            switch (await post(report.Report))
+            {
+                case true:
+                    store.Remove(report);
+                    break;
+                case false:
+                    isSent = false;
+                    break;
+                case null:
+                    // The others would have to wait for the timeout too.
+                    return false;
+            }
+        }
 
         return isSent;
-    });
+    }
 
     // Returns false when the service refused the report, and null when it could not be reached.
     private static async Task<bool?> PostAsync(ErrorReport report)
@@ -239,6 +253,9 @@ internal static partial class ErrorReporter
 
     [GeneratedRegex("""[a-z]:[\\/]Users[\\/][^\\/:*?"<>|\r\n]+""", RegexOptions.IgnoreCase)]
     private static partial Regex UserFolder();
+
+    [GeneratedRegex(@"\\[a-z0-9]{8}\.(tmp|newcfg)")]
+    private static partial Regex RandomFileName();
 }
 
 /// <summary>Everything that is sent. The user reviews the text of <see cref="ToString" />, so it must show every value.</summary>

@@ -253,7 +253,7 @@ Rozważ zamknięcie uruchomionych aplikacji lub usług w tle, aby zwolnić pami�
   </data>
     <data name="About_ErrorTitle" xml:space="preserve">
     <value>Aplikacja napotkała błąd</value>
-        <comment>Header shown on the About page when the app captured an unhandled exception.</comment>
+        <comment>Title on the error report page and of the notification about an error.</comment>
   </data>
     <data name="ErrorReport_Description" xml:space="preserve">
     <value>Możesz wysłać raport do dewelopera, aby pomóc to naprawić.</value>

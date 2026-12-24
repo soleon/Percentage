@@ -253,7 +253,7 @@ Veuillez fermer des applications ou des services en arrière-plan pour libérer 
   </data>
     <data name="About_ErrorTitle" xml:space="preserve">
     <value>L'application a rencontré une erreur</value>
-        <comment>Header shown on the About page when the app captured an unhandled exception.</comment>
+        <comment>Title on the error report page and of the notification about an error.</comment>
   </data>
     <data name="ErrorReport_Description" xml:space="preserve">
     <value>Vous pouvez envoyer un rapport au développeur pour aider à corriger ce problème.</value>

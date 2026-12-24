@@ -4,6 +4,10 @@ compatibility_date = "2026-12-01"
 workers_dev = true
 preview_urls = false
 
+# Request logs would store the sender's address, but the privacy policy says that it is not stored. Live logs still work.
+[observability]
+enabled = false
+
 [vars]
 REPOSITORY = "soleon/Percentage-reports"
 

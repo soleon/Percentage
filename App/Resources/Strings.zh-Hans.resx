@@ -253,7 +253,7 @@
   </data>
     <data name="About_ErrorTitle" xml:space="preserve">
     <value>应用程序遇到错误</value>
-        <comment>Header shown on the About page when the app captured an unhandled exception.</comment>
+        <comment>Title on the error report page and of the notification about an error.</comment>
   </data>
     <data name="ErrorReport_Description" xml:space="preserve">
     <value>您可以向开发者发送报告，帮助修复此问题。</value>
