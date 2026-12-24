@@ -79,14 +79,6 @@ Considere cerrar algunas aplicaciones o servicios en segundo plano para liberar 
     <value>Has encontrado un error</value>
         <comment>MessageBox title for unhandled exceptions other than OutOfMemoryException.</comment>
   </data>
-    <data name="App_GeneralErrorBody" xml:space="preserve">
-    <value>El icono de porcentaje de batería versión {0} ha encontrado un error. Puedes ayudar a corregirlo:
-1. Pulsa Ctrl+C en este mensaje
-2. Informa del error copiado en https://github.com/soleon/Percentage/issues
-
-{1}</value>
-        <comment>MessageBox body for general unhandled exceptions. {0} = app version. {1} = exception details. The GitHub issues URL is part of the support workflow and must remain.</comment>
-  </data>
     <data name="App_ErrorReportBody" xml:space="preserve">
     <value>El icono de porcentaje de batería versión {0} ha encontrado un error. ¿Quieres enviar un informe al desarrollador?
 
@@ -263,18 +255,6 @@ Considere cerrar algunas aplicaciones o servicios en segundo plano para liberar 
     <value>La aplicación ha encontrado un error</value>
         <comment>Header shown on the About page when the app captured an unhandled exception.</comment>
   </data>
-    <data name="About_ErrorMessageBefore" xml:space="preserve">
-    <value>Puedes ayudar a corregirlo copiando el error e informándolo en la</value>
-        <comment>About page error explanation, immediately preceding the GitHub issues hyperlink.</comment>
-  </data>
-    <data name="About_ErrorLinkText" xml:space="preserve">
-    <value>página de incidencias de GitHub</value>
-        <comment>About page hyperlink text that leads to the GitHub issues page.</comment>
-  </data>
-    <data name="About_CopyErrorTooltip" xml:space="preserve">
-    <value>Copiar todos los detalles del error</value>
-        <comment>Tooltip on the About page button that copies the full error to the clipboard.</comment>
-  </data>
     <data name="ErrorReport_Description" xml:space="preserve">
     <value>Puedes enviar un informe al desarrollador para ayudar a solucionarlo.</value>
         <comment>Text on the error report page, below About_ErrorTitle.</comment>
@@ -292,8 +272,8 @@ Considere cerrar algunas aplicaciones o servicios en segundo plano para liberar 
         <comment>Snackbar message after an error report was sent.</comment>
   </data>
     <data name="ErrorReport_SendFailure" xml:space="preserve">
-    <value>No se pudo enviar el informe. Puedes copiar el error e informar de él en GitHub.</value>
-        <comment>Snackbar message when an error report could not be sent.</comment>
+    <value>No se pudo enviar el informe. Comprueba tu conexión a Internet e inténtalo de nuevo.</value>
+        <comment>Shown when an error report could not be sent, in a snackbar or in a MessageBox with Retry and Cancel buttons.</comment>
   </data>
     <data name="Copy_Tooltip" xml:space="preserve">
     <value>Copiar al portapapeles</value>

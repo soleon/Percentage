@@ -20,7 +20,7 @@ internal static partial class ErrorReporter
     private const int MaxErrorLength = 50_000;
 
     // TODO: set the address of the deployed service (see ReportService/README.md). Names that end in
-    // ".invalid" never exist, so until then every report fails and the user sees the manual steps.
+    // ".invalid" never exist, so until then every report fails.
     private static readonly Uri ServiceUri = new("https://percentage-reports.invalid/");
 
     private static readonly HashSet<string> AutomaticReports = [];

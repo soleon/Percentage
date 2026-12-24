@@ -167,23 +167,22 @@ public partial class App
                          MessageBoxImage.Error,
                          MessageBoxResult.No) == MessageBoxResult.Yes)
             {
-                return SendErrorReportAsync(version, report);
+                return SendErrorReportAsync(report);
             }
         }
 
         return Task.CompletedTask;
     }
 
-    private static async Task SendErrorReportAsync(string version, ErrorReport report)
+    private static async Task SendErrorReportAsync(ErrorReport report)
     {
-        if (!await ErrorReporter.SendAsync(report).ConfigureAwait(false))
+        while (!await ErrorReporter.SendAsync(report).ConfigureAwait(false) &&
+               MessageBox.Show(
+                   Strings.ErrorReport_SendFailure,
+                   Strings.App_GeneralErrorTitle,
+                   MessageBoxButton.RetryCancel,
+                   MessageBoxImage.Error) == MessageBoxResult.Retry)
         {
-            // Explains how to report the error by hand.
-            MessageBox.Show(
-                string.Format(CultureInfo.CurrentCulture, Strings.App_GeneralErrorBody, version, report),
-                Strings.App_GeneralErrorTitle,
-                MessageBoxButton.OK,
-                MessageBoxImage.Error);
         }
     }
 

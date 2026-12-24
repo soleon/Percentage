@@ -79,14 +79,6 @@
     <value>エラーが見つかりました</value>
         <comment>MessageBox title for unhandled exceptions other than OutOfMemoryException.</comment>
   </data>
-    <data name="App_GeneralErrorBody" xml:space="preserve">
-    <value>バッテリー残量アイコン バージョン {0} でエラーが発生しました。次の方法で修正にご協力ください:
-1. このメッセージで Ctrl+C を押す
-2. コピーしたエラーを https://github.com/soleon/Percentage/issues に報告する
-
-{1}</value>
-        <comment>MessageBox body for general unhandled exceptions. {0} = app version. {1} = exception details. The GitHub issues URL is part of the support workflow and must remain.</comment>
-  </data>
     <data name="App_ErrorReportBody" xml:space="preserve">
     <value>バッテリー残量アイコン バージョン {0} でエラーが発生しました。開発者にレポートを送信しますか?
 
@@ -263,18 +255,6 @@
     <value>アプリケーションでエラーが発生しました</value>
         <comment>Header shown on the About page when the app captured an unhandled exception.</comment>
   </data>
-    <data name="About_ErrorMessageBefore" xml:space="preserve">
-    <value>エラーをコピーして次のページに報告いただくことで修正にご協力ください:</value>
-        <comment>About page error explanation, immediately preceding the GitHub issues hyperlink.</comment>
-  </data>
-    <data name="About_ErrorLinkText" xml:space="preserve">
-    <value>GitHub issues ページ</value>
-        <comment>About page hyperlink text that leads to the GitHub issues page.</comment>
-  </data>
-    <data name="About_CopyErrorTooltip" xml:space="preserve">
-    <value>エラーの詳細をすべてコピー</value>
-        <comment>Tooltip on the About page button that copies the full error to the clipboard.</comment>
-  </data>
     <data name="ErrorReport_Description" xml:space="preserve">
     <value>開発者にレポートを送信して、問題の修正に協力できます。</value>
         <comment>Text on the error report page, below About_ErrorTitle.</comment>
@@ -292,8 +272,8 @@
         <comment>Snackbar message after an error report was sent.</comment>
   </data>
     <data name="ErrorReport_SendFailure" xml:space="preserve">
-    <value>レポートを送信できませんでした。代わりに、エラーをコピーして GitHub で報告できます。</value>
-        <comment>Snackbar message when an error report could not be sent.</comment>
+    <value>レポートを送信できませんでした。インターネット接続を確認して、もう一度お試しください。</value>
+        <comment>Shown when an error report could not be sent, in a snackbar or in a MessageBox with Retry and Cancel buttons.</comment>
   </data>
     <data name="Copy_Tooltip" xml:space="preserve">
     <value>クリップボードにコピー</value>

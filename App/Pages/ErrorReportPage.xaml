@@ -2,7 +2,6 @@
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
-      xmlns:controls="clr-namespace:Percentage.App.Controls"
       xmlns:loc="clr-namespace:Percentage.App.Localization"
       DataContext="{Binding RelativeSource={RelativeSource Self}}">
     <StackPanel>
@@ -19,29 +18,17 @@
                        Margin="0,0,8,8"
                        Click="OnSendButtonClick" />
             <ui:Button Content="{loc:Localize ErrorReport_Show}"
-                       Margin="0,0,8,8"
+                       Margin="0,0,0,8"
                        Click="OnShowButtonClick" />
-            <controls:CopyButton TargetObject="{Binding Report}"
-                                 ToolTip="{loc:Localize About_CopyErrorTooltip}"
-                                 Margin="0,0,0,8" />
         </WrapPanel>
         <TextBox Text="{Binding Report, Mode=OneWay}"
                  IsReadOnly="True"
                  TextWrapping="Wrap"
                  TextAlignment="Left"
-                 Margin="0,4,0,8"
+                 Margin="0,4,0,0"
                  AutomationProperties.Name="{loc:Localize Nav_ErrorReport}"
                  Visibility="Collapsed"
                  x:Name="ReportTextBox"
                  x:FieldModifier="private" />
-        <ui:TextBlock TextWrapping="Wrap"
-                      Margin="0,4,0,0">
-            <Run Text="{loc:Localize About_ErrorMessageBefore}" />
-            <Hyperlink NavigateUri="https://github.com/soleon/Percentage/issues"
-                       Click="OnGitHubIssuesLinkClick">
-                <Run Text="{loc:Localize About_ErrorLinkText}" />
-            </Hyperlink>
-            .
-        </ui:TextBlock>
     </StackPanel>
 </Page>

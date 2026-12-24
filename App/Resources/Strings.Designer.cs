@@ -69,15 +69,6 @@ namespace Percentage.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Copy full error details.
-        /// </summary>
-        public static string About_CopyErrorTooltip {
-            get {
-                return ResourceManager.GetString("About_CopyErrorTooltip", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to You can send a report to the developer to help fix this.
         /// </summary>
         public static string ErrorReport_Description {
@@ -114,7 +105,7 @@ namespace Percentage.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The report could not be sent. You can copy the error and report it on GitHub instead.
+        ///   Looks up a localized string similar to The report could not be sent. Check your internet connection and try again.
         /// </summary>
         public static string ErrorReport_SendFailure {
             get {
@@ -155,24 +146,6 @@ namespace Percentage.App.Resources {
         public static string Copy_CopiedTitle {
             get {
                 return ResourceManager.GetString("Copy_CopiedTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to GitHub issues page.
-        /// </summary>
-        public static string About_ErrorLinkText {
-            get {
-                return ResourceManager.GetString("About_ErrorLinkText", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to You can help to fix this by copying the error and report it at the.
-        /// </summary>
-        public static string About_ErrorMessageBefore {
-            get {
-                return ResourceManager.GetString("About_ErrorMessageBefore", resourceCulture);
             }
         }
         
@@ -236,19 +209,6 @@ namespace Percentage.App.Resources {
         public static string About_SupportMyWork {
             get {
                 return ResourceManager.GetString("About_SupportMyWork", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Battery Percentage Icon version {0} has run into an error. You can help to fix this by:
-        ///1. Press Ctrl+C on this message
-        ///2. Report the copied error at https://github.com/soleon/Percentage/issues
-        ///
-        ///{1}.
-        /// </summary>
-        public static string App_GeneralErrorBody {
-            get {
-                return ResourceManager.GetString("App_GeneralErrorBody", resourceCulture);
             }
         }
         

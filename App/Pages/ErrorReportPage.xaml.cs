@@ -1,6 +1,5 @@
 using System.ComponentModel;
 using System.Windows;
-using Percentage.App.Extensions;
 using Percentage.App.Resources;
 using Percentage.App.Services;
 using Wpf.Ui.Controls;
@@ -28,9 +27,6 @@ public sealed partial class ErrorReportPage : INotifyPropertyChanged
 
     private void OnAppErrorSet(Exception _) =>
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Report)));
-
-    private void OnGitHubIssuesLinkClick(object sender, RoutedEventArgs e) =>
-        ExternalProcessExtensions.OpenFeedbackLocation();
 
 #pragma warning disable VSTHRD100 // Click-event handler must return void; ErrorReporter handles its own errors.
     private async void OnSendButtonClick(object sender, RoutedEventArgs e)
