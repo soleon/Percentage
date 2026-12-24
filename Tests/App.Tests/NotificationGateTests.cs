@@ -91,6 +91,36 @@ public sealed class NotificationGateTests
     }
 
     [Fact]
+    public void Changing_the_percentage_of_a_shown_level_does_not_show_it_again()
+    {
+        var level = _levels[1];
+        level.Percent = 50;
+        Assert.Equal(50, Notify(40, Battery));
+        level.Percent = 45;
+        Assert.Null(Notify(40, Battery));
+        level.Percent = 30;
+        Assert.Null(Notify(40, Battery));
+        level.Percent = 42;
+        Assert.Null(Notify(40, Battery));
+        level.Percent = 30;
+        Assert.Equal(30, Notify(30, Battery));
+    }
+
+    [Theory]
+    [InlineData(99, true)]
+    [InlineData(100, false)] // A full battery does not leave this level.
+    public void Drop_level_near_full_is_shown_again_after_a_full_charge(int percent, bool isShownAgain)
+    {
+        (_levels[2].Notifies, _levels[3].Notifies) = (false, false);
+        _levels[1].Percent = percent;
+        Assert.Equal(percent, Notify(percent, Battery));
+        Assert.Null(Notify(98, Battery));
+        Assert.Null(Notify(99, Plugged, true));
+        Assert.Null(Notify(100, Plugged));
+        Assert.Equal(isShownAgain ? percent : null, Notify(percent, Battery));
+    }
+
+    [Fact]
     public void Level_without_notification_is_not_shown()
     {
         _levels[1].Notifies = false;

@@ -37,8 +37,9 @@ internal sealed class BatteryLevel : BatteryLook
         get => _isChargingLevel;
         set
         {
-            // The percentage first, so that no two levels are the same at any moment.
-            Percent = Owner?.GetFreePercent(value, Percent, this) ?? Percent;
+            // Not through the property, which looks for a free percentage in the old direction.
+            SetValue(ref _percent, Owner?.GetFreePercent(value, _percent, this) ?? _percent, nameof(Percent),
+                nameof(Rule));
             SetValue(ref _isChargingLevel, value, nameof(IsChargingLevel), nameof(Rule));
         }
     }

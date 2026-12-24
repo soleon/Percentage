@@ -16,6 +16,9 @@ internal sealed class NotificationGate
     // Further above a level than the percentage flickers while the battery drains.
     private const int ClearlyAbovePercent = 3;
 
+    // The last shown level that the battery has not left yet, and the battery percentage at that time.
+    private (BatteryLevel Level, int Percent)? _lastShown;
+
     // "Charges to" levels up to this percentage need no notification any more.
     private int _shownChargePercent = NoChargeLevel;
 
@@ -39,11 +42,15 @@ internal sealed class NotificationGate
         if (percent <= _shownChargePercent - (isPlugged ? ClearlyBelowPercent : 1))
         {
             _shownChargePercent = BatteryEvaluator.FindChargeLevel(levels, percent)?.Percent ?? NoChargeLevel;
+            _lastShown = null;
         }
 
-        if (percent >= _shownDropPercent + (decision.IsCharging ? 1 : ClearlyAbovePercent))
+        // The battery cannot get clearly above a level near 100%, so there a full battery is enough.
+        if (percent >= _shownDropPercent + (decision.IsCharging ? 1 : ClearlyAbovePercent) ||
+            (isPlugged && percent == 100 && _shownDropPercent < 100))
         {
             _shownDropPercent = BatteryEvaluator.FindDropLevel(levels, percent)?.Percent ?? NoDropLevel;
+            _lastShown = null;
         }
 
         if (level is not { Notifies: true })
@@ -70,6 +77,9 @@ internal sealed class NotificationGate
             _shownDropPercent = level.Percent;
         }
 
-        return true;
+        // The user is changing the percentage of the level, and the battery did nothing.
+        var isEdited = _lastShown == (level, percent);
+        _lastShown = (level, percent);
+        return !isEdited;
     }
 }

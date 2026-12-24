@@ -51,6 +51,11 @@ internal sealed class BatteryLevelSettings
             }
 
             Use(FromOldSettings(Settings.Default));
+            if (Settings.Default.RequiresUpgrade)
+            {
+                // The old settings could not be read. Saving now would stop the next start from using them.
+                return false;
+            }
         }
         catch (JsonException e)
         {
@@ -176,17 +181,29 @@ internal sealed class BatteryLevelSettings
         var sorted = _levels.OrderBy(level => level.IsChargingLevel).ThenBy(level => level.Percent).ToList();
         for (var i = 0; i < sorted.Count; i++)
         {
-            _levels.Move(_levels.IndexOf(sorted[i]), i);
+            // Every move saves the settings, even one to the same place.
+            if (_levels[i] != sorted[i])
+            {
+                _levels.Move(_levels.IndexOf(sorted[i]), i);
+            }
         }
     }
 
-    /// <summary>The closest percentage to <paramref name="wanted" /> that no other level uses.</summary>
-    public int GetFreePercent(bool isChargingLevel, int wanted, BatteryLevel? except = null) =>
-        Enumerable.Range(0, 101)
-            .Where(percent => !_levels.Any(level => level != except && level.IsChargingLevel == isChargingLevel &&
+    /// <summary>
+    ///     The closest percentage to <paramref name="wanted" /> that no other level uses. It lies beyond a
+    ///     used one, seen from the current percentage of <paramref name="moved" />, so that the arrow keys
+    ///     can move a level past another one.
+    /// </summary>
+    public int GetFreePercent(bool isChargingLevel, int wanted, BatteryLevel? moved = null)
+    {
+        var isMovingUp = wanted > (moved?.Percent ?? wanted);
+        return Enumerable.Range(0, 101)
+            .Where(percent => !_levels.Any(level => level != moved && level.IsChargingLevel == isChargingLevel &&
                                                     level.Percent == percent))
-            .OrderBy(percent => Math.Abs(percent - wanted))
+            .OrderBy(percent => isMovingUp ? percent < wanted : percent > wanted)
+            .ThenBy(percent => Math.Abs(percent - wanted))
             .FirstOrDefault(wanted);
+    }
 
     // Skips a level that could never apply, because another one has the same percentage.
     private void Add(BatteryLevel level)

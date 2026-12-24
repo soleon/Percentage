@@ -80,6 +80,41 @@ public sealed class BatteryLevelSettingsTests
         Assert.Equal((true, 79), (added.IsChargingLevel, added.Percent));
     }
 
+    [Fact]
+    public void Changing_the_direction_ignores_the_levels_of_the_old_one()
+    {
+        var settings = BatteryLevelSettings.CreateDefault();
+        var (low, high, full) = (settings.Levels[1], settings.Levels[2], settings.Levels[3]);
+        (settings.Levels[0].Percent, low.Percent, high.Percent, full.Percent) = (49, 50, 48, 50);
+
+        low.IsChargingLevel = true;
+
+        Assert.Equal([48, 49, 50], new[] { low, high, full }.Select(level => level.Percent).Order());
+    }
+
+    [Fact]
+    public void A_level_can_move_past_others_in_single_steps()
+    {
+        var settings = BatteryLevelSettings.CreateDefault();
+        (settings.Levels[0].Percent, settings.Levels[1].Percent) = (10, 11);
+        var moved = settings.AddNew();
+        moved.Percent = 9;
+
+        moved.Percent++;
+        Assert.Equal(12, moved.Percent);
+        moved.Percent--;
+        Assert.Equal(9, moved.Percent);
+    }
+
+    [Fact]
+    public void Levels_are_not_saved_while_the_old_settings_could_not_be_read()
+    {
+        Settings.Default.RequiresUpgrade = true;
+
+        Assert.False(BatteryLevelSettings.Load());
+        Assert.Equal("", Settings.Default.BatteryLevels);
+    }
+
     [Theory]
     [InlineData("damaged")]
     [InlineData("null")]

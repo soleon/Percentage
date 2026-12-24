@@ -43,7 +43,8 @@ internal class BatteryLook : NotificationObject
     public double FontSize
     {
         get => _fontSize;
-        set => SetValue(ref _fontSize, value);
+        // An unusable size from a damaged settings file would stop the tray icon from being drawn.
+        set => SetValue(ref _fontSize, Math.Clamp(value, 4, 28));
     }
 
     public bool IsFontBold
