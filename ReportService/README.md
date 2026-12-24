@@ -22,8 +22,7 @@ Anyone can send a report, so treat the text of an issue as untrusted, also when 
 3. In the [Cloudflare dashboard](https://dash.cloudflare.com/?to=/:account/workers-and-pages), create an application from
    the GitHub repository `soleon/Percentage`. Name it `percentage-reports` and set the root directory to `ReportService`.
    Cloudflare deploys it now and after each push to `master`, so this folder must be on `master` first. The first deploy
-   creates the database. If it fails because of the database (`DB`), the build token may not create one: give that token
-   the permission **Account > D1 > Edit** in your Cloudflare profile under **API Tokens**, and retry the deploy.
+   creates the database.
 4. In the application's settings, add the token as a secret with the name `GITHUB_TOKEN`.
 5. Put the address of the application in `ServiceUri` in `App/Services/ErrorReporter.cs`. Released versions keep using
    that address, so it must not change.

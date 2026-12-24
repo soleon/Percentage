@@ -21,9 +21,8 @@ internal static partial class ErrorReporter
 {
     private const int MaxErrorLength = 50_000;
 
-    // TODO: set the address of the deployed service (see ReportService/README.md). Names that end in
-    // ".invalid" never exist, so until then every report fails.
-    private static readonly Uri ServiceUri = new("https://percentage-reports.invalid/");
+    // The service in ReportService/. Released versions keep using this address, so it must not change.
+    private static readonly Uri ServiceUri = new("https://percentage-reports.clydr.workers.dev/");
 
     // Right after sign-in, the network is often not ready and the user is busy.
     private static readonly TimeSpan FirstReminderDelay = TimeSpan.FromMinutes(1);
