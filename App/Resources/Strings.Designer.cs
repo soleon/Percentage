@@ -76,6 +76,33 @@ namespace Percentage.App.Resources {
                 return ResourceManager.GetString("About_CopyErrorTooltip", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Send report.
+        /// </summary>
+        public static string About_SendReport {
+            get {
+                return ResourceManager.GetString("About_SendReport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The report was sent. Thank you!.
+        /// </summary>
+        public static string About_SendReportSuccess {
+            get {
+                return ResourceManager.GetString("About_SendReportSuccess", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The report could not be sent. You can copy the error and report it on GitHub instead.
+        /// </summary>
+        public static string About_SendReportFailure {
+            get {
+                return ResourceManager.GetString("About_SendReportFailure", resourceCulture);
+            }
+        }
 
         /// <summary>
         ///   Looks up a localized string similar to Copy to clipboard.
@@ -204,6 +231,39 @@ namespace Percentage.App.Resources {
         public static string App_GeneralErrorBody {
             get {
                 return ResourceManager.GetString("App_GeneralErrorBody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Battery Percentage Icon version {0} has run into an error. Do you want to send a report to the developer?
+        ///
+        ///{1}
+        ///
+        ///{2}.
+        /// </summary>
+        public static string App_ErrorReportBody {
+            get {
+                return ResourceManager.GetString("App_ErrorReportBody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Battery Percentage Icon version {0} has run into an error. A report is sent to the developer automatically. You can turn this off in the settings.
+        ///
+        ///{1}.
+        /// </summary>
+        public static string App_ErrorReportAutomaticBody {
+            get {
+                return ResourceManager.GetString("App_ErrorReportAutomaticBody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A report contains the error, the app language, and the app, .NET and Windows versions. Your user name is removed. The report goes through Cloudflare to the developer's private GitHub project.
+        /// </summary>
+        public static string ErrorReport_Contents {
+            get {
+                return ResourceManager.GetString("ErrorReport_Contents", resourceCulture);
             }
         }
         
@@ -796,6 +856,15 @@ namespace Percentage.App.Resources {
         public static string Settings_PowerAndBatteryDescription {
             get {
                 return ResourceManager.GetString("Settings_PowerAndBatteryDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Send error reports automatically.
+        /// </summary>
+        public static string Settings_SendErrorReports {
+            get {
+                return ResourceManager.GetString("Settings_SendErrorReports", resourceCulture);
             }
         }
         

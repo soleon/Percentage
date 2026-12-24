@@ -405,5 +405,17 @@ namespace Percentage.App.Properties {
                 this["Language"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool SendErrorReports {
+            get {
+                return ((bool)(this["SendErrorReports"]));
+            }
+            set {
+                this["SendErrorReports"] = value;
+            }
+        }
     }
 }

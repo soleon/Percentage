@@ -87,6 +87,24 @@ Rozważ zamknięcie uruchomionych aplikacji lub usług w tle, aby zwolnić pami�
 {1}</value>
         <comment>MessageBox body for general unhandled exceptions. {0} = app version. {1} = exception details. The GitHub issues URL is part of the support workflow and must remain.</comment>
   </data>
+    <data name="App_ErrorReportBody" xml:space="preserve">
+    <value>Ikona procentu baterii w wersji {0} napotkała błąd. Czy chcesz wysłać raport do dewelopera?
+
+{1}
+
+{2}</value>
+        <comment>MessageBox body with Yes and No buttons for general unhandled exceptions. {0} = app version. {1} = ErrorReport_Contents. {2} = exception details.</comment>
+  </data>
+    <data name="App_ErrorReportAutomaticBody" xml:space="preserve">
+    <value>Ikona procentu baterii w wersji {0} napotkała błąd. Raport jest automatycznie wysyłany do dewelopera. Możesz to wyłączyć w ustawieniach.
+
+{1}</value>
+        <comment>MessageBox body for general unhandled exceptions when automatic error reports are on. {0} = app version. {1} = exception details.</comment>
+  </data>
+    <data name="ErrorReport_Contents" xml:space="preserve">
+    <value>Raport zawiera błąd, język aplikacji oraz wersje aplikacji, platformy .NET i systemu Windows. Twoja nazwa użytkownika jest usuwana. Raport trafia przez Cloudflare do prywatnego projektu GitHub dewelopera.</value>
+        <comment>Explains what an error report contains and who gets it. Shown in the error MessageBox, on the About page and on the Settings page.</comment>
+  </data>
 
     <!-- Main window and navigation -->
     <data name="Main_WindowTitle" xml:space="preserve">
@@ -258,6 +276,18 @@ Rozważ zamknięcie uruchomionych aplikacji lub usług w tle, aby zwolnić pami�
     <data name="About_CopyErrorTooltip" xml:space="preserve">
     <value>Kopiuj pełne szczegóły błędu</value>
         <comment>Tooltip on the About page button that copies the full error to the clipboard.</comment>
+  </data>
+    <data name="About_SendReport" xml:space="preserve">
+    <value>Wyślij raport</value>
+        <comment>Button on the About page that sends the captured error to the developer.</comment>
+  </data>
+    <data name="About_SendReportSuccess" xml:space="preserve">
+    <value>Raport został wysłany. Dziękujemy!</value>
+        <comment>Snackbar message after an error report was sent.</comment>
+  </data>
+    <data name="About_SendReportFailure" xml:space="preserve">
+    <value>Nie udało się wysłać raportu. Możesz skopiować błąd i zgłosić go w serwisie GitHub.</value>
+        <comment>Snackbar message when an error report could not be sent.</comment>
   </data>
     <data name="Copy_Tooltip" xml:space="preserve">
     <value>Kopiuj do schowka</value>
@@ -522,6 +552,10 @@ Rozważ zamknięcie uruchomionych aplikacji lub usług w tle, aby zwolnić pami�
     <data name="Settings_PowerAndBatteryDescription" xml:space="preserve">
     <value>Otwórz ustawienia systemowe zasilania i baterii</value>
         <comment>Description below the system power and battery card.</comment>
+  </data>
+    <data name="Settings_SendErrorReports" xml:space="preserve">
+    <value>Automatycznie wysyłaj raporty o błędach</value>
+        <comment>Header of the automatic error reports toggle card on the Settings page.</comment>
   </data>
     <data name="Settings_ResetAll" xml:space="preserve">
     <value>Zresetuj wszystkie ustawienia</value>

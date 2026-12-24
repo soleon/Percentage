@@ -87,6 +87,24 @@
 {1}</value>
         <comment>MessageBox body for general unhandled exceptions. {0} = app version. {1} = exception details. The GitHub issues URL is part of the support workflow and must remain.</comment>
   </data>
+    <data name="App_ErrorReportBody" xml:space="preserve">
+    <value>電池電量圖示 {0} 版本遇到了一個錯誤。是否要向開發者傳送報告?
+
+{1}
+
+{2}</value>
+        <comment>MessageBox body with Yes and No buttons for general unhandled exceptions. {0} = app version. {1} = ErrorReport_Contents. {2} = exception details.</comment>
+  </data>
+    <data name="App_ErrorReportAutomaticBody" xml:space="preserve">
+    <value>電池電量圖示 {0} 版本遇到了一個錯誤。報告會自動傳送給開發者。您可以在設定中關閉此功能。
+
+{1}</value>
+        <comment>MessageBox body for general unhandled exceptions when automatic error reports are on. {0} = app version. {1} = exception details.</comment>
+  </data>
+    <data name="ErrorReport_Contents" xml:space="preserve">
+    <value>報告包含錯誤訊息、應用程式語言,以及應用程式、.NET 和 Windows 的版本。您的使用者名稱會被移除。報告透過 Cloudflare 傳送到開發者的 GitHub 私人專案。</value>
+        <comment>Explains what an error report contains and who gets it. Shown in the error MessageBox, on the About page and on the Settings page.</comment>
+  </data>
 
     <!-- Main window and navigation -->
     <data name="Main_WindowTitle" xml:space="preserve">
@@ -258,6 +276,18 @@
     <data name="About_CopyErrorTooltip" xml:space="preserve">
     <value>複製完整錯誤詳細資料</value>
         <comment>Tooltip on the About page button that copies the full error to the clipboard.</comment>
+  </data>
+    <data name="About_SendReport" xml:space="preserve">
+    <value>傳送報告</value>
+        <comment>Button on the About page that sends the captured error to the developer.</comment>
+  </data>
+    <data name="About_SendReportSuccess" xml:space="preserve">
+    <value>報告已傳送。謝謝!</value>
+        <comment>Snackbar message after an error report was sent.</comment>
+  </data>
+    <data name="About_SendReportFailure" xml:space="preserve">
+    <value>無法傳送報告。您可以改為複製錯誤並在 GitHub 上回報。</value>
+        <comment>Snackbar message when an error report could not be sent.</comment>
   </data>
     <data name="Copy_Tooltip" xml:space="preserve">
     <value>複製到剪貼簿</value>
@@ -522,6 +552,10 @@
     <data name="Settings_PowerAndBatteryDescription" xml:space="preserve">
     <value>開啟系統電源與電池設定</value>
         <comment>Description below the system power and battery card.</comment>
+  </data>
+    <data name="Settings_SendErrorReports" xml:space="preserve">
+    <value>自動傳送錯誤報告</value>
+        <comment>Header of the automatic error reports toggle card on the Settings page.</comment>
   </data>
     <data name="Settings_ResetAll" xml:space="preserve">
     <value>重設所有設定</value>

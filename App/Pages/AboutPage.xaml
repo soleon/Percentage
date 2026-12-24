@@ -39,10 +39,17 @@
                                 </Hyperlink>
                                 .
                             </ui:TextBlock>
+                            <ui:TextBlock Text="{loc:Localize ErrorReport_Contents}"
+                                          TextWrapping="Wrap" />
                         </StackPanel>
                     </ui:CardControl.Header>
-                    <controls:CopyButton TargetObject="{Binding AppError}"
-                                         ToolTip="{loc:Localize About_CopyErrorTooltip}" />
+                    <StackPanel Orientation="Horizontal">
+                        <ui:Button Content="{loc:Localize About_SendReport}"
+                                   Margin="0,0,8,0"
+                                   Click="OnSendReportButtonClick" />
+                        <controls:CopyButton TargetObject="{Binding AppError}"
+                                             ToolTip="{loc:Localize About_CopyErrorTooltip}" />
+                    </StackPanel>
                 </ui:CardControl>
             </StackPanel>
         </ui:CardExpander>

@@ -161,6 +161,7 @@ public partial class SettingsPage
         Default.DoubleClickActivation = App.DefaultDoubleClickActivation;
         Default.ShutDownWithoutConfirmation = App.DefaultShutDownWithoutConfirmation;
         Default.Language = SupportedLanguages.SystemCultureName;
+        Default.SendErrorReports = App.DefaultSendErrorReports;
 
         await EnableAutoStartAsync();
     }

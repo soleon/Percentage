@@ -26,6 +26,13 @@ This app requires Windows 11.
 GitHub releases are often a few hours or days prior to the Microsoft Store release because store apps must go through
 Microsoft certification process.
 
+## Error reports
+
+When the app runs into an error, it asks if you want to send a report to the developer. You can also turn on "Send error
+reports automatically" in the settings, which is off by default. A report contains the error, the app language, and the
+app, .NET and Windows versions. Your user name is removed. See the
+[privacy policy](https://soleon.github.io/Percentage/privacy-policy.htm) for the details.
+
 ## Screenshots
 
 ### Notification

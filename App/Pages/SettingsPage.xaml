@@ -280,6 +280,20 @@
             </ui:CardControl.Header>
         </ui:CardControl>
 
+        <!-- Send error reports automatically -->
+        <ui:CardControl Icon="{ui:SymbolIcon Send20}">
+            <ui:CardControl.Header>
+                <StackPanel>
+                    <ui:TextBlock FontTypography="BodyStrong"
+                                  Text="{loc:Localize Settings_SendErrorReports}" />
+                    <ui:TextBlock Text="{loc:Localize ErrorReport_Contents}"
+                                  TextWrapping="Wrap" />
+                </StackPanel>
+            </ui:CardControl.Header>
+            <ui:ToggleSwitch
+                IsChecked="{Binding SendErrorReports, Source={x:Static properties:Settings.Default}, Mode=TwoWay}" />
+        </ui:CardControl>
+
         <!-- Reset all settings button -->
         <ui:Button Appearance="Caution"
                    HorizontalAlignment="Right"

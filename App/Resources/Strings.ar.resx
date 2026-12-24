@@ -87,6 +87,24 @@
 {1}</value>
         <comment>MessageBox body for general unhandled exceptions. {0} = app version. {1} = exception details. The GitHub issues URL is part of the support workflow and must remain.</comment>
   </data>
+    <data name="App_ErrorReportBody" xml:space="preserve">
+    <value>واجه أيقونة نسبة البطارية الإصدار {0} خطأً. هل تريد إرسال تقرير إلى المطوّر؟
+
+{1}
+
+{2}</value>
+        <comment>MessageBox body with Yes and No buttons for general unhandled exceptions. {0} = app version. {1} = ErrorReport_Contents. {2} = exception details.</comment>
+  </data>
+    <data name="App_ErrorReportAutomaticBody" xml:space="preserve">
+    <value>واجه أيقونة نسبة البطارية الإصدار {0} خطأً. يتم إرسال تقرير إلى المطوّر تلقائيًا. يمكنك إيقاف ذلك من الإعدادات.
+
+{1}</value>
+        <comment>MessageBox body for general unhandled exceptions when automatic error reports are on. {0} = app version. {1} = exception details.</comment>
+  </data>
+    <data name="ErrorReport_Contents" xml:space="preserve">
+    <value>يحتوي التقرير على الخطأ ولغة التطبيق وإصدارات التطبيق و‎.NET وWindows. تتم إزالة اسم المستخدم الخاص بك. يمر التقرير عبر Cloudflare إلى مشروع GitHub الخاص بالمطوّر، وهو غير متاح للعامة.</value>
+        <comment>Explains what an error report contains and who gets it. Shown in the error MessageBox, on the About page and on the Settings page.</comment>
+  </data>
 
     <!-- Main window and navigation -->
     <data name="Main_WindowTitle" xml:space="preserve">
@@ -258,6 +276,18 @@
     <data name="About_CopyErrorTooltip" xml:space="preserve">
     <value>نسخ تفاصيل الخطأ كاملةً</value>
         <comment>Tooltip on the About page button that copies the full error to the clipboard.</comment>
+  </data>
+    <data name="About_SendReport" xml:space="preserve">
+    <value>إرسال التقرير</value>
+        <comment>Button on the About page that sends the captured error to the developer.</comment>
+  </data>
+    <data name="About_SendReportSuccess" xml:space="preserve">
+    <value>تم إرسال التقرير. شكرًا لك!</value>
+        <comment>Snackbar message after an error report was sent.</comment>
+  </data>
+    <data name="About_SendReportFailure" xml:space="preserve">
+    <value>تعذّر إرسال التقرير. يمكنك بدلاً من ذلك نسخ الخطأ والإبلاغ عنه على GitHub.</value>
+        <comment>Snackbar message when an error report could not be sent.</comment>
   </data>
     <data name="Copy_Tooltip" xml:space="preserve">
     <value>نسخ إلى الحافظة</value>
@@ -522,6 +552,10 @@
     <data name="Settings_PowerAndBatteryDescription" xml:space="preserve">
     <value>فتح إعدادات الطاقة والبطارية للنظام</value>
         <comment>Description below the system power and battery card.</comment>
+  </data>
+    <data name="Settings_SendErrorReports" xml:space="preserve">
+    <value>إرسال تقارير الأخطاء تلقائيًا</value>
+        <comment>Header of the automatic error reports toggle card on the Settings page.</comment>
   </data>
     <data name="Settings_ResetAll" xml:space="preserve">
     <value>إعادة تعيين جميع الإعدادات</value>

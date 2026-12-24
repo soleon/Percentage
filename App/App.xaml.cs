@@ -9,6 +9,7 @@ using Percentage.App.Extensions;
 using Percentage.App.Localization;
 using Percentage.App.Pages;
 using Percentage.App.Resources;
+using Percentage.App.Services;
 using Wpf.Ui.Markup;
 using static Percentage.App.Properties.Settings;
 
@@ -40,6 +41,7 @@ public partial class App
     internal const bool DefaultIsAutoBatteryLowColour = false;
     internal const bool DefaultIsAutoBatteryNormalBackgroundColour = true;
     internal const bool DefaultIsAutoBatteryNormalColour = true;
+    internal const bool DefaultSendErrorReports = false;
     internal const bool DefaultShutDownWithoutConfirmation = false;
     internal const bool DefaultTrayIconFontBold = false;
     internal const int DefaultTrayIconFontSize = 15;
@@ -70,16 +72,24 @@ public partial class App
 
         DispatcherUnhandledException += (_, e) =>
         {
-            HandleException(e.Exception);
+            _ = HandleExceptionAsync(e.Exception);
             e.Handled = true;
         };
 
-        AppDomain.CurrentDomain.UnhandledException += (_, e) => HandleException(e.ExceptionObject);
+        AppDomain.CurrentDomain.UnhandledException += (_, e) =>
+        {
+            // The process ends after this handler, so wait for the report and for the dialog that follows
+            // when it cannot be sent.
+#pragma warning disable VSTHRD002 // SendErrorReportAsync does not need this thread.
+            HandleExceptionAsync(e.ExceptionObject).Wait();
+#pragma warning restore VSTHRD002
+            ErrorReporter.WaitForLastReport();
+        };
 
         TaskScheduler.UnobservedTaskException += (_, e) =>
         {
             // Raised on the finalizer thread: waiting for the dialog there would stop all finalizers.
-            _ = Dispatcher.InvokeAsync(() => HandleException(e.Exception));
+            _ = Dispatcher.InvokeAsync(() => HandleExceptionAsync(e.Exception));
             e.SetObserved();
         };
 
@@ -97,6 +107,13 @@ public partial class App
             SetAppError(ex);
         }
 
+        // Only now, because this reads the settings.
+        AppErrorSet += e => ErrorReporter.TrySendAutomatically(ErrorReporter.Describe(e));
+        if (_appError is { } earlierError)
+        {
+            ErrorReporter.TrySendAutomatically(ErrorReporter.Describe(earlierError));
+        }
+
         // Apply the user's chosen language (or the Windows display language) before the first
         // window loads, so every binding resolves against the right culture from the start.
         LocalizationManager.Instance.ApplyFromSettings();
@@ -109,7 +126,7 @@ public partial class App
 
     internal static Exception? GetAppError() => _appError;
 
-    private static void HandleException(object exception)
+    private static Task HandleExceptionAsync(object exception)
     {
         // AppDomain.UnhandledException and TaskScheduler.UnobservedTaskException can fire on
         // arbitrary threads; MessageBox.Show on a non-UI thread is fragile and can re-enter the
@@ -118,8 +135,7 @@ public partial class App
         var dispatcher = Current?.Dispatcher;
         if (dispatcher is not null && !dispatcher.HasShutdownStarted && !dispatcher.CheckAccess())
         {
-            dispatcher.Invoke(() => HandleException(exception));
-            return;
+            return dispatcher.Invoke(() => HandleExceptionAsync(exception));
         }
 
         var version = VersionExtensions.GetAppVersion();
@@ -134,9 +150,36 @@ public partial class App
         }
         else
         {
-            var details = exception is Exception exp
-                ? exp.ToString()
-                : $"Error type: {exception.GetType().FullName}\r\n{exception}";
+            var details = ErrorReporter.Describe(exception);
+            if (ErrorReporter.TrySendAutomatically(details))
+            {
+                MessageBox.Show(
+                    string.Format(CultureInfo.CurrentCulture, Strings.App_ErrorReportAutomaticBody, version, details),
+                    Strings.App_GeneralErrorTitle,
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
+            // "No" is the default, so that a key press meant for another window cannot send the report.
+            else if (MessageBox.Show(
+                         string.Format(CultureInfo.CurrentCulture, Strings.App_ErrorReportBody, version,
+                             Strings.ErrorReport_Contents, details),
+                         Strings.App_GeneralErrorTitle,
+                         MessageBoxButton.YesNo,
+                         MessageBoxImage.Error,
+                         MessageBoxResult.No) == MessageBoxResult.Yes)
+            {
+                return SendErrorReportAsync(version, details);
+            }
+        }
+
+        return Task.CompletedTask;
+    }
+
+    private static async Task SendErrorReportAsync(string version, string details)
+    {
+        if (!await ErrorReporter.SendAsync(details).ConfigureAwait(false))
+        {
+            // Explains how to report the error by hand.
             MessageBox.Show(
                 string.Format(CultureInfo.CurrentCulture, Strings.App_GeneralErrorBody, version, details),
                 Strings.App_GeneralErrorTitle,

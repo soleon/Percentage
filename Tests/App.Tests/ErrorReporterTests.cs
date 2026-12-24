@@ -1,0 +1,25 @@
+using Percentage.App.Services;
+
+namespace Percentage.App.Tests;
+
+public sealed class ErrorReporterTests
+{
+    private const string Profile = @"D:\Profiles\jo.smith";
+
+    [Theory]
+    [InlineData(@"file 'C:\Users\Jo Smith\AppData\Local\user.config'.", @"file '%USERPROFILE%\AppData\Local\user.config'.")]
+    [InlineData(@"c:\users\O'Brien\x and C:\Users\JOSMIT~1\y", @"%USERPROFILE%\x and %USERPROFILE%\y")]
+    [InlineData("file:///C:/Users/jo/app.dll", "file:///%USERPROFILE%/app.dll")]
+    [InlineData(@"d:\profiles\JO.SMITH\x", @"%USERPROFILE%\x")]
+    [InlineData(@"C:\Windows\System32\x.dll", @"C:\Windows\System32\x.dll")]
+    public void RemoveUserName_replaces_every_profile_folder(string text, string expected) =>
+        Assert.Equal(expected, ErrorReporter.RemoveUserName(text, Profile));
+
+    [Fact]
+    public void RemoveUserName_accepts_a_missing_profile_folder() =>
+        Assert.Equal("text", ErrorReporter.RemoveUserName("text", string.Empty));
+
+    [Fact]
+    public void Describe_includes_the_type_of_an_object_that_is_not_an_exception() =>
+        Assert.Equal("Error type: System.String\r\nfailure", ErrorReporter.Describe("failure"));
+}

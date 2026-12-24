@@ -27,6 +27,11 @@
         <SuppressTrimAnalysisWarnings>true</SuppressTrimAnalysisWarnings>
         <SatelliteResourceLanguages>es;fr;de;pt-BR;ja;ru;zh-Hans;zh-Hant;it;ko;pl;he;ar</SatelliteResourceLanguages>
     </PropertyGroup>
+    <!-- Error reports then contain line numbers, with paths that do not depend on the build PC. -->
+    <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+        <DebugType>embedded</DebugType>
+        <PathMap>$(MSBuildProjectDirectory)=App</PathMap>
+    </PropertyGroup>
     <ItemGroup>
         <!--
             Version="*" pulls latest stable on every restore (deliberate per AGENTS.md
