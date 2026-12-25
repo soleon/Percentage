@@ -12,13 +12,17 @@ namespace Percentage.App.Controls;
 /// <summary>Shows the tray icon, at twice its size, in the <see cref="BatteryLook" /> of its data context.</summary>
 internal sealed class TrayIconPreview : Border
 {
-    private readonly Grid _icon = new() { Width = 16, Height = 16, ClipToBounds = true };
+    private readonly Border _icon = new()
+    {
+        Width = 16, Height = 16, ClipToBounds = true, CornerRadius = NotifyIconExtensions.IconCornerRadius
+    };
+
     private readonly TextBlock _textBlock = new() { HorizontalAlignment = HorizontalAlignment.Center };
 
     public TrayIconPreview()
     {
         _icon.LayoutTransform = new ScaleTransform(2, 2);
-        _icon.Children.Add(_textBlock);
+        _icon.Child = _textBlock;
         Child = _icon;
         CornerRadius = new CornerRadius(4);
         Padding = new Thickness(4);

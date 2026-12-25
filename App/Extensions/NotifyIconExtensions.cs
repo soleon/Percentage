@@ -10,13 +10,16 @@ namespace Percentage.App.Extensions;
 /// <summary>
 ///     Helpers for rendering a <see cref="FrameworkElement" /> child (a <see cref="TextBlock" />)
 ///     into the 16x16 tray-icon bitmap WPF-UI hands to Windows. Owns a thread-static container
-///     <see cref="Grid" /> that survives across refreshes to avoid allocating one per tick.
+///     <see cref="Border" /> that survives across refreshes to avoid allocating one per tick.
 /// </summary>
 internal static partial class NotifyIconExtensions
 {
     private const double DefaultNotifyIconSize = 16;
 
-    [ThreadStatic] private static Grid? _container;
+    /// <summary>Rounds the background. The preview on the battery levels page uses it too.</summary>
+    internal static readonly CornerRadius IconCornerRadius = new(3);
+
+    [ThreadStatic] private static Border? _container;
 
     [LibraryImport("user32.dll", EntryPoint = "FindWindowW", StringMarshalling = StringMarshalling.Utf16)]
     private static partial IntPtr FindWindow(string className, string? windowName);
@@ -28,7 +31,7 @@ internal static partial class NotifyIconExtensions
     {
         /// <summary>
         ///     Renders <paramref name="child" /> centred in a 16x16 DPI-aware bitmap and assigns it as
-        ///     the tray icon. Reuses a thread-static <see cref="Grid" /> to avoid per-refresh allocation.
+        ///     the tray icon. Reuses a thread-static <see cref="Border" /> to avoid per-refresh allocation.
         /// </summary>
         /// <param name="child">Element to render (typically a tray <see cref="TextBlock" />).</param>
         /// <param name="background">Optional background brush; null leaves the tray-region transparent.</param>
@@ -41,17 +44,18 @@ internal static partial class NotifyIconExtensions
                 (DefaultNotifyIconSize - child.DesiredSize.Height) / 2,
                 0, 0);
 
-            // Reuse a [ThreadStatic] container per refresh. Owning the Grid avoids one allocation
+            // Reuse a [ThreadStatic] container per refresh. Owning the Border avoids one allocation
             // per refresh tick. Detach the previous child so a new caller can attach without
             // throwing "child already has a parent".
-            var container = _container ??= new Grid
+            var container = _container ??= new Border
             {
                 Width = DefaultNotifyIconSize,
-                Height = DefaultNotifyIconSize
+                Height = DefaultNotifyIconSize,
+                CornerRadius = IconCornerRadius
             };
-            container.Children.Clear();
+            container.Child = null;
             container.Background = background;
-            container.Children.Add(child);
+            container.Child = child;
             container.Measure(new Size(DefaultNotifyIconSize, DefaultNotifyIconSize));
             container.Arrange(new Rect(0, 0, DefaultNotifyIconSize, DefaultNotifyIconSize));
 
@@ -79,7 +83,7 @@ internal static partial class NotifyIconExtensions
             renderTargetBitmap.Render(container);
 
             // Detach the child before assigning the icon so the caller may re-parent it next refresh.
-            container.Children.Clear();
+            container.Child = null;
 
             notifyIcon.Icon = renderTargetBitmap;
 
