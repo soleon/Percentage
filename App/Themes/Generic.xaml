@@ -7,16 +7,20 @@
     <Style TargetType="controls:KeyValueItemsControl"
            x:Key="{x:Type controls:KeyValueItemsControl}"
            BasedOn="{StaticResource {x:Type ItemsControl}}">
+        <Setter Property="Grid.IsSharedSizeScope"
+                Value="True" />
         <Setter Property="ItemTemplate">
             <Setter.Value>
                 <DataTemplate>
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition SharedSizeGroup="NameColumn"
-                                              Width="140" />
+                                              Width="Auto"
+                                              MinWidth="140" />
                             <ColumnDefinition />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Text="{Binding Key}" />
+                        <TextBlock Text="{Binding Key}"
+                                   Margin="0,0,12,0" />
                         <ui:TextBlock Grid.Column="1"
                                       Text="{Binding Value}"
                                       Margin="0,5" />
