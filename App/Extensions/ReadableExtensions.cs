@@ -7,6 +7,13 @@ namespace Percentage.App.Extensions;
 internal static class ReadableExtensions
 {
     /// <summary>
+    ///     Formats a 0.0 - 1.0 fraction as a localised percentage, without the invisible Arabic letter
+    ///     mark (U+061C) that .NET adds in Arabic, because WPF draws it as a box.
+    /// </summary>
+    internal static string GetReadablePercent(double fraction) =>
+        fraction.ToString("P", CultureInfo.CurrentCulture).Replace("\u061C", string.Empty);
+
+    /// <summary>
     ///     Formats a <see cref="TimeSpan" /> as a localised "X hours Y minutes" string. Used by both
     ///     the battery evaluator and the Details page so they speak the same vocabulary.
     /// </summary>

@@ -360,7 +360,7 @@
 
     <!-- Battery information labels (Details page) -->
     <data name="Battery_Health" xml:space="preserve">
-    <value>배터리 상태</value>
+    <value>배터리 성능 상태</value>
         <comment>Label for the battery health row on the Details page.</comment>
   </data>
     <data name="Battery_Capacity" xml:space="preserve">

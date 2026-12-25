@@ -151,13 +151,8 @@ public class BatteryInformation : KeyValueItemsControl
             _batteryHealth
         ];
 
-        Dictionary<string, object> dict = new(ordered.Length);
-        foreach (var entry in ordered)
-        {
-            dict[entry.Name] = entry;
-        }
-
-        ItemsSource = dict;
+        // Not a dictionary: a translation can give two rows the same name, which would drop one of them.
+        ItemsSource = Array.ConvertAll(ordered, entry => new KeyValuePair<string, object>(entry.Name, entry));
     }
 
     /// <summary>
@@ -172,7 +167,7 @@ public class BatteryInformation : KeyValueItemsControl
 
         _batteryLifePercent.Value = readings.ChargeStatus is BatteryChargeStatus.NoSystemBattery or BatteryChargeStatus.Unknown
             ? Strings.Battery_ValueUnknown
-            : readings.BatteryLifePercent.ToString("P", CultureInfo.CurrentCulture);
+            : ReadableExtensions.GetReadablePercent(readings.BatteryLifePercent);
 
         var rate = readings.ChargeRateInMilliwatts;
         var full = readings.FullChargeCapacityInMilliwattHours;
@@ -224,7 +219,7 @@ public class BatteryInformation : KeyValueItemsControl
         if (readings.DesignCapacityInMilliwattHours is { } design && full is { } ff)
         {
             var health = (double)ff / design;
-            _batteryHealth.Value = (health > 1 ? 1 : health).ToString("P", CultureInfo.CurrentCulture);
+            _batteryHealth.Value = ReadableExtensions.GetReadablePercent(health > 1 ? 1 : health);
         }
         else
         {
