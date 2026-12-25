@@ -3,8 +3,7 @@
 1. See your battery percentage and charging status in the Windows system tray.
 2. Get Windows notification when your battery is critical, low, high, and full, or at [battery levels](#battery-levels) that you add yourself.
 3. See more battery details such as charge rate, designed capacity and battery health in the main app window.
-4. Send an [error report](#error-reports) to the developer from the app when something goes wrong. Nothing is sent without your permission.
-5. Send feedback to the developer from the "About" page.
+4. Send [feedback](#feedback) to the developer from the app.
 
 **Note**: the native battery percentage icon is also available in Windows 11 Build 26200.7019 or Build 26100.7019. See
 more details
@@ -41,18 +40,14 @@ On the "Battery levels" page you can change or delete the levels critical, low, 
 | --- | --- |
 | ![Battery levels page with four original levels and an added one](docs/images/battery-levels.png) | ![Name, percentage and look of an added battery level](docs/images/battery-level-editor.png) |
 
-## Error reports
+## Feedback
 
-When the app runs into an error, it asks if you want to send a report to the developer. Reports that you do not send stay
-on your PC, and the app reminds you of them after it starts and then once a day. You can read, send or delete them on the
-"Error report" page. You can also turn on "Send error reports automatically" in the settings, which is off by default and
-also sends the saved reports. A report contains the error, the app language, and the app, .NET and Windows versions. The
-name of your user folder is removed. See the
+On the "About" page you can write feedback and send it to the developer. You can include the app version, the Windows and
+.NET versions, the processor type and the app language. The page shows these details before you send them. The app does
+not add your name or contact details, so you will not get a reply. See the
 [privacy policy](https://soleon.github.io/Percentage/privacy-policy.htm) for the details.
 
-<img src="docs/images/error-report-reminder.png" width="470" alt="Reminder about one unsent error report, with the buttons Send report and Always send">
-
-<img src="docs/images/error-report.png" width="500" alt="Error report page showing everything that an example report contains">
+<img src="docs/images/feedback.png" width="500" alt="About page with a feedback text and the app and Windows details that go with it">
 
 ## Screenshots
 
