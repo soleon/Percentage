@@ -711,4 +711,20 @@
     <data name="Levels_ResetDialogContent" xml:space="preserve">
     <value>確定要將電池電量等級重設為最初的四個嗎？這也會刪除您新增的等級。全域外觀和充電時的外觀也會重設。</value>
     </data>
+    <data name="Settings_ShowFullAsNumber" xml:space="preserve">
+    <value>充飽時顯示 100</value>
+        <comment>Header of the toggle card on the Settings page that shows the number 100 in the tray icon at 100%.</comment>
+  </data>
+    <data name="Settings_ShowFullAsNumberDescription" xml:space="preserve">
+    <value>電池充飽時，系統匣圖示顯示數字而不是電池符號</value>
+        <comment>Description below the "Show 100 when full" toggle.</comment>
+  </data>
+    <data name="Levels_Alarm" xml:space="preserve">
+    <value>警報</value>
+        <comment>Label of the switch that makes the notification of a battery level ring like an alarm clock.</comment>
+  </data>
+    <data name="Levels_AlarmDescription" xml:space="preserve">
+    <value>持續響鈴並停留在螢幕上，直到您關閉它，或者接上或拔除充電器</value>
+        <comment>Description below the "Alarm" switch of a battery level.</comment>
+  </data>
 </root>

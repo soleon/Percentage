@@ -569,6 +569,24 @@ namespace Percentage.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Alarm.
+        /// </summary>
+        public static string Levels_Alarm {
+            get {
+                return ResourceManager.GetString("Levels_Alarm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rings and stays on the screen until you close it, or until you plug in or unplug the charger.
+        /// </summary>
+        public static string Levels_AlarmDescription {
+            get {
+                return ResourceManager.GetString("Levels_AlarmDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to When the battery charges to.
         /// </summary>
         public static string Levels_ChargesTo {
@@ -1111,6 +1129,24 @@ namespace Percentage.App.Resources {
         public static string Settings_SendErrorReportsDescription {
             get {
                 return ResourceManager.GetString("Settings_SendErrorReportsDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show 100 when full.
+        /// </summary>
+        public static string Settings_ShowFullAsNumber {
+            get {
+                return ResourceManager.GetString("Settings_ShowFullAsNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The tray icon shows the number instead of a battery symbol when the battery is full.
+        /// </summary>
+        public static string Settings_ShowFullAsNumberDescription {
+            get {
+                return ResourceManager.GetString("Settings_ShowFullAsNumberDescription", resourceCulture);
             }
         }
         

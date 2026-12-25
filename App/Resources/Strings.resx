@@ -711,4 +711,20 @@ To re-enable it, remove any system policies that restrict auto start, and go to 
     <data name="Levels_ResetDialogContent" xml:space="preserve">
     <value>Are you sure you want to reset the battery levels to the four original ones? This also deletes the levels that you added. The global look and the look while charging are reset too.</value>
     </data>
+    <data name="Settings_ShowFullAsNumber" xml:space="preserve">
+    <value>Show 100 when full</value>
+        <comment>Header of the toggle card on the Settings page that shows the number 100 in the tray icon at 100%.</comment>
+  </data>
+    <data name="Settings_ShowFullAsNumberDescription" xml:space="preserve">
+    <value>The tray icon shows the number instead of a battery symbol when the battery is full</value>
+        <comment>Description below the "Show 100 when full" toggle.</comment>
+  </data>
+    <data name="Levels_Alarm" xml:space="preserve">
+    <value>Alarm</value>
+        <comment>Label of the switch that makes the notification of a battery level ring like an alarm clock.</comment>
+  </data>
+    <data name="Levels_AlarmDescription" xml:space="preserve">
+    <value>Rings and stays on the screen until you close it, or until you plug in or unplug the charger</value>
+        <comment>Description below the "Alarm" switch of a battery level.</comment>
+  </data>
 </root>

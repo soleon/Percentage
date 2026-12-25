@@ -14,6 +14,7 @@ internal sealed class BatteryLevel : BatteryLook
     public const string HighId = "3";
     public const string FullId = "4";
 
+    private bool _isAlarm;
     private bool _isChargingLevel;
     private string? _name;
     private bool _notifies = true;
@@ -59,6 +60,13 @@ internal sealed class BatteryLevel : BatteryLook
     {
         get => _notifies;
         set => SetValue(ref _notifies, value);
+    }
+
+    /// <summary>Whether the notification rings and stays on the screen until the user reacts.</summary>
+    public bool IsAlarm
+    {
+        get => _isAlarm;
+        set => SetValue(ref _isAlarm, value);
     }
 
     /// <summary>The settings that this level is part of. They keep every percentage unique.</summary>

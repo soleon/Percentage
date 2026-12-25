@@ -711,4 +711,20 @@
     <data name="Levels_ResetDialogContent" xml:space="preserve">
     <value>האם אתה בטוח שברצונך לאפס את רמות הסוללה לארבע הרמות המקוריות? הפעולה תמחק גם את הרמות שהוספת. גם המראה הכללי והמראה בזמן טעינה יאופסו.</value>
     </data>
+    <data name="Settings_ShowFullAsNumber" xml:space="preserve">
+    <value>הצג 100 כשהסוללה מלאה</value>
+        <comment>Header of the toggle card on the Settings page that shows the number 100 in the tray icon at 100%.</comment>
+  </data>
+    <data name="Settings_ShowFullAsNumberDescription" xml:space="preserve">
+    <value>אייקון המגש מציג את המספר במקום סמל סוללה כשהסוללה טעונה במלואה</value>
+        <comment>Description below the "Show 100 when full" toggle.</comment>
+  </data>
+    <data name="Levels_Alarm" xml:space="preserve">
+    <value>התראה קולית</value>
+        <comment>Label of the switch that makes the notification of a battery level ring like an alarm clock.</comment>
+  </data>
+    <data name="Levels_AlarmDescription" xml:space="preserve">
+    <value>מצלצלת ונשארת על המסך עד שסוגרים אותה, או עד שמחברים או מנתקים את המטען</value>
+        <comment>Description below the "Alarm" switch of a battery level.</comment>
+  </data>
 </root>

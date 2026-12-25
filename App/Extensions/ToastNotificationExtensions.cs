@@ -20,6 +20,7 @@ internal static class ToastNotificationExtensions
     private const string ReportIdArgumentKey = "reportId";
 
     // Windows shows one notification per tag, so a new one replaces the last.
+    private const string AlarmTag = "alarm";
     private const string ErrorReportTag = "errorReports";
 
     /// <summary>
@@ -38,6 +39,13 @@ internal static class ToastNotificationExtensions
         try
         {
             var toast = new ToastContentBuilder().AddText(level.DisplayName);
+            if (level.IsAlarm)
+            {
+                // Windows 11 plays the sound of an alarm for 5 seconds, unless it is told to repeat it.
+                toast.SetToastScenario(ToastScenario.Alarm)
+                    .AddAudio(new Uri("ms-winsoundevent:Notification.Looping.Alarm"), loop: true);
+            }
+
             if (header is not null)
             {
                 toast.AddText(header);
@@ -50,7 +58,13 @@ internal static class ToastNotificationExtensions
                     .AddArgument(ActionArgumentKey, Action.DisableBatteryNotification)
                     .AddArgument(LevelIdArgumentKey, level.Id))
                 .AddButton(new ToastButtonDismiss())
-                .Show();
+                .Show(notification =>
+                {
+                    if (level.IsAlarm)
+                    {
+                        notification.Tag = AlarmTag;
+                    }
+                });
         }
         catch (COMException e)
         {
@@ -94,11 +108,16 @@ internal static class ToastNotificationExtensions
         .AddText(isSent ? Strings.ErrorReport_SendSuccess : Strings.ErrorReport_SendFailure));
 
     /// <summary>Removes the error report notification from the screen and the notification centre.</summary>
-    internal static void RemoveErrorReportToast()
+    internal static void RemoveErrorReportToast() => RemoveToast(ErrorReportTag);
+
+    /// <summary>Stops the alarm that is on the screen, if any.</summary>
+    internal static void RemoveAlarmToast() => RemoveToast(AlarmTag);
+
+    private static void RemoveToast(string tag)
     {
         try
         {
-            ToastNotificationManagerCompat.History.Remove(ErrorReportTag);
+            ToastNotificationManagerCompat.History.Remove(tag);
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {

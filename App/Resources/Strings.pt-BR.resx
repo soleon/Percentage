@@ -711,4 +711,20 @@ Para reativá-lo, remova as políticas do sistema que restringem o início autom
     <data name="Levels_ResetDialogContent" xml:space="preserve">
     <value>Tem certeza de que deseja redefinir os níveis de bateria para os quatro originais? Os níveis que você adicionou também serão excluídos. A aparência geral e a aparência durante o carregamento também serão redefinidas.</value>
     </data>
+    <data name="Settings_ShowFullAsNumber" xml:space="preserve">
+    <value>Mostrar 100 com a bateria cheia</value>
+        <comment>Header of the toggle card on the Settings page that shows the number 100 in the tray icon at 100%.</comment>
+  </data>
+    <data name="Settings_ShowFullAsNumberDescription" xml:space="preserve">
+    <value>O ícone da bandeja mostra o número em vez de um símbolo de bateria quando a bateria está totalmente carregada</value>
+        <comment>Description below the "Show 100 when full" toggle.</comment>
+  </data>
+    <data name="Levels_Alarm" xml:space="preserve">
+    <value>Alarme</value>
+        <comment>Label of the switch that makes the notification of a battery level ring like an alarm clock.</comment>
+  </data>
+    <data name="Levels_AlarmDescription" xml:space="preserve">
+    <value>Toca e permanece na tela até você fechá-lo, ou até conectar ou desconectar o carregador</value>
+        <comment>Description below the "Alarm" switch of a battery level.</comment>
+  </data>
 </root>

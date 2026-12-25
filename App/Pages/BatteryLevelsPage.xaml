@@ -104,6 +104,18 @@
                                         AutomationProperties.Name="{Binding Rule, Mode=OneWay}"
                                         Value="{Binding Percent}" />
                             </DockPanel>
+                            <DockPanel Margin="0,12,0,0"
+                                       IsEnabled="{Binding Notifies}">
+                                <ui:ToggleSwitch DockPanel.Dock="Right"
+                                                 Margin="12,0,0,0"
+                                                 AutomationProperties.Name="{loc:Localize Levels_Alarm}"
+                                                 IsChecked="{Binding IsAlarm}" />
+                                <StackPanel>
+                                    <ui:TextBlock FontTypography="BodyStrong"
+                                                  Text="{loc:Localize Levels_Alarm}" />
+                                    <ui:TextBlock Text="{loc:Localize Levels_AlarmDescription}" />
+                                </StackPanel>
+                            </DockPanel>
                             <controls:BatteryLookEditor />
                             <ui:Button Appearance="Caution"
                                        HorizontalAlignment="Right"

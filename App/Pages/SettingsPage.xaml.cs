@@ -129,6 +129,7 @@ public partial class SettingsPage
         BatteryLevelSettings.Reset();
         Default.HideAtStartup = App.DefaultHideAtStartup;
         Default.DoubleClickActivation = App.DefaultDoubleClickActivation;
+        Default.ShowFullAsNumber = App.DefaultShowFullAsNumber;
         Default.ShutDownWithoutConfirmation = App.DefaultShutDownWithoutConfirmation;
         Default.Language = SupportedLanguages.SystemCultureName;
         Default.SendErrorReports = App.DefaultSendErrorReports;

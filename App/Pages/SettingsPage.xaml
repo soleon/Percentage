@@ -63,6 +63,19 @@
                 IsChecked="{Binding HideAtStartup, Source={x:Static properties:Settings.Default}, Mode=TwoWay}" />
         </ui:CardControl>
 
+        <!-- Show 100 instead of the full-battery symbol -->
+        <ui:CardControl Icon="{ui:SymbolIcon Battery1020}">
+            <ui:CardControl.Header>
+                <StackPanel>
+                    <ui:TextBlock FontTypography="BodyStrong"
+                                  Text="{loc:Localize Settings_ShowFullAsNumber}" />
+                    <ui:TextBlock Text="{loc:Localize Settings_ShowFullAsNumberDescription}" />
+                </StackPanel>
+            </ui:CardControl.Header>
+            <ui:ToggleSwitch
+                IsChecked="{Binding ShowFullAsNumber, Source={x:Static properties:Settings.Default}, Mode=TwoWay}" />
+        </ui:CardControl>
+
         <!-- Double click tray icon to activate main UI -->
         <ui:CardControl Icon="{ui:SymbolIcon CursorClick20}">
             <ui:CardControl.Header>

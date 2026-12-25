@@ -711,4 +711,20 @@ Um ihn wieder zu aktivieren, entfernen Sie alle Systemrichtlinien, die den autom
     <data name="Levels_ResetDialogContent" xml:space="preserve">
     <value>Möchten Sie die Akkustände wirklich auf die vier ursprünglichen zurücksetzen? Dabei werden auch die von Ihnen hinzugefügten Akkustände gelöscht. Die allgemeine Darstellung und die Darstellung beim Laden werden ebenfalls zurückgesetzt.</value>
     </data>
+    <data name="Settings_ShowFullAsNumber" xml:space="preserve">
+    <value>100 bei vollem Akku anzeigen</value>
+        <comment>Header of the toggle card on the Settings page that shows the number 100 in the tray icon at 100%.</comment>
+  </data>
+    <data name="Settings_ShowFullAsNumberDescription" xml:space="preserve">
+    <value>Das Tray-Symbol zeigt bei vollem Akku die Zahl statt eines Akkusymbols</value>
+        <comment>Description below the "Show 100 when full" toggle.</comment>
+  </data>
+    <data name="Levels_Alarm" xml:space="preserve">
+    <value>Alarm</value>
+        <comment>Label of the switch that makes the notification of a battery level ring like an alarm clock.</comment>
+  </data>
+    <data name="Levels_AlarmDescription" xml:space="preserve">
+    <value>Klingelt und bleibt auf dem Bildschirm, bis Sie ihn schließen oder das Ladegerät anschließen oder trennen</value>
+        <comment>Description below the "Alarm" switch of a battery level.</comment>
+  </data>
 </root>

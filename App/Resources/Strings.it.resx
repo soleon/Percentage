@@ -711,4 +711,20 @@ Per riattivarlo, rimuovi eventuali criteri di sistema che limitano l'avvio autom
     <data name="Levels_ResetDialogContent" xml:space="preserve">
     <value>Sei sicuro di voler ripristinare i quattro livelli di batteria originali? Verranno eliminati anche i livelli che hai aggiunto. Verranno reimpostati anche l'aspetto generale e l'aspetto durante la ricarica.</value>
     </data>
+    <data name="Settings_ShowFullAsNumber" xml:space="preserve">
+    <value>Mostra 100 a batteria carica</value>
+        <comment>Header of the toggle card on the Settings page that shows the number 100 in the tray icon at 100%.</comment>
+  </data>
+    <data name="Settings_ShowFullAsNumberDescription" xml:space="preserve">
+    <value>L'icona della barra delle applicazioni mostra il numero invece di un simbolo di batteria quando la batteria è completamente carica</value>
+        <comment>Description below the "Show 100 when full" toggle.</comment>
+  </data>
+    <data name="Levels_Alarm" xml:space="preserve">
+    <value>Allarme</value>
+        <comment>Label of the switch that makes the notification of a battery level ring like an alarm clock.</comment>
+  </data>
+    <data name="Levels_AlarmDescription" xml:space="preserve">
+    <value>Suona e resta sullo schermo finché non lo chiudi, o finché non colleghi o scolleghi il caricabatterie</value>
+        <comment>Description below the "Alarm" switch of a battery level.</comment>
+  </data>
 </root>

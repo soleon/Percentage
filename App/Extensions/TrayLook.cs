@@ -2,6 +2,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using Percentage.App.Services;
+using static Percentage.App.Properties.Settings;
 
 namespace Percentage.App.Extensions;
 
@@ -30,9 +31,14 @@ internal readonly record struct TrayLook(BatteryLook Font, Brush Foreground, Bru
             : settings.Global;
     }
 
-    /// <summary>Shows <paramref name="text" /> in this look, or the full-battery symbol for <c>null</c>.</summary>
+    /// <summary>
+    ///     Shows <paramref name="text" /> in this look. <c>null</c> is a full battery: the full-battery symbol,
+    ///     or 100 if the user prefers the number.
+    /// </summary>
     internal void ApplyTo(TextBlock textBlock, string? text)
     {
+        var isWide = text is null && Default.ShowFullAsNumber;
+        text ??= isWide ? "100" : null;
         textBlock.Text = text ?? "\uf5fc";
         textBlock.Foreground = Foreground;
         textBlock.FontSize = text is null ? 16 : Font.FontSize;
@@ -41,5 +47,15 @@ internal readonly record struct TrayLook(BatteryLook Font, Brush Foreground, Bru
             ? SymbolFont
             : new FontFamily(Font.FontFamily).OrDefault(textBlock.FontWeight);
         textBlock.TextDecorations = text is not null && Font.IsFontUnderlined ? TextDecorations.Underline : null;
+        textBlock.LayoutTransform = Transform.Identity;
+        if (!isWide)
+        {
+            return;
+        }
+
+        // Narrower instead of smaller, so that the number stays as tall as the others.
+        textBlock.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+        textBlock.LayoutTransform =
+            new ScaleTransform(Math.Min(1, NotifyIconExtensions.IconSize / textBlock.DesiredSize.Width), 1);
     }
 }

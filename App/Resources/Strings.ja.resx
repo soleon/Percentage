@@ -711,4 +711,20 @@
     <data name="Levels_ResetDialogContent" xml:space="preserve">
     <value>バッテリーレベルを元の4つにリセットしますか?追加したレベルも削除されます。共通の外観と充電中の外観もリセットされます。</value>
     </data>
+    <data name="Settings_ShowFullAsNumber" xml:space="preserve">
+    <value>満充電時に 100 を表示</value>
+        <comment>Header of the toggle card on the Settings page that shows the number 100 in the tray icon at 100%.</comment>
+  </data>
+    <data name="Settings_ShowFullAsNumberDescription" xml:space="preserve">
+    <value>バッテリーが完全に充電されると、トレイアイコンにバッテリー記号の代わりに数字を表示します</value>
+        <comment>Description below the "Show 100 when full" toggle.</comment>
+  </data>
+    <data name="Levels_Alarm" xml:space="preserve">
+    <value>アラーム</value>
+        <comment>Label of the switch that makes the notification of a battery level ring like an alarm clock.</comment>
+  </data>
+    <data name="Levels_AlarmDescription" xml:space="preserve">
+    <value>閉じるか、充電器を接続または取り外すまで、音が鳴り続けて画面に表示されます</value>
+        <comment>Description below the "Alarm" switch of a battery level.</comment>
+  </data>
 </root>

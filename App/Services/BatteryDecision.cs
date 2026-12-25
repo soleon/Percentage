@@ -10,7 +10,7 @@
 /// <param name="Level">The level that applies, or <c>null</c> for none.</param>
 /// <param name="TooltipTitle">First line of the tooltip (maybe null when the body is the only line).</param>
 /// <param name="TooltipBody">Second line of the tooltip / body of the notification.</param>
-/// <param name="TrayIconText">Text to render in the tray icon. Null for the full-battery symbol.</param>
+/// <param name="TrayIconText">Text to render in the tray icon. Null for a full battery.</param>
 internal readonly record struct BatteryDecision(
     BatterySituation Situation,
     int Percent,

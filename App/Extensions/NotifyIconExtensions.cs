@@ -14,7 +14,7 @@ namespace Percentage.App.Extensions;
 /// </summary>
 internal static partial class NotifyIconExtensions
 {
-    private const double DefaultNotifyIconSize = 16;
+    internal const double IconSize = 16;
 
     /// <summary>Rounds the background. The preview on the battery levels page uses it too.</summary>
     internal static readonly CornerRadius IconCornerRadius = new(3);
@@ -30,34 +30,27 @@ internal static partial class NotifyIconExtensions
     extension(NotifyIcon notifyIcon)
     {
         /// <summary>
-        ///     Renders <paramref name="child" /> centred in a 16x16 DPI-aware bitmap and assigns it as
+        ///     Renders <paramref name="child" /> in a 16x16 DPI-aware bitmap and assigns it as
         ///     the tray icon. Reuses a thread-static <see cref="Border" /> to avoid per-refresh allocation.
         /// </summary>
         /// <param name="child">Element to render (typically a tray <see cref="TextBlock" />).</param>
         /// <param name="background">Optional background brush; null leaves the tray-region transparent.</param>
         internal void SetIcon(FrameworkElement child, Brush? background)
         {
-            // Measure the child first so we can centre it within the 16x16 tray region.
-            child.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
-            child.Margin = new Thickness(
-                (DefaultNotifyIconSize - child.DesiredSize.Width) / 2,
-                (DefaultNotifyIconSize - child.DesiredSize.Height) / 2,
-                0, 0);
-
             // Reuse a [ThreadStatic] container per refresh. Owning the Border avoids one allocation
             // per refresh tick. Detach the previous child so a new caller can attach without
             // throwing "child already has a parent".
             var container = _container ??= new Border
             {
-                Width = DefaultNotifyIconSize,
-                Height = DefaultNotifyIconSize,
+                Width = IconSize,
+                Height = IconSize,
                 CornerRadius = IconCornerRadius
             };
             container.Child = null;
             container.Background = background;
             container.Child = child;
-            container.Measure(new Size(DefaultNotifyIconSize, DefaultNotifyIconSize));
-            container.Arrange(new Rect(0, 0, DefaultNotifyIconSize, DefaultNotifyIconSize));
+            container.Measure(new Size(IconSize, IconSize));
+            container.Arrange(new Rect(0, 0, IconSize, IconSize));
 
             // An element outside any window only knows the scale from sign-in, but the taskbar's scale
             // can change while the app runs. The result is 0 while Explorer is not running.
@@ -75,8 +68,8 @@ internal static partial class NotifyIconExtensions
             // pausing the tray refresh path.
             RenderTargetBitmap renderTargetBitmap =
                 new(
-                    (int)Math.Round(DefaultNotifyIconSize * dpiScale.DpiScaleX, MidpointRounding.AwayFromZero),
-                    (int)Math.Round(DefaultNotifyIconSize * dpiScale.DpiScaleY, MidpointRounding.AwayFromZero),
+                    (int)Math.Round(IconSize * dpiScale.DpiScaleX, MidpointRounding.AwayFromZero),
+                    (int)Math.Round(IconSize * dpiScale.DpiScaleY, MidpointRounding.AwayFromZero),
                     dpiScale.PixelsPerInchX,
                     dpiScale.PixelsPerInchY,
                     PixelFormats.Default);

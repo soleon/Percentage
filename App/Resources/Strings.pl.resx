@@ -711,4 +711,20 @@ Aby je ponownie włączyć, usuń zasady systemu ograniczające automatyczne uru
     <data name="Levels_ResetDialogContent" xml:space="preserve">
     <value>Czy na pewno chcesz przywrócić cztery oryginalne poziomy baterii? Spowoduje to też usunięcie dodanych przez Ciebie poziomów. Zresetowane zostaną też wygląd ogólny i wygląd podczas ładowania.</value>
     </data>
+    <data name="Settings_ShowFullAsNumber" xml:space="preserve">
+    <value>Pokazuj 100 przy pełnej baterii</value>
+        <comment>Header of the toggle card on the Settings page that shows the number 100 in the tray icon at 100%.</comment>
+  </data>
+    <data name="Settings_ShowFullAsNumberDescription" xml:space="preserve">
+    <value>Ikona w zasobniku pokazuje liczbę zamiast symbolu baterii, gdy bateria jest w pełni naładowana</value>
+        <comment>Description below the "Show 100 when full" toggle.</comment>
+  </data>
+    <data name="Levels_Alarm" xml:space="preserve">
+    <value>Alarm</value>
+        <comment>Label of the switch that makes the notification of a battery level ring like an alarm clock.</comment>
+  </data>
+    <data name="Levels_AlarmDescription" xml:space="preserve">
+    <value>Dzwoni i pozostaje na ekranie, dopóki go nie zamkniesz albo nie podłączysz lub nie odłączysz ładowarki</value>
+        <comment>Description below the "Alarm" switch of a battery level.</comment>
+  </data>
 </root>

@@ -32,7 +32,7 @@ Microsoft certification process.
 On the "Battery levels" page you can change or delete the levels critical, low, high and full, and add your own:
 
 - Each level has a name, a percentage and a direction: when the battery drops to it, or when it charges to it.
-- Each level can show a notification, once each time the battery reaches it.
+- Each level can show a notification, once each time the battery reaches it. As an alarm, the notification rings and stays on the screen until you close it, or until you plug in or unplug the charger.
 - The tray icon uses the font, colour and background of the global look, or of the level if it has its own. The global look can change while the battery is charging.
 - "Reset levels" brings back the four original levels and the original look.
 

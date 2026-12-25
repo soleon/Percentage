@@ -711,4 +711,20 @@
     <data name="Levels_ResetDialogContent" xml:space="preserve">
     <value>确定要将电池电量级别重置为最初的四个吗？这也会删除您添加的级别。全局外观和充电时的外观也会重置。</value>
     </data>
+    <data name="Settings_ShowFullAsNumber" xml:space="preserve">
+    <value>充满时显示 100</value>
+        <comment>Header of the toggle card on the Settings page that shows the number 100 in the tray icon at 100%.</comment>
+  </data>
+    <data name="Settings_ShowFullAsNumberDescription" xml:space="preserve">
+    <value>电池充满时，托盘图标显示数字而不是电池符号</value>
+        <comment>Description below the "Show 100 when full" toggle.</comment>
+  </data>
+    <data name="Levels_Alarm" xml:space="preserve">
+    <value>警报</value>
+        <comment>Label of the switch that makes the notification of a battery level ring like an alarm clock.</comment>
+  </data>
+    <data name="Levels_AlarmDescription" xml:space="preserve">
+    <value>持续响铃并停留在屏幕上，直到您关闭它，或者接通或拔下充电器</value>
+        <comment>Description below the "Alarm" switch of a battery level.</comment>
+  </data>
 </root>

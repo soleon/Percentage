@@ -36,11 +36,16 @@ public partial class NotifyIconWindow
     private readonly HwndSource _taskbarListener =
         new(new HwndSourceParameters("Percentage taskbar listener") { WindowStyle = 0 });
 
-    private readonly TextBlock _trayTextBlock = new();
+    private readonly TextBlock _trayTextBlock = new()
+    {
+        HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center
+    };
 
     // Loaded can fire more than once if the window's content is re-rooted; the actual
     // Rx Subscribe below must run only once per process.
     private bool _initialised;
+
+    private bool? _isPlugged;
 
     public NotifyIconWindow()
     {
@@ -107,7 +112,12 @@ public partial class NotifyIconWindow
     private void OnDetailsMenuItemClick(object sender, RoutedEventArgs e) =>
         Application.Current.ActivateMainWindow().NavigateToPage<DetailsPage>();
 
-    private void OnExitMenuItemClick(object sender, RoutedEventArgs e) => Application.Current.Shutdown();
+    private void OnExitMenuItemClick(object sender, RoutedEventArgs e)
+    {
+        // Windows would let it ring on without the app.
+        ToastNotificationExtensions.RemoveAlarmToast();
+        Application.Current.Shutdown();
+    }
 
     private void OnLoaded(object sender, RoutedEventArgs args)
     {
@@ -256,7 +266,15 @@ public partial class NotifyIconWindow
             App.SetAppError(e);
         }
 
-        if (_notificationGate.ShouldNotify(decision, readings.LineStatus == PowerLineStatus.Online, settings.Levels))
+        var isPlugged = readings.LineStatus == PowerLineStatus.Online;
+        if (_isPlugged != isPlugged)
+        {
+            // Plugging in or unplugging is what an alarm asks for.
+            _isPlugged = isPlugged;
+            ToastNotificationExtensions.RemoveAlarmToast();
+        }
+
+        if (_notificationGate.ShouldNotify(decision, isPlugged, settings.Levels))
         {
             ToastNotificationExtensions.ShowToastNotification(decision.Level!, decision.TooltipTitle,
                 decision.TooltipBody);
