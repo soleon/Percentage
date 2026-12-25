@@ -78,6 +78,33 @@ namespace Percentage.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Your feedback goes to the developer without your name or contact details, so you will not get a reply..
+        /// </summary>
+        public static string About_FeedbackDescription {
+            get {
+                return ResourceManager.GetString("About_FeedbackDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your feedback could not be sent. Check your internet connection or try again later..
+        /// </summary>
+        public static string About_FeedbackFailure {
+            get {
+                return ResourceManager.GetString("About_FeedbackFailure", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Include these app and Windows details:.
+        /// </summary>
+        public static string About_IncludeDetails {
+            get {
+                return ResourceManager.GetString("About_IncludeDetails", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to GitHub.
         /// </summary>
         public static string About_LinkGitHub {
@@ -105,11 +132,11 @@ namespace Percentage.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Report an issue.
+        ///   Looks up a localized string similar to Send feedback.
         /// </summary>
-        public static string About_ReportIssue {
+        public static string About_SendFeedback {
             get {
-                return ResourceManager.GetString("About_ReportIssue", resourceCulture);
+                return ResourceManager.GetString("About_SendFeedback", resourceCulture);
             }
         }
         

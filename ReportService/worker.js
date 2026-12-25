@@ -1,4 +1,4 @@
-// Turns error reports from the app into issues in a private GitHub repository. Setup: README.md.
+// Turns error reports and feedback from the app into issues in a private GitHub repository. Setup: README.md.
 // Everything in a request comes from strangers, so only fields that match these patterns get through.
 const FIELDS = {
     version: /^\d{1,5}(\.\d{1,5}){1,3}(\+[0-9a-f]{7,40})?$/,
@@ -9,7 +9,8 @@ const FIELDS = {
     language: /^[\w-]{1,20}$/
 };
 const MAX_ERROR_LENGTH = 60_000; // A GitHub issue holds 65,536 characters.
-// shortcut: one stranger can use up the day's new errors; count per sender if that happens.
+const MAX_FEEDBACK_LENGTH = 5_000; // The text box in the app has the same limit.
+// shortcut: one stranger can use up the day's new issues; count per sender if that happens.
 const MAX_NEW_PER_DAY = 100;
 
 export default {
@@ -20,21 +21,26 @@ export default {
         if (!(await env.RATE_LIMITER.limit({ key: sender })).success) return status(429);
 
         const report = await request.json().catch(() => null);
-        const error = report?.error;
-        if (typeof error !== 'string' || error.length > MAX_ERROR_LENGTH ||
-            !Object.entries(FIELDS).every(([name, pattern]) =>
-                typeof report[name] === 'string' && pattern.test(report[name]))) return status(400);
+        const isFeedback = report?.feedback !== undefined;
+        const text = isFeedback ? report.feedback : report?.error;
+        if (typeof text !== 'string' ||
+            text.length > (isFeedback ? MAX_FEEDBACK_LENGTH : MAX_ERROR_LENGTH)) return status(400);
 
-        const signature = getSignature(error);
+        // The user chooses whether the details go with the feedback.
+        const details = isFeedback ? report.details : report;
+        if (details !== null && !Object.entries(FIELDS).every(([name, pattern]) =>
+            typeof details?.[name] === 'string' && pattern.test(details[name]))) return status(400);
+
+        const signature = isFeedback ? getFeedbackSignature(text) : getSignature(text);
         if (!signature) return status(400);
 
-        return status(await file(report, signature, env));
+        return status(await file(text, details, signature, env));
     }
 };
 
-async function file(report, { title, key }, env) {
+async function file(text, details, { title, key }, env) {
     const fingerprint = await hash(key);
-    const version = report.version.split('+')[0];
+    const version = details?.version.split('+')[0] ?? '';
     const [, { results: [{ known, today }] }] = await env.DB.batch([
         env.DB.prepare(`CREATE TABLE IF NOT EXISTS reports (fingerprint TEXT, version TEXT, count INTEGER,
             issue INTEGER, created TEXT, PRIMARY KEY (fingerprint, version))`),
@@ -51,7 +57,7 @@ async function file(report, { title, key }, env) {
     if (count & (count - 1)) return 202;
 
     // shortcut: two first reports at the same moment open two issues; close one by hand.
-    const body = format(report, count);
+    const body = format(text, details, count);
     const response = issue
         ? await github(env, `issues/${issue}/comments`, { body })
         : await github(env, 'issues', { title, body });
@@ -88,10 +94,19 @@ function getSignature(error) {
     };
 }
 
-function format(report, count) {
-    const details = Object.keys(FIELDS).map(name => `- ${name}: ${report[name]}`).join('\n');
-    // Without its own backticks, the error cannot end the code block and add links or mentions.
-    return `Report ${count} from this version\n\n${details}\n\n\`\`\`\n${report.error.replaceAll('`', "'")}\n\`\`\``;
+// The same text again, for example because the answer to the app got lost, goes to the same issue.
+function getFeedbackSignature(feedback) {
+    const text = feedback.trim();
+    // By character, because half an emoji is not valid text.
+    return text && { title: `Feedback: ${[...text.split(/[\r\n]/)[0]].slice(0, 100).join('')}`, key: `feedback\n${text}` };
+}
+
+function format(text, details, count) {
+    const heading = details
+        ? `Report ${count} from this version\n\n${Object.keys(FIELDS).map(name => `- ${name}: ${details[name]}`).join('\n')}`
+        : `Report ${count} without details`;
+    // Without its own backticks, the text cannot end the code block and add links or mentions.
+    return `${heading}\n\n\`\`\`\n${text.replaceAll('`', "'")}\n\`\`\``;
 }
 
 const github = (env, path, content) => fetch(`https://api.github.com/repos/${env.REPOSITORY}/${path}`, {

@@ -4,6 +4,7 @@
 2. Get Windows notification when your battery is critical, low, high, and full, or at [battery levels](#battery-levels) that you add yourself.
 3. See more battery details such as charge rate, designed capacity and battery health in the main app window.
 4. Send an [error report](#error-reports) to the developer from the app when something goes wrong. Nothing is sent without your permission.
+5. Send feedback to the developer from the "About" page.
 
 **Note**: the native battery percentage icon is also available in Windows 11 Build 26200.7019 or Build 26100.7019. See
 more details

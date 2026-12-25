@@ -13,9 +13,9 @@ using static Percentage.App.Properties.Settings;
 namespace Percentage.App.Services;
 
 /// <summary>
-///     Sends error reports to the service in the <c>ReportService</c> folder, which files them as GitHub issues.
-///     Nothing is sent unless the user agrees, for one report, for all unsent reports or in the settings. Until
-///     then, reports wait in <see cref="Store" />.
+///     Sends error reports and feedback to the service in the <c>ReportService</c> folder, which files them as
+///     GitHub issues. No report is sent unless the user agrees, for one report, for all unsent reports or in the
+///     settings. Until then, reports wait in <see cref="Store" />.
 /// </summary>
 internal static partial class ErrorReporter
 {
@@ -149,16 +149,9 @@ internal static partial class ErrorReporter
         // .NET saves the settings through a file with a random name. Without that name, the same error has
         // the same text every time.
         text = RandomFileName().Replace(text, @"\*.$1");
-        return new ErrorReport(
-            // Includes the commit, so the line numbers can be matched to the source.
-            Assembly.GetExecutingAssembly()
-                .GetCustomAttribute<AssemblyInformationalVersionAttribute>()!.InformationalVersion,
-            PackageExtensions.IsPackaged ? "store" : "portable",
-            RuntimeInformation.RuntimeIdentifier,
-            RuntimeInformation.OSDescription,
-            RuntimeInformation.FrameworkDescription,
-            CultureInfo.CurrentUICulture.Name,
-            text.Length > MaxErrorLength ? text[..MaxErrorLength] : text);
+        var details = AppDetails.Current;
+        return new ErrorReport(details.Version, details.Flavour, details.Arch, details.Os, details.Runtime,
+            details.Language, text.Length > MaxErrorLength ? text[..MaxErrorLength] : text);
     }
 
     internal static string RemoveUserName(string text, string profileFolder)
@@ -236,14 +229,20 @@ internal static partial class ErrorReporter
         return isSent;
     }
 
-    // Returns false when the service refused the report, and null when it could not be reached.
-    private static async Task<bool?> PostAsync(ErrorReport report)
+    /// <summary>Sends what the user wrote and returns whether the service accepted it.</summary>
+    // Not on the calling thread: finding the proxy server can block for seconds.
+    internal static Task<bool> SendFeedbackAsync(string text, bool includesDetails) => Task.Run(async () =>
+        // The service knows these names.
+        await PostAsync(new { feedback = text, details = includesDetails ? AppDetails.Current : null }) == true);
+
+    // Returns false when the service refused the content, and null when it could not be reached.
+    private static async Task<bool?> PostAsync(object content)
     {
         try
         {
             using var client = new HttpClient();
             client.Timeout = TimeSpan.FromSeconds(10);
-            using var response = await client.PostAsJsonAsync(ServiceUri, report);
+            using var response = await client.PostAsJsonAsync(ServiceUri, content);
             return response.IsSuccessStatusCode;
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
@@ -259,7 +258,27 @@ internal static partial class ErrorReporter
     private static partial Regex RandomFileName();
 }
 
-/// <summary>Everything that is sent. The user reviews the text of <see cref="ToString" />, so it must show every value.</summary>
+/// <summary>
+///     What is sent about the app and Windows. The user reviews the text of <see cref="ToString" />, so it must
+///     show every value.
+/// </summary>
+internal record AppDetails(string Version, string Flavour, string Arch, string Os, string Runtime, string Language)
+{
+    internal static AppDetails Current => new(
+        // Includes the commit, so the line numbers can be matched to the source.
+        Assembly.GetExecutingAssembly()
+            .GetCustomAttribute<AssemblyInformationalVersionAttribute>()!.InformationalVersion,
+        PackageExtensions.IsPackaged ? "store" : "portable",
+        RuntimeInformation.RuntimeIdentifier,
+        RuntimeInformation.OSDescription,
+        RuntimeInformation.FrameworkDescription,
+        CultureInfo.CurrentUICulture.Name);
+
+    public override string ToString() =>
+        $"App: {Version} ({Flavour}, {Arch})\r\nWindows: {Os}\r\nRuntime: {Runtime}\r\nLanguage: {Language}";
+}
+
+/// <summary>Everything that is sent about an error. Like the details, the text must show every value.</summary>
 internal sealed record ErrorReport(
     string Version,
     string Flavour,
@@ -267,8 +286,7 @@ internal sealed record ErrorReport(
     string Os,
     string Runtime,
     string Language,
-    string Error)
+    string Error) : AppDetails(Version, Flavour, Arch, Os, Runtime, Language)
 {
-    public override string ToString() =>
-        $"App: {Version} ({Flavour}, {Arch})\r\nWindows: {Os}\r\nRuntime: {Runtime}\r\nLanguage: {Language}\r\n\r\n{Error}";
+    public override string ToString() => $"{base.ToString()}\r\n\r\n{Error}";
 }

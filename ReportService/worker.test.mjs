@@ -53,6 +53,11 @@ const send = async (changes, method = 'POST') => (await worker.fetch(new Request
     body: method === 'POST' ? JSON.stringify({ ...REPORT, ...changes }) : undefined
 }), env)).status;
 
+const sendFeedback = async (feedback, details) => (await worker.fetch(new Request('https://service.test/', {
+    method: 'POST',
+    body: JSON.stringify({ feedback, details })
+}), env)).status;
+
 test('files the first report as an issue with all details', async () => {
     assert.equal(await send(), 202);
     assert.equal(calls.length, 1);
@@ -109,6 +114,36 @@ test('rejects anything that is not a report', async () => {
     }
     const invalid = new Request('https://service.test/', { method: 'POST', body: 'null' });
     assert.equal((await worker.fetch(invalid, env)).status, 400);
+    assert.equal(calls.length, 0);
+});
+
+test('files feedback with and without details', async () => {
+    const { error, ...details } = REPORT;
+    assert.equal(await sendFeedback('\r\nPlease add a dark icon \u{1F600}\r\nThanks', details), 202);
+    assert.equal(calls[0].path, '/repos/owner/repo/issues');
+    assert.equal(calls[0].title, 'Feedback: Please add a dark icon \u{1F600}');
+    for (const value of ['Thanks', ...Object.values(details)]) assert.ok(calls[0].body.includes(value));
+
+    assert.equal(await sendFeedback(`${'\u{1F600}'.repeat(200)} \`\`\` @someone`, null), 202);
+    assert.equal(calls[1].title, `Feedback: ${'\u{1F600}'.repeat(100)}`);
+    assert.equal(calls[1].body.split('```').length, 3);
+    assert.match(calls[1].body, /^Report 1 without details\n\n```\n/);
+});
+
+test('adds the same feedback again as a comment', async () => {
+    for (let i = 0; i < 2; i++) assert.equal(await sendFeedback('Nice app', null), 202);
+    assert.deepEqual(calls.map(call => call.path),
+        ['/repos/owner/repo/issues', '/repos/owner/repo/issues/41/comments']);
+});
+
+test('rejects anything that is not feedback', async () => {
+    const { error, ...details } = REPORT;
+    for (const [feedback, extra] of [
+        ['', null], [' \r\n', null], [5, null], [null, null], ['x'.repeat(5_001), null],
+        ['Nice app', undefined], ['Nice app', 'win-x64'], ['Nice app', {}], ['Nice app', { ...details, os: '@someone' }]
+    ]) {
+        assert.equal(await sendFeedback(feedback, extra), 400, JSON.stringify([feedback, extra]).slice(0, 80));
+    }
     assert.equal(calls.length, 0);
 });
 

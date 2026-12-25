@@ -1,13 +1,14 @@
 # Error report service
 
-A [Cloudflare Worker](https://developers.cloudflare.com/workers/) that receives error reports from the app and files them
-as issues in the private repository `soleon/Percentage-reports`. The app cannot do this itself, because a GitHub token
-inside a public app can be read by anyone.
+A [Cloudflare Worker](https://developers.cloudflare.com/workers/) that receives error reports and feedback from the app
+and files them as issues in the private repository `soleon/Percentage-reports`. The app cannot do this itself, because a
+GitHub token inside a public app can be read by anyone.
 
 * Reports of the same error go to one issue. Errors are the same when their exception types and first five code locations
   match.
+* Feedback becomes an issue with a title that starts with "Feedback:". The same text again goes to the same issue.
 * Reports 1, 2, 4, 8, ... of each app version reach GitHub, the first as the issue and the rest as comments.
-* Limits: 10 reports a minute from one address, and 100 new errors a day.
+* Limits: 10 reports a minute from one address, and 100 new issues a day.
 * The sender's address is only used for the first limit and is not stored.
 * Close issues instead of deleting them. The service keeps commenting on the same issue, also when it is closed.
 

@@ -3,6 +3,7 @@
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
       xmlns:controls="clr-namespace:Percentage.App.Controls"
+      xmlns:pages="clr-namespace:Percentage.App.Pages"
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
       xmlns:loc="clr-namespace:Percentage.App.Localization"
@@ -23,11 +24,39 @@
             <controls:ApplicationInformation x:Name="ApplicationInformation"
                                              x:FieldModifier="private" />
         </ui:CardExpander>
-        <ui:CardControl Icon="{ui:SymbolIcon Mail20}"
-                        Header="{loc:Localize About_ReportIssue}">
-            <ui:HyperlinkButton Content="{loc:Localize About_LinkGitHub}"
-                                Click="OnFeedbackButtonClick" />
-        </ui:CardControl>
+        <ui:CardExpander Icon="{ui:SymbolIcon Mail20}"
+                         Header="{loc:Localize About_SendFeedback}">
+            <StackPanel x:Name="FeedbackPanel"
+                        x:FieldModifier="private">
+                <ui:TextBlock Text="{loc:Localize About_FeedbackDescription}" />
+                <TextBox AcceptsReturn="True"
+                         TextWrapping="Wrap"
+                         VerticalContentAlignment="Top"
+                         VerticalScrollBarVisibility="Auto"
+                         MaxLength="5000"
+                         MinHeight="100"
+                         MaxHeight="300"
+                         Margin="0,12"
+                         AutomationProperties.Name="{loc:Localize About_SendFeedback}"
+                         TextChanged="OnFeedbackTextChanged"
+                         x:Name="FeedbackTextBox"
+                         x:FieldModifier="private" />
+                <CheckBox Content="{loc:Localize About_IncludeDetails}"
+                          IsChecked="{Binding Path=(pages:AboutPage.IncludesDetails)}"
+                          Padding="0,5" />
+                <ui:TextBlock Margin="28,0,0,0"
+                              x:Name="DetailsTextBlock"
+                              x:FieldModifier="private" />
+                <ui:Button Appearance="Primary"
+                           Icon="{ui:SymbolIcon Send20}"
+                           Content="{loc:Localize About_SendFeedback}"
+                           IsEnabled="False"
+                           Margin="0,12,0,0"
+                           Click="OnSendFeedbackButtonClick"
+                           x:Name="SendFeedbackButton"
+                           x:FieldModifier="private" />
+            </StackPanel>
+        </ui:CardExpander>
         <ui:CardControl Icon="{ui:SymbolIcon StarHalf20}"
                         Header="{loc:Localize About_RateApp}">
             <ui:HyperlinkButton Click="OnRatingButtonClick">

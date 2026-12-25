@@ -319,9 +319,21 @@ Veuillez fermer des applications ou des services en arrière-plan pour libérer 
     <value>Copié dans le presse-papiers</value>
         <comment>Snackbar title shown when copy-to-clipboard succeeds.</comment>
   </data>
-    <data name="About_ReportIssue" xml:space="preserve">
-    <value>Signaler un problème</value>
-        <comment>Header of the "Report an issue" card on the About page.</comment>
+    <data name="About_SendFeedback" xml:space="preserve">
+    <value>Envoyer des commentaires</value>
+        <comment>Header and button of the feedback card on the About page, and title of its snackbar.</comment>
+  </data>
+    <data name="About_FeedbackDescription" xml:space="preserve">
+    <value>Vos commentaires sont envoyés au développeur sans votre nom ni vos coordonnées, vous ne recevrez donc pas de réponse.</value>
+        <comment>Text in the feedback card on the About page, above the text box.</comment>
+  </data>
+    <data name="About_IncludeDetails" xml:space="preserve">
+    <value>Inclure ces informations sur l'application et Windows :</value>
+        <comment>Checkbox in the feedback card on the About page. The details that are sent are shown below it.</comment>
+  </data>
+    <data name="About_FeedbackFailure" xml:space="preserve">
+    <value>Vos commentaires n'ont pas pu être envoyés. Vérifiez votre connexion Internet ou réessayez plus tard.</value>
+        <comment>Snackbar message when the feedback could not be sent. See ErrorReport_SendFailure.</comment>
   </data>
     <data name="About_LinkGitHub" xml:space="preserve">
     <value>GitHub</value>

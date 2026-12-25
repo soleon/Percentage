@@ -26,6 +26,20 @@ public sealed class ErrorReportStoreTests : IDisposable
         Assert.Equal(saved.Report, loaded.Report);
     }
 
+    // The service accepts the same names, in camel case.
+    [Fact]
+    public void Load_reads_the_file_of_an_older_version()
+    {
+        Directory.CreateDirectory(_folder);
+        File.WriteAllText(Path.Combine(_folder, "saved.json"), """
+            {"Version":"2.3.0","Flavour":"store","Arch":"win-x64","Os":"Microsoft Windows 10.0.26100",
+            "Runtime":".NET 10.0.1","Language":"de","Error":"failure"}
+            """);
+
+        Assert.Equal(new ErrorReport("2.3.0", "store", "win-x64", "Microsoft Windows 10.0.26100", ".NET 10.0.1", "de",
+            "failure"), Assert.Single(LoadStore().Reports).Report);
+    }
+
     [Fact]
     public void Remove_deletes_the_saved_report()
     {

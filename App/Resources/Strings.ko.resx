@@ -319,9 +319,21 @@
     <value>클립보드에 복사됨</value>
         <comment>Snackbar title shown when copy-to-clipboard succeeds.</comment>
   </data>
-    <data name="About_ReportIssue" xml:space="preserve">
-    <value>문제 신고</value>
-        <comment>Header of the "Report an issue" card on the About page.</comment>
+    <data name="About_SendFeedback" xml:space="preserve">
+    <value>피드백 보내기</value>
+        <comment>Header and button of the feedback card on the About page, and title of its snackbar.</comment>
+  </data>
+    <data name="About_FeedbackDescription" xml:space="preserve">
+    <value>피드백은 이름이나 연락처 없이 개발자에게 전송되므로 답변을 받을 수 없습니다.</value>
+        <comment>Text in the feedback card on the About page, above the text box.</comment>
+  </data>
+    <data name="About_IncludeDetails" xml:space="preserve">
+    <value>다음 앱 및 Windows 정보 포함:</value>
+        <comment>Checkbox in the feedback card on the About page. The details that are sent are shown below it.</comment>
+  </data>
+    <data name="About_FeedbackFailure" xml:space="preserve">
+    <value>피드백을 보낼 수 없습니다. 인터넷 연결을 확인하거나 나중에 다시 시도하세요.</value>
+        <comment>Snackbar message when the feedback could not be sent. See ErrorReport_SendFailure.</comment>
   </data>
     <data name="About_LinkGitHub" xml:space="preserve">
     <value>GitHub</value>

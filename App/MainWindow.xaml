@@ -43,7 +43,10 @@
                 <ui:NavigationViewItem Content="{loc:Localize Nav_Settings}"
                                        TargetPageType="pages:SettingsPage"
                                        Icon="{ui:SymbolIcon Settings20}" />
+                <!-- Cached, so that the feedback form stays locked while it is sent, also when the user leaves the
+                     page and comes back. -->
                 <ui:NavigationViewItem Content="{loc:Localize Nav_About}"
+                                       NavigationCacheMode="Enabled"
                                        TargetPageType="pages:AboutPage"
                                        Icon="{ui:SymbolIcon Info20}" />
             </ui:NavigationView.FooterMenuItems>

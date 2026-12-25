@@ -319,9 +319,21 @@ Please consider closing some running applications or background services to free
     <value>Copied to clipboard</value>
         <comment>Snackbar title shown when copy-to-clipboard succeeds.</comment>
   </data>
-    <data name="About_ReportIssue" xml:space="preserve">
-    <value>Report an issue</value>
-        <comment>Header of the "Report an issue" card on the About page.</comment>
+    <data name="About_SendFeedback" xml:space="preserve">
+    <value>Send feedback</value>
+        <comment>Header and button of the feedback card on the About page, and title of its snackbar.</comment>
+  </data>
+    <data name="About_FeedbackDescription" xml:space="preserve">
+    <value>Your feedback goes to the developer without your name or contact details, so you will not get a reply.</value>
+        <comment>Text in the feedback card on the About page, above the text box.</comment>
+  </data>
+    <data name="About_IncludeDetails" xml:space="preserve">
+    <value>Include these app and Windows details:</value>
+        <comment>Checkbox in the feedback card on the About page. The details that are sent are shown below it.</comment>
+  </data>
+    <data name="About_FeedbackFailure" xml:space="preserve">
+    <value>Your feedback could not be sent. Check your internet connection or try again later.</value>
+        <comment>Snackbar message when the feedback could not be sent. See ErrorReport_SendFailure.</comment>
   </data>
     <data name="About_LinkGitHub" xml:space="preserve">
     <value>GitHub</value>

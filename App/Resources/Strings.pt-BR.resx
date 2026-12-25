@@ -319,9 +319,21 @@ Considere fechar alguns aplicativos ou serviços em segundo plano para liberar m
     <value>Copiado para a área de transferência</value>
         <comment>Snackbar title shown when copy-to-clipboard succeeds.</comment>
   </data>
-    <data name="About_ReportIssue" xml:space="preserve">
-    <value>Relatar um problema</value>
-        <comment>Header of the "Report an issue" card on the About page.</comment>
+    <data name="About_SendFeedback" xml:space="preserve">
+    <value>Enviar comentários</value>
+        <comment>Header and button of the feedback card on the About page, and title of its snackbar.</comment>
+  </data>
+    <data name="About_FeedbackDescription" xml:space="preserve">
+    <value>Seus comentários são enviados ao desenvolvedor sem seu nome nem seus dados de contato, por isso você não receberá uma resposta.</value>
+        <comment>Text in the feedback card on the About page, above the text box.</comment>
+  </data>
+    <data name="About_IncludeDetails" xml:space="preserve">
+    <value>Incluir estes detalhes do aplicativo e do Windows:</value>
+        <comment>Checkbox in the feedback card on the About page. The details that are sent are shown below it.</comment>
+  </data>
+    <data name="About_FeedbackFailure" xml:space="preserve">
+    <value>Não foi possível enviar seus comentários. Verifique sua conexão com a Internet ou tente novamente mais tarde.</value>
+        <comment>Snackbar message when the feedback could not be sent. See ErrorReport_SendFailure.</comment>
   </data>
     <data name="About_LinkGitHub" xml:space="preserve">
     <value>GitHub</value>
