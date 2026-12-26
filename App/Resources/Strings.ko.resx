@@ -500,7 +500,7 @@
         <comment>Header of the double-click activation toggle card on the Settings page.</comment>
   </data>
     <data name="Settings_DoubleClickActivationDescription" xml:space="preserve">
-    <value>트레이 아이콘을 두 번 클릭하여 배터리 세부 정보를 표시합니다</value>
+    <value>트레이 아이콘 또는 플로팅 창을 두 번 클릭하여 배터리 세부 정보를 표시합니다</value>
         <comment>Description below the double-click activation toggle.</comment>
   </data>
     <data name="Settings_ShutDownWithoutConfirmation" xml:space="preserve">
@@ -726,6 +726,26 @@
     <data name="Settings_ShowPercentSignDescription" xml:space="preserve">
     <value>트레이 아이콘에 87 대신 87%를 표시합니다. 숫자 폭이 좁아집니다</value>
         <comment>Description of the toggle card on the Settings page that adds a percent sign to the number in the tray icon.</comment>
+  </data>
+    <data name="Settings_BatteryDisplay" xml:space="preserve">
+    <value>배터리 잔량 표시 위치</value>
+        <comment>Header of the card on the Settings page that chooses between the tray icon, the floating window, or both.</comment>
+  </data>
+    <data name="Settings_BatteryDisplayDescription" xml:space="preserve">
+    <value>플로팅 창은 다른 창 위에 표시됩니다. 끌어서 이동하고, 창 위에서 마우스 휠을 돌려 크기를 조정합니다</value>
+        <comment>Description of the card that chooses between the tray icon, the floating window, or both.</comment>
+  </data>
+    <data name="Settings_BatteryDisplayTrayIcon" xml:space="preserve">
+    <value>트레이 아이콘</value>
+        <comment>Choice: show the battery percentage only in the tray icon.</comment>
+  </data>
+    <data name="Settings_BatteryDisplayFloatingWindow" xml:space="preserve">
+    <value>플로팅 창</value>
+        <comment>Choice: show the battery percentage only in a small window on top of other windows.</comment>
+  </data>
+    <data name="Settings_BatteryDisplayBoth" xml:space="preserve">
+    <value>둘 다</value>
+        <comment>Choice: show the battery percentage in the tray icon and in the floating window.</comment>
   </data>
     <data name="Levels_Alarm" xml:space="preserve">
     <value>알람</value>

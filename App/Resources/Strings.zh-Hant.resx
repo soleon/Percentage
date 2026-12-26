@@ -500,7 +500,7 @@
         <comment>Header of the double-click activation toggle card on the Settings page.</comment>
   </data>
     <data name="Settings_DoubleClickActivationDescription" xml:space="preserve">
-    <value>按兩下系統匣圖示以顯示電池詳細資料</value>
+    <value>按兩下系統匣圖示或浮動視窗以顯示電池詳細資料</value>
         <comment>Description below the double-click activation toggle.</comment>
   </data>
     <data name="Settings_ShutDownWithoutConfirmation" xml:space="preserve">
@@ -726,6 +726,26 @@
     <data name="Settings_ShowPercentSignDescription" xml:space="preserve">
     <value>系統匣圖示顯示 87% 而不是 87，數字會變窄</value>
         <comment>Description of the toggle card on the Settings page that adds a percent sign to the number in the tray icon.</comment>
+  </data>
+    <data name="Settings_BatteryDisplay" xml:space="preserve">
+    <value>電池百分比顯示位置</value>
+        <comment>Header of the card on the Settings page that chooses between the tray icon, the floating window, or both.</comment>
+  </data>
+    <data name="Settings_BatteryDisplayDescription" xml:space="preserve">
+    <value>浮動視窗會保持在其他視窗上方。拖曳可移動，在其上滾動滑鼠滾輪可調整大小</value>
+        <comment>Description of the card that chooses between the tray icon, the floating window, or both.</comment>
+  </data>
+    <data name="Settings_BatteryDisplayTrayIcon" xml:space="preserve">
+    <value>系統匣圖示</value>
+        <comment>Choice: show the battery percentage only in the tray icon.</comment>
+  </data>
+    <data name="Settings_BatteryDisplayFloatingWindow" xml:space="preserve">
+    <value>浮動視窗</value>
+        <comment>Choice: show the battery percentage only in a small window on top of other windows.</comment>
+  </data>
+    <data name="Settings_BatteryDisplayBoth" xml:space="preserve">
+    <value>兩者</value>
+        <comment>Choice: show the battery percentage in the tray icon and in the floating window.</comment>
   </data>
     <data name="Levels_Alarm" xml:space="preserve">
     <value>警報</value>

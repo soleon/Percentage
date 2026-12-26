@@ -113,12 +113,17 @@ public partial class SafeNotifyIcon : NotifyIcon
     ///     busy to accept it. Windows ignores this when the icon is present. WPF-UI's own
     ///     <see cref="NotifyIcon.Register" /> would leave an icon handle and a hidden window behind each time.
     /// </summary>
-    public void EnsureInTaskbar()
-    {
-        const int nimAdd = 0;
+    public void EnsureInTaskbar() => SendToTaskbar(0);
+
+    /// <summary>
+    ///     Removes the icon until the next <see cref="EnsureInTaskbar" />. Windows ignores this when it is missing.
+    /// </summary>
+    public void RemoveFromTaskbar() => SendToTaskbar(2);
+
+    /// <param name="message">NIM_ADD (0) or NIM_DELETE (2).</param>
+    private void SendToTaskbar(int message) =>
         Shell32NotifyIconMethod.Invoke(null,
-            [Enum.ToObject(Shell32NotifyIconMethod.GetParameters()[0].ParameterType, nimAdd), GetShellIconData()]);
-    }
+            [Enum.ToObject(Shell32NotifyIconMethod.GetParameters()[0].ParameterType, message), GetShellIconData()]);
 
     private object? GetShellIconData() =>
         ShellIconDataProperty.GetValue(InternalNotifyIconManagerField.GetValue(this));

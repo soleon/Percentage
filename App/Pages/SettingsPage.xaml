@@ -4,6 +4,7 @@
       xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
       xmlns:properties="clr-namespace:Percentage.App.Properties"
       xmlns:loc="clr-namespace:Percentage.App.Localization"
+      xmlns:services="clr-namespace:Percentage.App.Services"
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
       mc:Ignorable="d"
@@ -61,6 +62,27 @@
             </ui:CardControl.Header>
             <ui:ToggleSwitch
                 IsChecked="{Binding HideAtStartup, Source={x:Static properties:Settings.Default}, Mode=TwoWay}" />
+        </ui:CardControl>
+
+        <!-- Tray icon, floating window, or both -->
+        <ui:CardControl Icon="{ui:SymbolIcon PictureInPicture20}">
+            <ui:CardControl.Header>
+                <StackPanel>
+                    <ui:TextBlock FontTypography="BodyStrong"
+                                  Text="{loc:Localize Settings_BatteryDisplay}" />
+                    <ui:TextBlock Text="{loc:Localize Settings_BatteryDisplayDescription}" />
+                </StackPanel>
+            </ui:CardControl.Header>
+            <ComboBox AutomationProperties.Name="{loc:Localize Settings_BatteryDisplay}"
+                      SelectedValuePath="Tag"
+                      SelectedValue="{Binding BatteryDisplay, Source={x:Static properties:Settings.Default}, Mode=TwoWay}">
+                <ComboBoxItem Content="{loc:Localize Settings_BatteryDisplayTrayIcon}"
+                              Tag="{x:Static services:BatteryDisplay.TrayIcon}" />
+                <ComboBoxItem Content="{loc:Localize Settings_BatteryDisplayFloatingWindow}"
+                              Tag="{x:Static services:BatteryDisplay.FloatingWindow}" />
+                <ComboBoxItem Content="{loc:Localize Settings_BatteryDisplayBoth}"
+                              Tag="{x:Static services:BatteryDisplay.Both}" />
+            </ComboBox>
         </ui:CardControl>
 
         <!-- Show 100 instead of the full-battery symbol -->

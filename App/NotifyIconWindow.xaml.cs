@@ -45,6 +45,8 @@ public partial class NotifyIconWindow
     // Rx Subscribe below must run only once per process.
     private bool _initialised;
 
+    private FloatingWindow? _floatingWindow;
+
     private bool? _isPlugged;
 
     public NotifyIconWindow()
@@ -242,8 +244,6 @@ public partial class NotifyIconWindow
 
     private void UpdateBatteryStatus()
     {
-        NotifyIcon.EnsureInTaskbar();
-
         var readings = SystemBatterySource.Read();
         var settings = BatteryLevelSettings.Current;
         var decision = BatteryEvaluator.Evaluate(readings, settings.Levels, CultureInfo.CurrentCulture);
@@ -257,8 +257,30 @@ public partial class NotifyIconWindow
         try
         {
             var look = TrayLook.Resolve(settings, decision.Level, decision.IsCharging);
-            look.ApplyTo(_trayTextBlock, decision.TrayIconText);
-            NotifyIcon.SetIcon(_trayTextBlock, look.Background);
+            var isTrayIconShown = Default.BatteryDisplay != BatteryDisplay.FloatingWindow;
+            try
+            {
+                UpdateFloatingWindow(look, decision);
+            }
+            catch (Exception e)
+            {
+                // The tray icon shows the battery level instead.
+                App.SetAppError(e);
+                isTrayIconShown = true;
+            }
+
+            if (isTrayIconShown)
+            {
+                look.ApplyTo(_trayTextBlock, decision.TrayIconText);
+                NotifyIcon.SetIcon(_trayTextBlock, look.Background);
+
+                // After the new picture, because .NET destroys the one that WPF-UI starts with.
+                NotifyIcon.EnsureInTaskbar();
+            }
+            else
+            {
+                NotifyIcon.RemoveFromTaskbar();
+            }
         }
         catch (Exception e)
         {
@@ -279,6 +301,19 @@ public partial class NotifyIconWindow
             ToastNotificationExtensions.ShowToastNotification(decision.Level!, decision.TooltipTitle,
                 decision.TooltipBody);
         }
+    }
+
+    private void UpdateFloatingWindow(TrayLook look, BatteryDecision decision)
+    {
+        if (Default.BatteryDisplay == BatteryDisplay.TrayIcon)
+        {
+            _floatingWindow?.Close();
+            _floatingWindow = null;
+            return;
+        }
+
+        _floatingWindow ??= new FloatingWindow { ContextMenu = NotifyIcon.Menu };
+        _floatingWindow.Update(look, decision, NotifyIcon.TooltipText);
     }
 
 #pragma warning disable CA1822 // XAML-wired (LeftClick="...") event handlers must be instance members.

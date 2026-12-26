@@ -1,4 +1,6 @@
-﻿namespace Percentage.App.Services;
+﻿using System.Globalization;
+
+namespace Percentage.App.Services;
 
 /// <summary>
 ///     Pure data describing the next tray-icon refresh: what to draw, what tooltip to show, and which
@@ -18,4 +20,12 @@ internal readonly record struct BatteryDecision(
     BatteryLevel? Level,
     string? TooltipTitle,
     string TooltipBody,
-    string? TrayIconText);
+    string? TrayIconText)
+{
+    /// <summary>
+    ///     Text to show in the floating window. It has room for the % sign and for 100%, so the settings for those
+    ///     apply only to the tray icon.
+    /// </summary>
+    public string? FloatingWindowText =>
+        Percent < 0 ? TrayIconText : Percent.ToString(CultureInfo.InvariantCulture) + "%";
+}

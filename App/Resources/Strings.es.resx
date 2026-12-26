@@ -500,7 +500,7 @@ Considere cerrar algunas aplicaciones o servicios en segundo plano para liberar 
         <comment>Header of the double-click activation toggle card on the Settings page.</comment>
   </data>
     <data name="Settings_DoubleClickActivationDescription" xml:space="preserve">
-    <value>Hacer doble clic en el icono de la bandeja para mostrar los detalles de la batería</value>
+    <value>Hacer doble clic en el icono de la bandeja o en la ventana flotante para mostrar los detalles de la batería</value>
         <comment>Description below the double-click activation toggle.</comment>
   </data>
     <data name="Settings_ShutDownWithoutConfirmation" xml:space="preserve">
@@ -726,6 +726,26 @@ Para volver a activarlo, elimina las directivas del sistema que restringen el in
     <data name="Settings_ShowPercentSignDescription" xml:space="preserve">
     <value>El icono de la bandeja muestra 87% en lugar de 87, con cifras más estrechas</value>
         <comment>Description of the toggle card on the Settings page that adds a percent sign to the number in the tray icon.</comment>
+  </data>
+    <data name="Settings_BatteryDisplay" xml:space="preserve">
+    <value>Mostrar el porcentaje de batería en</value>
+        <comment>Header of the card on the Settings page that chooses between the tray icon, the floating window, or both.</comment>
+  </data>
+    <data name="Settings_BatteryDisplayDescription" xml:space="preserve">
+    <value>La ventana flotante permanece encima de las demás ventanas. Arrastrar para moverla, girar la rueda del ratón sobre ella para cambiar su tamaño</value>
+        <comment>Description of the card that chooses between the tray icon, the floating window, or both.</comment>
+  </data>
+    <data name="Settings_BatteryDisplayTrayIcon" xml:space="preserve">
+    <value>Bandeja</value>
+        <comment>Choice: show the battery percentage only in the tray icon.</comment>
+  </data>
+    <data name="Settings_BatteryDisplayFloatingWindow" xml:space="preserve">
+    <value>Ventana flotante</value>
+        <comment>Choice: show the battery percentage only in a small window on top of other windows.</comment>
+  </data>
+    <data name="Settings_BatteryDisplayBoth" xml:space="preserve">
+    <value>Ambas</value>
+        <comment>Choice: show the battery percentage in the tray icon and in the floating window.</comment>
   </data>
     <data name="Levels_Alarm" xml:space="preserve">
     <value>Alarma</value>

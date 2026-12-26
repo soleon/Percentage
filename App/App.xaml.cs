@@ -29,6 +29,7 @@ public partial class App
     internal const bool DefaultDoubleClickActivation = false;
     internal const bool DefaultHideAtStartup = false;
     internal const bool DefaultSendErrorReports = false;
+    internal const BatteryDisplay DefaultBatteryDisplay = BatteryDisplay.TrayIcon;
     internal const bool DefaultShowFullAsNumber = false;
     internal const bool DefaultShowPercentSign = false;
     internal const bool DefaultShutDownWithoutConfirmation = false;

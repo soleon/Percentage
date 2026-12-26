@@ -944,7 +944,7 @@ namespace Percentage.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Double click the tray icon to show battery details.
+        ///   Looks up a localized string similar to Double click the tray icon or the floating window to show battery details.
         /// </summary>
         public static string Settings_DoubleClickActivationDescription {
             get {
@@ -1165,6 +1165,51 @@ namespace Percentage.App.Resources {
         public static string Settings_ShowPercentSignDescription {
             get {
                 return ResourceManager.GetString("Settings_ShowPercentSignDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show battery percentage in.
+        /// </summary>
+        public static string Settings_BatteryDisplay {
+            get {
+                return ResourceManager.GetString("Settings_BatteryDisplay", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The floating window stays on top of other windows. Drag it to move it, turn the mouse wheel over it to resize it.
+        /// </summary>
+        public static string Settings_BatteryDisplayDescription {
+            get {
+                return ResourceManager.GetString("Settings_BatteryDisplayDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tray icon.
+        /// </summary>
+        public static string Settings_BatteryDisplayTrayIcon {
+            get {
+                return ResourceManager.GetString("Settings_BatteryDisplayTrayIcon", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Floating window.
+        /// </summary>
+        public static string Settings_BatteryDisplayFloatingWindow {
+            get {
+                return ResourceManager.GetString("Settings_BatteryDisplayFloatingWindow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Both.
+        /// </summary>
+        public static string Settings_BatteryDisplayBoth {
+            get {
+                return ResourceManager.GetString("Settings_BatteryDisplayBoth", resourceCulture);
             }
         }
         

@@ -500,7 +500,7 @@ Bitte schließen Sie laufende Anwendungen oder Hintergrunddienste, um Speicher f
         <comment>Header of the double-click activation toggle card on the Settings page.</comment>
   </data>
     <data name="Settings_DoubleClickActivationDescription" xml:space="preserve">
-    <value>Doppelklicken Sie auf das Tray-Symbol, um Akku-Details anzuzeigen</value>
+    <value>Doppelklicken Sie auf das Tray-Symbol oder das schwebende Fenster, um Akku-Details anzuzeigen</value>
         <comment>Description below the double-click activation toggle.</comment>
   </data>
     <data name="Settings_ShutDownWithoutConfirmation" xml:space="preserve">
@@ -726,6 +726,26 @@ Um ihn wieder zu aktivieren, entfernen Sie alle Systemrichtlinien, die den autom
     <data name="Settings_ShowPercentSignDescription" xml:space="preserve">
     <value>Das Tray-Symbol zeigt 87% statt 87, mit schmaleren Ziffern</value>
         <comment>Description of the toggle card on the Settings page that adds a percent sign to the number in the tray icon.</comment>
+  </data>
+    <data name="Settings_BatteryDisplay" xml:space="preserve">
+    <value>Akkustand anzeigen als</value>
+        <comment>Header of the card on the Settings page that chooses between the tray icon, the floating window, or both.</comment>
+  </data>
+    <data name="Settings_BatteryDisplayDescription" xml:space="preserve">
+    <value>Das schwebende Fenster bleibt über anderen Fenstern. Ziehen Sie es, um es zu verschieben, und drehen Sie das Mausrad darüber, um seine Größe zu ändern</value>
+        <comment>Description of the card that chooses between the tray icon, the floating window, or both.</comment>
+  </data>
+    <data name="Settings_BatteryDisplayTrayIcon" xml:space="preserve">
+    <value>Tray-Symbol</value>
+        <comment>Choice: show the battery percentage only in the tray icon.</comment>
+  </data>
+    <data name="Settings_BatteryDisplayFloatingWindow" xml:space="preserve">
+    <value>Fenster</value>
+        <comment>Choice: show the battery percentage only in a small window on top of other windows.</comment>
+  </data>
+    <data name="Settings_BatteryDisplayBoth" xml:space="preserve">
+    <value>Beides</value>
+        <comment>Choice: show the battery percentage in the tray icon and in the floating window.</comment>
   </data>
     <data name="Levels_Alarm" xml:space="preserve">
     <value>Alarm</value>

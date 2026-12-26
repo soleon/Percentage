@@ -500,7 +500,7 @@
         <comment>Header of the double-click activation toggle card on the Settings page.</comment>
   </data>
     <data name="Settings_DoubleClickActivationDescription" xml:space="preserve">
-    <value>انقر نقرًا مزدوجًا فوق أيقونة شريط المهام لعرض تفاصيل البطارية</value>
+    <value>انقر نقرًا مزدوجًا فوق أيقونة شريط المهام أو النافذة العائمة لعرض تفاصيل البطارية</value>
         <comment>Description below the double-click activation toggle.</comment>
   </data>
     <data name="Settings_ShutDownWithoutConfirmation" xml:space="preserve">
@@ -726,6 +726,26 @@
     <data name="Settings_ShowPercentSignDescription" xml:space="preserve">
     <value>تعرض أيقونة شريط المهام 87% بدلاً من 87، بأرقام أضيق</value>
         <comment>Description of the toggle card on the Settings page that adds a percent sign to the number in the tray icon.</comment>
+  </data>
+    <data name="Settings_BatteryDisplay" xml:space="preserve">
+    <value>مكان عرض نسبة البطارية</value>
+        <comment>Header of the card on the Settings page that chooses between the tray icon, the floating window, or both.</comment>
+  </data>
+    <data name="Settings_BatteryDisplayDescription" xml:space="preserve">
+    <value>تبقى النافذة العائمة فوق النوافذ الأخرى. اسحبها لتحريكها، وأدر عجلة الماوس فوقها لتغيير حجمها</value>
+        <comment>Description of the card that chooses between the tray icon, the floating window, or both.</comment>
+  </data>
+    <data name="Settings_BatteryDisplayTrayIcon" xml:space="preserve">
+    <value>شريط المهام</value>
+        <comment>Choice: show the battery percentage only in the tray icon.</comment>
+  </data>
+    <data name="Settings_BatteryDisplayFloatingWindow" xml:space="preserve">
+    <value>النافذة العائمة</value>
+        <comment>Choice: show the battery percentage only in a small window on top of other windows.</comment>
+  </data>
+    <data name="Settings_BatteryDisplayBoth" xml:space="preserve">
+    <value>كلاهما</value>
+        <comment>Choice: show the battery percentage in the tray icon and in the floating window.</comment>
   </data>
     <data name="Levels_Alarm" xml:space="preserve">
     <value>منبّه</value>

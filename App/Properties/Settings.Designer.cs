@@ -444,6 +444,30 @@ namespace Percentage.App.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("TrayIcon")]
+        public global::Percentage.App.Services.BatteryDisplay BatteryDisplay {
+            get {
+                return ((global::Percentage.App.Services.BatteryDisplay)(this["BatteryDisplay"]));
+            }
+            set {
+                this["BatteryDisplay"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("Empty")]
+        public global::System.Windows.Rect FloatingWindowBounds {
+            get {
+                return ((global::System.Windows.Rect)(this["FloatingWindowBounds"]));
+            }
+            set {
+                this["FloatingWindowBounds"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("")]
         public string BatteryLevels {
             get {

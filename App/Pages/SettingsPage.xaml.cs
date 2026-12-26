@@ -131,6 +131,8 @@ public partial class SettingsPage
         Default.DoubleClickActivation = App.DefaultDoubleClickActivation;
         Default.ShowFullAsNumber = App.DefaultShowFullAsNumber;
         Default.ShowPercentSign = App.DefaultShowPercentSign;
+        Default.BatteryDisplay = App.DefaultBatteryDisplay;
+        Default.FloatingWindowBounds = Rect.Empty;
         Default.ShutDownWithoutConfirmation = App.DefaultShutDownWithoutConfirmation;
         Default.Language = SupportedLanguages.SystemCultureName;
         Default.SendErrorReports = App.DefaultSendErrorReports;

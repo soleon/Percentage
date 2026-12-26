@@ -108,6 +108,12 @@
         <Setting Name="ShowPercentSign" Type="System.Boolean" Scope="User">
             <Value Profile="(Default)">False</Value>
         </Setting>
+        <Setting Name="BatteryDisplay" Type="Percentage.App.Services.BatteryDisplay" Scope="User">
+            <Value Profile="(Default)">TrayIcon</Value>
+        </Setting>
+        <Setting Name="FloatingWindowBounds" Type="System.Windows.Rect" Scope="User">
+            <Value Profile="(Default)">Empty</Value>
+        </Setting>
         <Setting Name="BatteryLevels" Type="System.String" Scope="User">
             <Value Profile="(Default)"/>
         </Setting>

@@ -147,4 +147,17 @@ public sealed class BatteryEvaluatorTests
         Assert.Equal(BatterySituation.Unknown, d.Situation);
         Assert.Equal("❓", d.TrayIconText);
     }
+
+    [Theory]
+    [InlineData(true, 1f, "100%")]
+    [InlineData(true, 0.87f, "87%")]
+    [InlineData(false, 1f, "❌")]
+    public void Floating_window_always_shows_a_number_with_a_percent_sign(bool hasBattery, float percent,
+        string expected)
+    {
+        var status = hasBattery ? BatteryChargeStatus.High : BatteryChargeStatus.NoSystemBattery;
+        var d = BatteryEvaluator.Evaluate(Readings(status, percent: percent), _levels, Invariant);
+
+        Assert.Equal(expected, d.FloatingWindowText);
+    }
 }

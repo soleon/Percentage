@@ -46,14 +46,7 @@ internal readonly record struct TrayLook(BatteryLook Font, Brush Foreground, Bru
             isWide = true;
         }
 
-        textBlock.Text = text ?? "\uf5fc";
-        textBlock.Foreground = Foreground;
-        textBlock.FontSize = text is null ? 16 : Font.FontSize;
-        textBlock.FontWeight = text is not null && Font.IsFontBold ? FontWeights.Bold : FontWeights.Normal;
-        textBlock.FontFamily = text is null
-            ? SymbolFont
-            : new FontFamily(Font.FontFamily).OrDefault(textBlock.FontWeight);
-        textBlock.TextDecorations = text is not null && Font.IsFontUnderlined ? TextDecorations.Underline : null;
+        SetText(textBlock, text);
         if (!isWide)
         {
             textBlock.LayoutTransform = Transform.Identity;
@@ -66,5 +59,18 @@ internal readonly record struct TrayLook(BatteryLook Font, Brush Foreground, Bru
             new Typeface(textBlock.FontFamily, FontStyles.Normal, textBlock.FontWeight, FontStretches.Normal),
             textBlock.FontSize, Foreground, 1).Width;
         textBlock.LayoutTransform = new ScaleTransform(Math.Min(1, NotifyIconExtensions.IconSize / width), 1);
+    }
+
+    /// <summary>Shows <paramref name="text" /> at its full width, or the full-battery symbol for <c>null</c>.</summary>
+    internal void SetText(TextBlock textBlock, string? text)
+    {
+        textBlock.Text = text ?? "\uf5fc";
+        textBlock.Foreground = Foreground;
+        textBlock.FontSize = text is null ? 16 : Font.FontSize;
+        textBlock.FontWeight = text is not null && Font.IsFontBold ? FontWeights.Bold : FontWeights.Normal;
+        textBlock.FontFamily = text is null
+            ? SymbolFont
+            : new FontFamily(Font.FontFamily).OrDefault(textBlock.FontWeight);
+        textBlock.TextDecorations = text is not null && Font.IsFontUnderlined ? TextDecorations.Underline : null;
     }
 }
