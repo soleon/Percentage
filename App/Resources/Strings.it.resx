@@ -599,7 +599,7 @@ Si consiglia di chiudere applicazioni o servizi in background per liberare memor
     <data name="Settings_AutoStartDisabledDialogContent" xml:space="preserve">
     <value>L'avvio automatico per questa app è stato disattivato.
 
-Per riattivarlo, vai su "Impostazioni &gt; App &gt; Avvio" e abilita "Battery Percentage Icon".</value>
+Per riattivarlo, vai su "Impostazioni &gt; App &gt; Avvio" e abilita "Icona percentuale batteria".</value>
         <comment>Dialog body for the Disabled state. The path "Settings &gt; Apps &gt; Startup" and the app name in quotes both refer to Windows-rendered UI text and should match what the user sees on their machine.</comment>
   </data>
     <data name="Settings_AutoStartDisabledByUserDialogTitle" xml:space="preserve">
@@ -609,7 +609,7 @@ Per riattivarlo, vai su "Impostazioni &gt; App &gt; Avvio" e abilita "Battery Pe
     <data name="Settings_AutoStartDisabledByUserDialogContent" xml:space="preserve">
     <value>L'avvio automatico per questa app è stato disattivato manualmente nelle impostazioni di sistema.
 
-Per riattivarlo, vai su "Impostazioni &gt; App &gt; Avvio" e abilita "Battery Percentage Icon".</value>
+Per riattivarlo, vai su "Impostazioni &gt; App &gt; Avvio" e abilita "Icona percentuale batteria".</value>
         <comment>Dialog body for the DisabledByUser state.</comment>
   </data>
     <data name="Settings_AutoStartDisabledByPolicyDialogTitle" xml:space="preserve">
@@ -619,7 +619,7 @@ Per riattivarlo, vai su "Impostazioni &gt; App &gt; Avvio" e abilita "Battery Pe
     <data name="Settings_AutoStartDisabledByPolicyDialogContent" xml:space="preserve">
     <value>L'avvio automatico per questa app è stato disattivato manualmente da un criterio di sistema.
 
-Per riattivarlo, rimuovi eventuali criteri di sistema che limitano l'avvio automatico, quindi vai su "Impostazioni &gt; App &gt; Avvio" per abilitare "Battery Percentage Icon".</value>
+Per riattivarlo, rimuovi eventuali criteri di sistema che limitano l'avvio automatico, quindi vai su "Impostazioni &gt; App &gt; Avvio" per abilitare "Icona percentuale batteria".</value>
         <comment>Dialog body for the DisabledByPolicy state.</comment>
   </data>
     <data name="Settings_ResetDialogTitle" xml:space="preserve">

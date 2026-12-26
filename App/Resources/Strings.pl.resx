@@ -599,7 +599,7 @@ Rozważ zamknięcie uruchomionych aplikacji lub usług w tle, aby zwolnić pami�
     <data name="Settings_AutoStartDisabledDialogContent" xml:space="preserve">
     <value>Automatyczne uruchamianie tej aplikacji zostało wyłączone.
 
-Aby je ponownie włączyć, przejdź do „Ustawienia &gt; Aplikacje &gt; Uruchamianie" i włącz „Battery Percentage Icon".</value>
+Aby je ponownie włączyć, przejdź do „Ustawienia &gt; Aplikacje &gt; Uruchamianie" i włącz „Ikona procentu baterii".</value>
         <comment>Dialog body for the Disabled state. The path "Settings &gt; Apps &gt; Startup" and the app name in quotes both refer to Windows-rendered UI text and should match what the user sees on their machine.</comment>
   </data>
     <data name="Settings_AutoStartDisabledByUserDialogTitle" xml:space="preserve">
@@ -609,7 +609,7 @@ Aby je ponownie włączyć, przejdź do „Ustawienia &gt; Aplikacje &gt; Urucha
     <data name="Settings_AutoStartDisabledByUserDialogContent" xml:space="preserve">
     <value>Automatyczne uruchamianie tej aplikacji zostało ręcznie wyłączone w ustawieniach systemu.
 
-Aby je ponownie włączyć, przejdź do „Ustawienia &gt; Aplikacje &gt; Uruchamianie" i włącz „Battery Percentage Icon".</value>
+Aby je ponownie włączyć, przejdź do „Ustawienia &gt; Aplikacje &gt; Uruchamianie" i włącz „Ikona procentu baterii".</value>
         <comment>Dialog body for the DisabledByUser state.</comment>
   </data>
     <data name="Settings_AutoStartDisabledByPolicyDialogTitle" xml:space="preserve">
@@ -619,7 +619,7 @@ Aby je ponownie włączyć, przejdź do „Ustawienia &gt; Aplikacje &gt; Urucha
     <data name="Settings_AutoStartDisabledByPolicyDialogContent" xml:space="preserve">
     <value>Automatyczne uruchamianie tej aplikacji zostało ręcznie wyłączone przez zasady systemu.
 
-Aby je ponownie włączyć, usuń zasady systemu ograniczające automatyczne uruchamianie i przejdź do „Ustawienia &gt; Aplikacje &gt; Uruchamianie", aby włączyć „Battery Percentage Icon".</value>
+Aby je ponownie włączyć, usuń zasady systemu ograniczające automatyczne uruchamianie i przejdź do „Ustawienia &gt; Aplikacje &gt; Uruchamianie", aby włączyć „Ikona procentu baterii".</value>
         <comment>Dialog body for the DisabledByPolicy state.</comment>
   </data>
     <data name="Settings_ResetDialogTitle" xml:space="preserve">

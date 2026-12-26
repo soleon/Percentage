@@ -599,7 +599,7 @@ Veuillez fermer des applications ou des services en arrière-plan pour libérer 
     <data name="Settings_AutoStartDisabledDialogContent" xml:space="preserve">
     <value>Le démarrage automatique de cette application a été désactivé.
 
-Pour le réactiver, allez dans « Paramètres &gt; Applications &gt; Démarrage » et activez « Battery Percentage Icon ».</value>
+Pour le réactiver, allez dans « Paramètres &gt; Applications &gt; Démarrage » et activez « Icône du pourcentage de batterie ».</value>
         <comment>Dialog body for the Disabled state. The path "Settings &gt; Apps &gt; Startup" and the app name in quotes both refer to Windows-rendered UI text and should match what the user sees on their machine.</comment>
   </data>
     <data name="Settings_AutoStartDisabledByUserDialogTitle" xml:space="preserve">
@@ -609,7 +609,7 @@ Pour le réactiver, allez dans « Paramètres &gt; Applications &gt; Démarrage 
     <data name="Settings_AutoStartDisabledByUserDialogContent" xml:space="preserve">
     <value>Le démarrage automatique de cette application a été désactivé manuellement dans les paramètres système.
 
-Pour le réactiver, allez dans « Paramètres &gt; Applications &gt; Démarrage » et activez « Battery Percentage Icon ».</value>
+Pour le réactiver, allez dans « Paramètres &gt; Applications &gt; Démarrage » et activez « Icône du pourcentage de batterie ».</value>
         <comment>Dialog body for the DisabledByUser state.</comment>
   </data>
     <data name="Settings_AutoStartDisabledByPolicyDialogTitle" xml:space="preserve">
@@ -619,7 +619,7 @@ Pour le réactiver, allez dans « Paramètres &gt; Applications &gt; Démarrage 
     <data name="Settings_AutoStartDisabledByPolicyDialogContent" xml:space="preserve">
     <value>Le démarrage automatique de cette application a été désactivé manuellement par une stratégie système.
 
-Pour le réactiver, supprimez les stratégies système qui restreignent le démarrage automatique, puis allez dans « Paramètres &gt; Applications &gt; Démarrage » pour activer « Battery Percentage Icon ».</value>
+Pour le réactiver, supprimez les stratégies système qui restreignent le démarrage automatique, puis allez dans « Paramètres &gt; Applications &gt; Démarrage » pour activer « Icône du pourcentage de batterie ».</value>
         <comment>Dialog body for the DisabledByPolicy state.</comment>
   </data>
     <data name="Settings_ResetDialogTitle" xml:space="preserve">

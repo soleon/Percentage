@@ -599,7 +599,7 @@ Considere cerrar algunas aplicaciones o servicios en segundo plano para liberar 
     <data name="Settings_AutoStartDisabledDialogContent" xml:space="preserve">
     <value>El inicio automático de esta aplicación se ha desactivado.
 
-Para volver a activarlo, ve a "Configuración &gt; Aplicaciones &gt; Inicio" y activa "Battery Percentage Icon".</value>
+Para volver a activarlo, ve a "Configuración &gt; Aplicaciones &gt; Inicio" y activa "Icono de porcentaje de batería".</value>
         <comment>Dialog body for the Disabled state. The path "Settings &gt; Apps &gt; Startup" and the app name in quotes both refer to Windows-rendered UI text and should match what the user sees on their machine.</comment>
   </data>
     <data name="Settings_AutoStartDisabledByUserDialogTitle" xml:space="preserve">
@@ -609,7 +609,7 @@ Para volver a activarlo, ve a "Configuración &gt; Aplicaciones &gt; Inicio" y a
     <data name="Settings_AutoStartDisabledByUserDialogContent" xml:space="preserve">
     <value>El inicio automático de esta aplicación se ha desactivado manualmente en la configuración del sistema.
 
-Para volver a activarlo, ve a "Configuración &gt; Aplicaciones &gt; Inicio" y activa "Battery Percentage Icon".</value>
+Para volver a activarlo, ve a "Configuración &gt; Aplicaciones &gt; Inicio" y activa "Icono de porcentaje de batería".</value>
         <comment>Dialog body for the DisabledByUser state.</comment>
   </data>
     <data name="Settings_AutoStartDisabledByPolicyDialogTitle" xml:space="preserve">
@@ -619,7 +619,7 @@ Para volver a activarlo, ve a "Configuración &gt; Aplicaciones &gt; Inicio" y a
     <data name="Settings_AutoStartDisabledByPolicyDialogContent" xml:space="preserve">
     <value>El inicio automático de esta aplicación se ha desactivado manualmente por una directiva del sistema.
 
-Para volver a activarlo, elimina las directivas del sistema que restringen el inicio automático y ve a "Configuración &gt; Aplicaciones &gt; Inicio" para activar "Battery Percentage Icon".</value>
+Para volver a activarlo, elimina las directivas del sistema que restringen el inicio automático y ve a "Configuración &gt; Aplicaciones &gt; Inicio" para activar "Icono de porcentaje de batería".</value>
         <comment>Dialog body for the DisabledByPolicy state.</comment>
   </data>
     <data name="Settings_ResetDialogTitle" xml:space="preserve">

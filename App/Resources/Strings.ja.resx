@@ -599,7 +599,7 @@
     <data name="Settings_AutoStartDisabledDialogContent" xml:space="preserve">
     <value>このアプリの自動起動は無効化されています。
 
-再度有効化するには、「設定 &gt; アプリ &gt; スタートアップ」で「Battery Percentage Icon」を有効にしてください。</value>
+再度有効化するには、「設定 &gt; アプリ &gt; スタートアップ」で「バッテリー残量アイコン」を有効にしてください。</value>
         <comment>Dialog body for the Disabled state. The path "Settings &gt; Apps &gt; Startup" and the app name in quotes both refer to Windows-rendered UI text and should match what the user sees on their machine.</comment>
   </data>
     <data name="Settings_AutoStartDisabledByUserDialogTitle" xml:space="preserve">
@@ -609,7 +609,7 @@
     <data name="Settings_AutoStartDisabledByUserDialogContent" xml:space="preserve">
     <value>このアプリの自動起動はシステム設定で手動で無効化されました。
 
-再度有効化するには、「設定 &gt; アプリ &gt; スタートアップ」で「Battery Percentage Icon」を有効にしてください。</value>
+再度有効化するには、「設定 &gt; アプリ &gt; スタートアップ」で「バッテリー残量アイコン」を有効にしてください。</value>
         <comment>Dialog body for the DisabledByUser state.</comment>
   </data>
     <data name="Settings_AutoStartDisabledByPolicyDialogTitle" xml:space="preserve">
@@ -619,7 +619,7 @@
     <data name="Settings_AutoStartDisabledByPolicyDialogContent" xml:space="preserve">
     <value>このアプリの自動起動はシステムポリシーにより手動で無効化されました。
 
-再度有効化するには、自動起動を制限するシステムポリシーを削除し、「設定 &gt; アプリ &gt; スタートアップ」で「Battery Percentage Icon」を有効にしてください。</value>
+再度有効化するには、自動起動を制限するシステムポリシーを削除し、「設定 &gt; アプリ &gt; スタートアップ」で「バッテリー残量アイコン」を有効にしてください。</value>
         <comment>Dialog body for the DisabledByPolicy state.</comment>
   </data>
     <data name="Settings_ResetDialogTitle" xml:space="preserve">

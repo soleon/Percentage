@@ -599,7 +599,7 @@
     <data name="Settings_AutoStartDisabledDialogContent" xml:space="preserve">
     <value>ההפעלה האוטומטית של יישום זה הושבתה.
 
-כדי להפעיל אותה מחדש, עבור אל "הגדרות &gt; יישומים &gt; הפעלה" והפעל את "Battery Percentage Icon".</value>
+כדי להפעיל אותה מחדש, עבור אל "הגדרות &gt; יישומים &gt; הפעלה" והפעל את "אייקון אחוזי סוללה".</value>
         <comment>Dialog body for the Disabled state. The path "Settings &gt; Apps &gt; Startup" and the app name in quotes both refer to Windows-rendered UI text and should match what the user sees on their machine.</comment>
   </data>
     <data name="Settings_AutoStartDisabledByUserDialogTitle" xml:space="preserve">
@@ -609,7 +609,7 @@
     <data name="Settings_AutoStartDisabledByUserDialogContent" xml:space="preserve">
     <value>ההפעלה האוטומטית של יישום זה הושבתה ידנית בהגדרות המערכת.
 
-כדי להפעיל אותה מחדש, עבור אל "הגדרות &gt; יישומים &gt; הפעלה" והפעל את "Battery Percentage Icon".</value>
+כדי להפעיל אותה מחדש, עבור אל "הגדרות &gt; יישומים &gt; הפעלה" והפעל את "אייקון אחוזי סוללה".</value>
         <comment>Dialog body for the DisabledByUser state.</comment>
   </data>
     <data name="Settings_AutoStartDisabledByPolicyDialogTitle" xml:space="preserve">
@@ -619,7 +619,7 @@
     <data name="Settings_AutoStartDisabledByPolicyDialogContent" xml:space="preserve">
     <value>ההפעלה האוטומטית של יישום זה הושבתה ידנית על ידי מדיניות מערכת.
 
-כדי להפעיל אותה מחדש, הסר מדיניות מערכת המגבילה הפעלה אוטומטית, ועבור אל "הגדרות &gt; יישומים &gt; הפעלה" כדי להפעיל את "Battery Percentage Icon".</value>
+כדי להפעיל אותה מחדש, הסר מדיניות מערכת המגבילה הפעלה אוטומטית, ועבור אל "הגדרות &gt; יישומים &gt; הפעלה" כדי להפעיל את "אייקון אחוזי סוללה".</value>
         <comment>Dialog body for the DisabledByPolicy state.</comment>
   </data>
     <data name="Settings_ResetDialogTitle" xml:space="preserve">

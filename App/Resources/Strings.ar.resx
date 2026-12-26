@@ -599,7 +599,7 @@
     <data name="Settings_AutoStartDisabledDialogContent" xml:space="preserve">
     <value>تم تعطيل البدء التلقائي لهذا التطبيق.
 
-لإعادة تمكينه، انتقل إلى "الإعدادات &gt; التطبيقات &gt; بدء التشغيل" وقم بتمكين "Battery Percentage Icon".</value>
+لإعادة تمكينه، انتقل إلى "الإعدادات &gt; التطبيقات &gt; بدء التشغيل" وقم بتمكين "أيقونة نسبة البطارية".</value>
         <comment>Dialog body for the Disabled state. The path "Settings &gt; Apps &gt; Startup" and the app name in quotes both refer to Windows-rendered UI text and should match what the user sees on their machine.</comment>
   </data>
     <data name="Settings_AutoStartDisabledByUserDialogTitle" xml:space="preserve">
@@ -609,7 +609,7 @@
     <data name="Settings_AutoStartDisabledByUserDialogContent" xml:space="preserve">
     <value>تم تعطيل البدء التلقائي لهذا التطبيق يدويًا في إعدادات النظام.
 
-لإعادة تمكينه، انتقل إلى "الإعدادات &gt; التطبيقات &gt; بدء التشغيل" وقم بتمكين "Battery Percentage Icon".</value>
+لإعادة تمكينه، انتقل إلى "الإعدادات &gt; التطبيقات &gt; بدء التشغيل" وقم بتمكين "أيقونة نسبة البطارية".</value>
         <comment>Dialog body for the DisabledByUser state.</comment>
   </data>
     <data name="Settings_AutoStartDisabledByPolicyDialogTitle" xml:space="preserve">
@@ -619,7 +619,7 @@
     <data name="Settings_AutoStartDisabledByPolicyDialogContent" xml:space="preserve">
     <value>تم تعطيل البدء التلقائي لهذا التطبيق يدويًا بواسطة نهج النظام.
 
-لإعادة تمكينه، أزل أي نهج نظام يقيد البدء التلقائي، ثم انتقل إلى "الإعدادات &gt; التطبيقات &gt; بدء التشغيل" لتمكين "Battery Percentage Icon".</value>
+لإعادة تمكينه، أزل أي نهج نظام يقيد البدء التلقائي، ثم انتقل إلى "الإعدادات &gt; التطبيقات &gt; بدء التشغيل" لتمكين "أيقونة نسبة البطارية".</value>
         <comment>Dialog body for the DisabledByPolicy state.</comment>
   </data>
     <data name="Settings_ResetDialogTitle" xml:space="preserve">

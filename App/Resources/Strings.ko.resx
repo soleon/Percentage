@@ -599,7 +599,7 @@
     <data name="Settings_AutoStartDisabledDialogContent" xml:space="preserve">
     <value>이 앱의 자동 시작이 비활성화되었습니다.
 
-다시 활성화하려면 "설정 &gt; 앱 &gt; 시작 프로그램"으로 이동하여 "Battery Percentage Icon"을 활성화하세요.</value>
+다시 활성화하려면 "설정 &gt; 앱 &gt; 시작 프로그램"으로 이동하여 "배터리 잔량 아이콘"을 활성화하세요.</value>
         <comment>Dialog body for the Disabled state. The path "Settings &gt; Apps &gt; Startup" and the app name in quotes both refer to Windows-rendered UI text and should match what the user sees on their machine.</comment>
   </data>
     <data name="Settings_AutoStartDisabledByUserDialogTitle" xml:space="preserve">
@@ -609,7 +609,7 @@
     <data name="Settings_AutoStartDisabledByUserDialogContent" xml:space="preserve">
     <value>이 앱의 자동 시작이 시스템 설정에서 수동으로 비활성화되었습니다.
 
-다시 활성화하려면 "설정 &gt; 앱 &gt; 시작 프로그램"으로 이동하여 "Battery Percentage Icon"을 활성화하세요.</value>
+다시 활성화하려면 "설정 &gt; 앱 &gt; 시작 프로그램"으로 이동하여 "배터리 잔량 아이콘"을 활성화하세요.</value>
         <comment>Dialog body for the DisabledByUser state.</comment>
   </data>
     <data name="Settings_AutoStartDisabledByPolicyDialogTitle" xml:space="preserve">
@@ -619,7 +619,7 @@
     <data name="Settings_AutoStartDisabledByPolicyDialogContent" xml:space="preserve">
     <value>이 앱의 자동 시작이 시스템 정책에 의해 수동으로 비활성화되었습니다.
 
-다시 활성화하려면 자동 시작을 제한하는 시스템 정책을 제거한 후 "설정 &gt; 앱 &gt; 시작 프로그램"으로 이동하여 "Battery Percentage Icon"을 활성화하세요.</value>
+다시 활성화하려면 자동 시작을 제한하는 시스템 정책을 제거한 후 "설정 &gt; 앱 &gt; 시작 프로그램"으로 이동하여 "배터리 잔량 아이콘"을 활성화하세요.</value>
         <comment>Dialog body for the DisabledByPolicy state.</comment>
   </data>
     <data name="Settings_ResetDialogTitle" xml:space="preserve">

@@ -599,7 +599,7 @@ Bitte schließen Sie laufende Anwendungen oder Hintergrunddienste, um Speicher f
     <data name="Settings_AutoStartDisabledDialogContent" xml:space="preserve">
     <value>Der automatische Start für diese App wurde deaktiviert.
 
-Um ihn wieder zu aktivieren, gehen Sie zu „Einstellungen &gt; Apps &gt; Autostart" und aktivieren Sie „Battery Percentage Icon".</value>
+Um ihn wieder zu aktivieren, gehen Sie zu „Einstellungen &gt; Apps &gt; Autostart" und aktivieren Sie „Akku-Prozentsymbol".</value>
         <comment>Dialog body for the Disabled state. The path "Settings &gt; Apps &gt; Startup" and the app name in quotes both refer to Windows-rendered UI text and should match what the user sees on their machine.</comment>
   </data>
     <data name="Settings_AutoStartDisabledByUserDialogTitle" xml:space="preserve">
@@ -609,7 +609,7 @@ Um ihn wieder zu aktivieren, gehen Sie zu „Einstellungen &gt; Apps &gt; Autost
     <data name="Settings_AutoStartDisabledByUserDialogContent" xml:space="preserve">
     <value>Der automatische Start für diese App wurde manuell in den Systemeinstellungen deaktiviert.
 
-Um ihn wieder zu aktivieren, gehen Sie zu „Einstellungen &gt; Apps &gt; Autostart" und aktivieren Sie „Battery Percentage Icon".</value>
+Um ihn wieder zu aktivieren, gehen Sie zu „Einstellungen &gt; Apps &gt; Autostart" und aktivieren Sie „Akku-Prozentsymbol".</value>
         <comment>Dialog body for the DisabledByUser state.</comment>
   </data>
     <data name="Settings_AutoStartDisabledByPolicyDialogTitle" xml:space="preserve">
@@ -619,7 +619,7 @@ Um ihn wieder zu aktivieren, gehen Sie zu „Einstellungen &gt; Apps &gt; Autost
     <data name="Settings_AutoStartDisabledByPolicyDialogContent" xml:space="preserve">
     <value>Der automatische Start für diese App wurde manuell durch eine Systemrichtlinie deaktiviert.
 
-Um ihn wieder zu aktivieren, entfernen Sie alle Systemrichtlinien, die den automatischen Start einschränken, und gehen Sie zu „Einstellungen &gt; Apps &gt; Autostart", um „Battery Percentage Icon" zu aktivieren.</value>
+Um ihn wieder zu aktivieren, entfernen Sie alle Systemrichtlinien, die den automatischen Start einschränken, und gehen Sie zu „Einstellungen &gt; Apps &gt; Autostart", um „Akku-Prozentsymbol" zu aktivieren.</value>
         <comment>Dialog body for the DisabledByPolicy state.</comment>
   </data>
     <data name="Settings_ResetDialogTitle" xml:space="preserve">
