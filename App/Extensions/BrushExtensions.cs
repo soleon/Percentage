@@ -35,6 +35,8 @@ internal static class BrushExtensions
     /// <summary>Raised on a background thread when the brushes for the taskbar may have changed.</summary>
     internal static event Action? TaskbarThemeRefreshed;
 
+    internal static bool IsTaskbarLight => _isTaskbarLight;
+
     /// <summary>About the colour of the taskbar, so that a preview shows how readable an icon is there.</summary>
     internal static Brush TaskbarBrush => SystemParameters.HighContrast ? SystemColors.WindowBrush
         : _isTaskbarLight ? LightTaskbarBackgroundBrush : DarkTaskbarBackgroundBrush;

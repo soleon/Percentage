@@ -732,7 +732,7 @@
         <comment>Header of the card on the Settings page that chooses between the tray icon, the floating window, or both.</comment>
   </data>
     <data name="Settings_BatteryDisplayDescription" xml:space="preserve">
-    <value>フローティングウィンドウは他のウィンドウの手前に表示されます。ドラッグで移動し、その上でマウスホイールを回すとサイズを変更できます</value>
+    <value>フローティングウィンドウは他のウィンドウの手前に表示されます。ドラッグで移動し、端をドラッグするとサイズを変更できます</value>
         <comment>Description of the card that chooses between the tray icon, the floating window, or both.</comment>
   </data>
     <data name="Settings_BatteryDisplayTrayIcon" xml:space="preserve">

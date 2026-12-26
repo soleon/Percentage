@@ -732,7 +732,7 @@ Pour le réactiver, supprimez les stratégies système qui restreignent le déma
         <comment>Header of the card on the Settings page that chooses between the tray icon, the floating window, or both.</comment>
   </data>
     <data name="Settings_BatteryDisplayDescription" xml:space="preserve">
-    <value>La fenêtre flottante reste au-dessus des autres fenêtres. La faire glisser pour la déplacer, tourner la molette de la souris dessus pour la redimensionner</value>
+    <value>La fenêtre flottante reste au-dessus des autres fenêtres. La faire glisser pour la déplacer, faire glisser un bord pour la redimensionner</value>
         <comment>Description of the card that chooses between the tray icon, the floating window, or both.</comment>
   </data>
     <data name="Settings_BatteryDisplayTrayIcon" xml:space="preserve">

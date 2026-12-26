@@ -732,7 +732,7 @@
         <comment>Header of the card on the Settings page that chooses between the tray icon, the floating window, or both.</comment>
   </data>
     <data name="Settings_BatteryDisplayDescription" xml:space="preserve">
-    <value>浮動視窗會保持在其他視窗上方。拖曳可移動，在其上滾動滑鼠滾輪可調整大小</value>
+    <value>浮動視窗會保持在其他視窗上方。拖曳可移動，拖曳邊緣可調整大小</value>
         <comment>Description of the card that chooses between the tray icon, the floating window, or both.</comment>
   </data>
     <data name="Settings_BatteryDisplayTrayIcon" xml:space="preserve">

@@ -732,7 +732,7 @@
         <comment>Header of the card on the Settings page that chooses between the tray icon, the floating window, or both.</comment>
   </data>
     <data name="Settings_BatteryDisplayDescription" xml:space="preserve">
-    <value>Плавающее окно остаётся поверх других окон. Перетащите его, чтобы переместить, вращайте над ним колесо мыши, чтобы изменить размер</value>
+    <value>Плавающее окно остаётся поверх других окон. Перетащите его, чтобы переместить, потяните за край, чтобы изменить размер</value>
         <comment>Description of the card that chooses between the tray icon, the floating window, or both.</comment>
   </data>
     <data name="Settings_BatteryDisplayTrayIcon" xml:space="preserve">

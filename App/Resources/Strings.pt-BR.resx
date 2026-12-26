@@ -732,7 +732,7 @@ Para reativá-lo, remova as políticas do sistema que restringem o início autom
         <comment>Header of the card on the Settings page that chooses between the tray icon, the floating window, or both.</comment>
   </data>
     <data name="Settings_BatteryDisplayDescription" xml:space="preserve">
-    <value>A janela flutuante fica sobre as outras janelas. Arraste-a para movê-la, gire a roda do mouse sobre ela para redimensioná-la</value>
+    <value>A janela flutuante fica sobre as outras janelas. Arraste-a para movê-la, arraste uma borda para redimensioná-la</value>
         <comment>Description of the card that chooses between the tray icon, the floating window, or both.</comment>
   </data>
     <data name="Settings_BatteryDisplayTrayIcon" xml:space="preserve">

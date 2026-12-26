@@ -732,7 +732,7 @@ To re-enable it, remove any system policies that restrict auto start, and go to 
         <comment>Header of the card on the Settings page that chooses between the tray icon, the floating window, or both.</comment>
   </data>
     <data name="Settings_BatteryDisplayDescription" xml:space="preserve">
-    <value>The floating window stays on top of other windows. Drag it to move it, turn the mouse wheel over it to resize it</value>
+    <value>The floating window stays on top of other windows. Drag it to move it, drag an edge or corner to resize it</value>
         <comment>Description of the card that chooses between the tray icon, the floating window, or both.</comment>
   </data>
     <data name="Settings_BatteryDisplayTrayIcon" xml:space="preserve">

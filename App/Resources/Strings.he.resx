@@ -732,7 +732,7 @@
         <comment>Header of the card on the Settings page that chooses between the tray icon, the floating window, or both.</comment>
   </data>
     <data name="Settings_BatteryDisplayDescription" xml:space="preserve">
-    <value>החלון הצף נשאר מעל חלונות אחרים. גרור אותו כדי להזיז אותו, וסובב את גלגל העכבר מעליו כדי לשנות את גודלו</value>
+    <value>החלון הצף נשאר מעל חלונות אחרים. גרור אותו כדי להזיז אותו, וגרור קצה שלו כדי לשנות את גודלו</value>
         <comment>Description of the card that chooses between the tray icon, the floating window, or both.</comment>
   </data>
     <data name="Settings_BatteryDisplayTrayIcon" xml:space="preserve">

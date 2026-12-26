@@ -732,7 +732,7 @@ Per riattivarlo, rimuovi eventuali criteri di sistema che limitano l'avvio autom
         <comment>Header of the card on the Settings page that chooses between the tray icon, the floating window, or both.</comment>
   </data>
     <data name="Settings_BatteryDisplayDescription" xml:space="preserve">
-    <value>La finestra mobile resta sopra le altre finestre. Trascinala per spostarla, ruota la rotellina del mouse su di essa per ridimensionarla</value>
+    <value>La finestra mobile resta sopra le altre finestre. Trascinala per spostarla, trascina un bordo per ridimensionarla</value>
         <comment>Description of the card that chooses between the tray icon, the floating window, or both.</comment>
   </data>
     <data name="Settings_BatteryDisplayTrayIcon" xml:space="preserve">

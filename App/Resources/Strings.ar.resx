@@ -732,7 +732,7 @@
         <comment>Header of the card on the Settings page that chooses between the tray icon, the floating window, or both.</comment>
   </data>
     <data name="Settings_BatteryDisplayDescription" xml:space="preserve">
-    <value>تبقى النافذة العائمة فوق النوافذ الأخرى. اسحبها لتحريكها، وأدر عجلة الماوس فوقها لتغيير حجمها</value>
+    <value>تبقى النافذة العائمة فوق النوافذ الأخرى. اسحبها لتحريكها، واسحب إحدى حوافها لتغيير حجمها</value>
         <comment>Description of the card that chooses between the tray icon, the floating window, or both.</comment>
   </data>
     <data name="Settings_BatteryDisplayTrayIcon" xml:space="preserve">

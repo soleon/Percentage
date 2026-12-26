@@ -1178,7 +1178,7 @@ namespace Percentage.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The floating window stays on top of other windows. Drag it to move it, turn the mouse wheel over it to resize it.
+        ///   Looks up a localized string similar to The floating window stays on top of other windows. Drag it to move it, drag an edge or corner to resize it.
         /// </summary>
         public static string Settings_BatteryDisplayDescription {
             get {

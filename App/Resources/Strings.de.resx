@@ -732,7 +732,7 @@ Um ihn wieder zu aktivieren, entfernen Sie alle Systemrichtlinien, die den autom
         <comment>Header of the card on the Settings page that chooses between the tray icon, the floating window, or both.</comment>
   </data>
     <data name="Settings_BatteryDisplayDescription" xml:space="preserve">
-    <value>Das schwebende Fenster bleibt über anderen Fenstern. Ziehen Sie es, um es zu verschieben, und drehen Sie das Mausrad darüber, um seine Größe zu ändern</value>
+    <value>Das schwebende Fenster bleibt über anderen Fenstern. Ziehen Sie es, um es zu verschieben, und ziehen Sie an einem Rand, um seine Größe zu ändern</value>
         <comment>Description of the card that chooses between the tray icon, the floating window, or both.</comment>
   </data>
     <data name="Settings_BatteryDisplayTrayIcon" xml:space="preserve">

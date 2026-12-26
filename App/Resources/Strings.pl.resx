@@ -732,7 +732,7 @@ Aby je ponownie włączyć, usuń zasady systemu ograniczające automatyczne uru
         <comment>Header of the card on the Settings page that chooses between the tray icon, the floating window, or both.</comment>
   </data>
     <data name="Settings_BatteryDisplayDescription" xml:space="preserve">
-    <value>Pływające okno pozostaje nad innymi oknami. Przeciągnij je, aby je przesunąć, obróć nad nim kółko myszy, aby zmienić jego rozmiar</value>
+    <value>Pływające okno pozostaje nad innymi oknami. Przeciągnij je, aby je przesunąć, przeciągnij krawędź, aby zmienić jego rozmiar</value>
         <comment>Description of the card that chooses between the tray icon, the floating window, or both.</comment>
   </data>
     <data name="Settings_BatteryDisplayTrayIcon" xml:space="preserve">

@@ -48,7 +48,7 @@ Windows keeps tray icons small. For a bigger number, choose "Floating window" or
 on the "Settings" page:
 
 - It stays on top of other windows, except full-screen apps.
-- Drag it anywhere, also onto the taskbar. Turn the mouse wheel over it to resize it.
+- Drag it anywhere, also onto the taskbar. Drag an edge or corner, or turn the mouse wheel over it, to resize it.
 - It uses the font, colour and background of the tray icon, and follows your battery levels.
 - Click it to open the battery details, or double-click it if "Double click activation" is on.
 

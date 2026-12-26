@@ -14,7 +14,8 @@ namespace Percentage.App;
 
 /// <summary>
 ///     Shows the battery percentage on top of other windows, in the look of the tray icon but without its size
-///     limit. Drag it to move it, turn the mouse wheel to resize it, click it like the tray icon for the details.
+///     limit. Drag it to move it, drag an edge or turn the mouse wheel to resize it, click it like the tray icon for
+///     the details.
 /// </summary>
 internal sealed partial class FloatingWindow : Window
 {
@@ -26,12 +27,8 @@ internal sealed partial class FloatingWindow : Window
     // WM_APP. Windows sends it when a full-screen app opens or closes.
     private const int AppBarMessage = 0x8000;
 
-    private readonly Border _background = new()
-    {
-        CornerRadius = NotifyIconExtensions.IconCornerRadius,
-        Height = NotifyIconExtensions.IconSize,
-        Padding = new Thickness(3, 0, 3, 0)
-    };
+    // WM_NCACTIVATE
+    private const int ActivateFrameMessage = 0x86;
 
     // A field, because Windows keeps calling it.
     private readonly WinEventHandler _onForegroundChanged;
@@ -46,11 +43,11 @@ internal sealed partial class FloatingWindow : Window
     private IntPtr _handle;
     private bool _isBehindFullScreenApp;
     private bool _isDragged;
+    private bool _isMoved;
+    private Rect _dragStart;
 
     internal FloatingWindow()
     {
-        AllowsTransparency = true;
-        Background = Brushes.Transparent;
         ResizeMode = ResizeMode.NoResize;
         ShowActivated = false;
         ShowInTaskbar = false;
@@ -61,19 +58,28 @@ internal sealed partial class FloatingWindow : Window
 
         _onForegroundChanged = (_, _, _, _, _, _, _) => UpdateZOrder();
 
-        _background.Child = _textBlock;
-        Content = new Viewbox { Child = _background };
+        Content = new Viewbox
+        {
+            Child = new Border
+            {
+                Child = _textBlock, Height = NotifyIconExtensions.IconSize, Padding = new Thickness(3, 0, 3, 0)
+            }
+        };
     }
 
     internal void Update(TrayLook look, BatteryDecision decision, string toolTip)
     {
         look.SetText(_textBlock, decision.FloatingWindowText);
-        _background.Background = look.Background ?? BrushExtensions.TaskbarBrush;
         ToolTip = toolTip;
 
-        var bounds = Default.FloatingWindowBounds;
-        Height = bounds.IsEmpty ? DefaultHeight : Math.Clamp(bounds.Height, MinimumHeight, MaximumHeight);
+        if (!_isDragged)
+        {
+            var bounds = Default.FloatingWindowBounds;
+            Height = bounds.IsEmpty ? DefaultHeight : Math.Clamp(bounds.Height, MinimumHeight, MaximumHeight);
+        }
+
         Show();
+        SetBackground(look.Background);
 
         // Windows can minimize it, for example with a screen that is disconnected.
         WindowState = WindowState.Normal;
@@ -89,6 +95,25 @@ internal sealed partial class FloatingWindow : Window
         // Every time, because its screen may be connected again, or not any more.
         MoveToSavedPlace();
     }
+
+    /// <summary>Shows <paramref name="colour" />, or for <c>null</c> the acrylic of the main window.</summary>
+    private void SetBackground(Brush? colour)
+    {
+        // The automatic text colour follows the taskbar, not the theme of the apps.
+        const int darkMode = 20;
+        _ = SetWindowAttribute(darkMode, BrushExtensions.IsTaskbarLight ? 0 : 1);
+
+        // Windows 11 21H2 does not have it. Windows replaces it with a colour while transparency effects are off.
+        const int backdropType = 38;
+        const int none = 1;
+        const int acrylic = 3;
+        var isAcrylic = colour is null && !SystemParameters.HighContrast;
+        isAcrylic = SetWindowAttribute(backdropType, isAcrylic ? acrylic : none) && isAcrylic;
+        Background = isAcrylic ? Brushes.Transparent : colour ?? BrushExtensions.TaskbarBrush;
+    }
+
+    private bool SetWindowAttribute(int attribute, int value) =>
+        DwmSetWindowAttribute(_handle, attribute, ref value, sizeof(int)) == 0;
 
     private void MoveToSavedPlace()
     {
@@ -165,7 +190,20 @@ internal sealed partial class FloatingWindow : Window
         const int toolWindow = 0x80;
         _handle = new WindowInteropHelper(this).Handle;
         _ = SetWindowLong(_handle, extendedStyle, GetWindowLong(_handle, extendedStyle) | toolWindow);
-        HwndSource.FromHwnd(_handle)!.AddHook(OnMessage);
+        var source = HwndSource.FromHwnd(_handle)!;
+        source.AddHook(OnMessage);
+
+        // Lets the acrylic show through. Drawn without the graphics card, because the window could stay blank with it
+        // (see MessageBoxExtensions).
+        source.CompositionTarget!.BackgroundColor = Colors.Transparent;
+        source.CompositionTarget.RenderMode = RenderMode.SoftwareOnly;
+        var wholeWindow = new Margins { Left = -1, Right = -1, Top = -1, Bottom = -1 };
+        _ = DwmExtendFrameIntoClientArea(_handle, ref wholeWindow);
+
+        const int cornerPreference = 33;
+        const int round = 2;
+        _ = SetWindowAttribute(cornerPreference, round);
+        _ = DefWindowProc(_handle, ActivateFrameMessage, 1, -1);
 
         if (Default.FloatingWindowBounds is { IsEmpty: false } bounds)
         {
@@ -189,6 +227,43 @@ internal sealed partial class FloatingWindow : Window
 
     private IntPtr OnMessage(IntPtr window, int message, IntPtr wParam, IntPtr lParam, ref bool handled)
     {
+        // Windows shows acrylic only in the active window, and this one almost never is.
+        if (message == ActivateFrameMessage)
+        {
+            handled = true;
+            return DefWindowProc(window, message, 1, lParam);
+        }
+
+        const int sizing = 0x214;
+        const int moving = 0x216;
+        if (_isDragged && message is (sizing or moving))
+        {
+            // Left, top, right, bottom.
+            var sides = new int[4];
+            Marshal.Copy(lParam, sides, 0, sides.Length);
+            var size = new Vector(sides[2] - sides[0], sides[3] - sides[1]);
+            var edge = message == sizing ? wParam.ToInt32() : 0;
+            var scale = VisualTreeHelper.GetDpi(this).DpiScaleX;
+
+            // Stays set when the user cancels with Esc, so that it does not count as a click.
+            var distance = GetDragDistance(_dragStart, new Point(sides[0], sides[1]), size, edge) / scale;
+            _isMoved |= Math.Abs(distance.X) >= SystemParameters.MinimumHorizontalDragDistance ||
+                        Math.Abs(distance.Y) >= SystemParameters.MinimumVerticalDragDistance;
+            if (message == sizing)
+            {
+                var area = Resize(_dragStart, size, edge, scale);
+                sides =
+                [
+                    (int)Math.Round(area.Left), (int)Math.Round(area.Top), (int)Math.Round(area.Right),
+                    (int)Math.Round(area.Bottom)
+                ];
+                Marshal.Copy(sides, 0, lParam, sides.Length);
+                handled = true;
+            }
+
+            return handled ? 1 : 0;
+        }
+
         const int fullScreenApp = 2;
         if (message == AppBarMessage && wParam == fullScreenApp)
         {
@@ -234,31 +309,124 @@ internal sealed partial class FloatingWindow : Window
     {
         base.OnMouseLeftButtonDown(e);
 
-        var start = PointToScreen(new Point());
+        var edge = GetEdge(e.GetPosition(this), RenderSize);
+        var scale = VisualTreeHelper.GetDpi(this).DpiScaleX;
+        _dragStart = new Rect(PointToScreen(new Point()), new Size(ActualWidth * scale, ActualHeight * scale));
+        _isMoved = false;
         _isDragged = true;
         try
         {
-            DragMove();
+            if (edge == 0)
+            {
+                DragMove();
+            }
+            else
+            {
+                DragEdge(edge);
+            }
         }
         finally
         {
             _isDragged = false;
         }
 
-        var distance = (PointToScreen(new Point()) - start) / VisualTreeHelper.GetDpi(this).DpiScaleX;
-        if (Math.Abs(distance.X) >= SystemParameters.MinimumHorizontalDragDistance ||
-            Math.Abs(distance.Y) >= SystemParameters.MinimumVerticalDragDistance)
+        if (_isMoved)
         {
+            // Cancelled with Esc. The saved place can be on a screen that is disconnected, so keep it.
+            if (PointToScreen(new Point()) == _dragStart.Location &&
+                Math.Abs(ActualHeight * scale - _dragStart.Height) < 1)
+            {
+                return;
+            }
+
             Default.FloatingWindowBounds = GetBounds();
             MoveToSavedPlace();
 
             // Again, because a place over the edge would leave the screen when the window gets smaller.
             Default.FloatingWindowBounds = GetBounds();
+            return;
         }
-        else if (e.ClickCount == (Default.DoubleClickActivation ? 2 : 1))
+
+        // Undoes the few pixels that the mouse slipped.
+        Application.Current.GetNotifyIconWindow().RequestBatteryStatusUpdate();
+        if (e.ClickCount == (Default.DoubleClickActivation ? 2 : 1))
         {
             Application.Current.ActivateMainWindow().NavigateToPage<DetailsPage>();
         }
+    }
+
+    /// <summary>Like <see cref="Window.DragMove" />: returns when the user releases the mouse button.</summary>
+    private void DragEdge(int edge)
+    {
+        const int systemCommand = 0x112;
+        const int size = 0xF000;
+        const int leftButtonUp = 0x202;
+        SizeToContent = SizeToContent.Manual;
+        _ = SendMessage(_handle, systemCommand, size + edge, 0);
+
+        // Windows keeps this message for itself, but WPF waits for it.
+        _ = SendMessage(_handle, leftButtonUp, 0, 0);
+        SizeToContent = SizeToContent.Width;
+    }
+
+    protected override void OnQueryCursor(QueryCursorEventArgs e)
+    {
+        e.Cursor = GetEdge(e.GetPosition(this), RenderSize) switch
+        {
+            1 or 2 => Cursors.SizeWE,
+            3 or 6 => Cursors.SizeNS,
+            4 or 8 => Cursors.SizeNWSE,
+            5 or 7 => Cursors.SizeNESW,
+            _ => Cursors.Arrow
+        };
+        e.Handled = true;
+        base.OnQueryCursor(e);
+    }
+
+    /// <summary>
+    ///     The edge or corner at this point as Windows counts them (WMSZ_): 1 is left and 2 right, plus 3 for the top or
+    ///     6 for the bottom. 0 is the middle.
+    /// </summary>
+    internal static int GetEdge(Point point, Size size)
+    {
+        // Leaves half of a very small window for moving it.
+        var border = Math.Min(6, size.Height / 4);
+        if (point.X >= border && point.X < size.Width - border &&
+            point.Y >= border && point.Y < size.Height - border)
+        {
+            return 0;
+        }
+
+        // Corners reach further along the edges, to be easier to hit.
+        var corner = border * 2;
+        var column = point.X < corner ? 1 : point.X >= size.Width - corner ? 2 : 0;
+        var row = point.Y < corner ? 1 : point.Y >= size.Height - corner ? 2 : 0;
+        return row * 3 + column;
+    }
+
+    /// <summary>
+    ///     How far the user dragged, in pixels. For an edge (0 is moving) only its own direction counts, because the
+    ///     other one follows the proportions.
+    /// </summary>
+    internal static Vector GetDragDistance(Rect start, Point location, Vector size, int edge) => edge == 0
+        ? location - start.Location
+        : new Vector(edge % 3 == 0 ? 0 : size.X - start.Width, edge / 3 == 0 ? 0 : size.Y - start.Height);
+
+    /// <summary>
+    ///     Keeps the proportions of <paramref name="start" /> while the user drags an edge to <paramref name="size" />.
+    ///     The opposite edge or corner stays where it is. In pixels.
+    /// </summary>
+    internal static Rect Resize(Rect start, Vector size, int edge, double scale)
+    {
+        var column = edge % 3;
+        var row = edge / 3;
+        var factor = Math.Max(column == 0 ? 0 : size.X / start.Width, row == 0 ? 0 : size.Y / start.Height);
+        var height = Math.Clamp(start.Height * factor, MinimumHeight * scale, MaximumHeight * scale);
+        var width = start.Width * height / start.Height;
+        return new Rect(
+            column switch { 1 => start.Right - width, 2 => start.X, _ => start.X + (start.Width - width) / 2 },
+            row switch { 1 => start.Bottom - height, 2 => start.Y, _ => start.Y + (start.Height - height) / 2 },
+            width, height);
     }
 
     protected override void OnMouseWheel(MouseWheelEventArgs e)
@@ -312,11 +480,32 @@ internal sealed partial class FloatingWindow : Window
     [LibraryImport("user32.dll", EntryPoint = "SetWindowLongW")]
     private static partial int SetWindowLong(IntPtr window, int index, int value);
 
+    [LibraryImport("user32.dll", EntryPoint = "SendMessageW")]
+    private static partial IntPtr SendMessage(IntPtr window, int message, IntPtr wParam, IntPtr lParam);
+
+    [LibraryImport("user32.dll", EntryPoint = "DefWindowProcW")]
+    private static partial IntPtr DefWindowProc(IntPtr window, int message, IntPtr wParam, IntPtr lParam);
+
+    [LibraryImport("dwmapi.dll")]
+    private static partial int DwmSetWindowAttribute(IntPtr window, int attribute, ref int value, int size);
+
+    [LibraryImport("dwmapi.dll")]
+    private static partial int DwmExtendFrameIntoClientArea(IntPtr window, ref Margins margins);
+
     [LibraryImport("user32.dll")]
     private static partial IntPtr GetForegroundWindow();
 
     [LibraryImport("shell32.dll")]
     private static partial IntPtr SHAppBarMessage(int message, ref AppBarData data);
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct Margins
+    {
+        public int Left;
+        public int Right;
+        public int Top;
+        public int Bottom;
+    }
 
     [StructLayout(LayoutKind.Sequential)]
     private struct AppBarData

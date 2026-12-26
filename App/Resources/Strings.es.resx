@@ -732,7 +732,7 @@ Para volver a activarlo, elimina las directivas del sistema que restringen el in
         <comment>Header of the card on the Settings page that chooses between the tray icon, the floating window, or both.</comment>
   </data>
     <data name="Settings_BatteryDisplayDescription" xml:space="preserve">
-    <value>La ventana flotante permanece encima de las demás ventanas. Arrastrar para moverla, girar la rueda del ratón sobre ella para cambiar su tamaño</value>
+    <value>La ventana flotante permanece encima de las demás ventanas. Arrastrar para moverla, arrastrar un borde para cambiar su tamaño</value>
         <comment>Description of the card that chooses between the tray icon, the floating window, or both.</comment>
   </data>
     <data name="Settings_BatteryDisplayTrayIcon" xml:space="preserve">
