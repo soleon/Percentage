@@ -3,7 +3,8 @@
 1. See your battery percentage and charging status in the Windows system tray.
 2. Get Windows notification when your battery is critical, low, high, and full, or at [battery levels](#battery-levels) that you add yourself.
 3. See more battery details such as charge rate, designed capacity and battery health in the main app window.
-4. Send [feedback](#feedback) to the developer from the app.
+4. Show the percentage in a [floating window](#floating-window) that stays on top of other windows.
+5. Send [feedback](#feedback) to the developer from the app.
 
 **Note**: the native battery percentage icon is also available in Windows 11 Build 26200.7019 or Build 26100.7019. See
 more details
@@ -35,12 +36,23 @@ On the "Battery levels" page you can change or delete the levels critical, low, 
 - Each level can show a notification, once each time the battery reaches it. As an alarm, the notification rings and stays on the screen until you close it, or until you plug in or unplug the charger.
 - The tray icon uses the font, colour and background of the global look, or of the level if it has its own. The global look can change while the battery is charging.
 - On the "Settings" page you can add a % sign to the number in the tray icon, and show 100 instead of a battery symbol when the battery is full.
-- The percentage can also be shown in a floating window, instead of the tray icon or in addition to it. It uses the look of the tray icon, stays on top of other windows except full-screen apps, and can be dragged anywhere, also onto the taskbar. Turn the mouse wheel over it to resize it.
 - "Reset levels" brings back the four original levels and the original look.
 
 | Your levels | Edit a level |
 | --- | --- |
 | ![Battery levels page with four original levels and an added one](docs/images/battery-levels.png) | ![Name, percentage and look of an added battery level](docs/images/battery-level-editor.png) |
+
+## Floating window
+
+Windows keeps tray icons small. For a bigger number, choose "Floating window" or "Both" under "Show battery percentage in"
+on the "Settings" page:
+
+- It stays on top of other windows, except full-screen apps.
+- Drag it anywhere, also onto the taskbar. Turn the mouse wheel over it to resize it.
+- It uses the font, colour and background of the tray icon, and follows your battery levels.
+- Click it to open the battery details, or double-click it if "Double click activation" is on.
+
+<img src="docs/images/floating-window.png" width="500" alt="Floating window showing 80% on top of the Settings page">
 
 ## Feedback
 
