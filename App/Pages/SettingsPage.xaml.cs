@@ -92,7 +92,7 @@ public partial class SettingsPage
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            AutoStartDisabledInfoBar.Visibility = Visibility.Visible;
+            AutoStartDisabledInfoBar.IsOpen = true;
 
             // The portable build never has a startup task, so only a packaged failure is an error.
             if (PackageExtensions.IsPackaged)
