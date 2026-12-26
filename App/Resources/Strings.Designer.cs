@@ -416,6 +416,33 @@ namespace Percentage.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Close.
+        /// </summary>
+        public static string Details_TrayIconHintClose {
+            get {
+                return ResourceManager.GetString("Details_TrayIconHintClose", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Windows may hide it behind the arrow next to the clock. Drag it from there onto the taskbar to keep it in view.
+        /// </summary>
+        public static string Details_TrayIconHintMessage {
+            get {
+                return ResourceManager.GetString("Details_TrayIconHintMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tray icon not visible?.
+        /// </summary>
+        public static string Details_TrayIconHintTitle {
+            get {
+                return ResourceManager.GetString("Details_TrayIconHintTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Always send.
         /// </summary>
         public static string ErrorReport_AlwaysSend {

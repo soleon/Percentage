@@ -370,6 +370,21 @@ Bitte schließen Sie laufende Anwendungen oder Hintergrunddienste, um Speicher f
         <comment>Button on the Details page that copies all battery information to the clipboard.</comment>
   </data>
 
+    <data name="Details_TrayIconHintTitle" xml:space="preserve">
+    <value>Tray-Symbol nicht sichtbar?</value>
+        <comment>Title of the hint on the Details page for users whose tray icon is hidden by Windows.</comment>
+  </data>
+
+    <data name="Details_TrayIconHintMessage" xml:space="preserve">
+    <value>Windows blendet es eventuell hinter dem Pfeil neben der Uhr aus. Ziehen Sie es von dort auf die Taskleiste, damit es sichtbar bleibt.</value>
+        <comment>Explains how to move the tray icon from the hidden icons of Windows onto the taskbar.</comment>
+  </data>
+
+    <data name="Details_TrayIconHintClose" xml:space="preserve">
+    <value>Schließen</value>
+        <comment>Name of the X button that closes the hint about the hidden tray icon.</comment>
+  </data>
+
     <!-- Battery information labels (Details page) -->
     <data name="Battery_Health" xml:space="preserve">
     <value>Akkuzustand</value>

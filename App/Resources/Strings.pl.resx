@@ -370,6 +370,21 @@ Rozważ zamknięcie uruchomionych aplikacji lub usług w tle, aby zwolnić pami�
         <comment>Button on the Details page that copies all battery information to the clipboard.</comment>
   </data>
 
+    <data name="Details_TrayIconHintTitle" xml:space="preserve">
+    <value>Nie widać ikony w zasobniku?</value>
+        <comment>Title of the hint on the Details page for users whose tray icon is hidden by Windows.</comment>
+  </data>
+
+    <data name="Details_TrayIconHintMessage" xml:space="preserve">
+    <value>System Windows może ukrywać ją za strzałką obok zegara. Przeciągnij ją stamtąd na pasek zadań, aby była zawsze widoczna.</value>
+        <comment>Explains how to move the tray icon from the hidden icons of Windows onto the taskbar.</comment>
+  </data>
+
+    <data name="Details_TrayIconHintClose" xml:space="preserve">
+    <value>Zamknij</value>
+        <comment>Name of the X button that closes the hint about the hidden tray icon.</comment>
+  </data>
+
     <!-- Battery information labels (Details page) -->
     <data name="Battery_Health" xml:space="preserve">
     <value>Stan baterii</value>

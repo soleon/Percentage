@@ -108,6 +108,9 @@
         <Setting Name="ShowPercentSign" Type="System.Boolean" Scope="User">
             <Value Profile="(Default)">False</Value>
         </Setting>
+        <Setting Name="ShowTrayIconHint" Type="System.Boolean" Scope="User">
+            <Value Profile="(Default)">True</Value>
+        </Setting>
         <Setting Name="BatteryDisplay" Type="Percentage.App.Services.BatteryDisplay" Scope="User">
             <Value Profile="(Default)">TrayIcon</Value>
         </Setting>

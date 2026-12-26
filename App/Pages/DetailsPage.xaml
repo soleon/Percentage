@@ -4,9 +4,62 @@
       xmlns:controls="clr-namespace:Percentage.App.Controls"
       xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
       xmlns:loc="clr-namespace:Percentage.App.Localization"
+      xmlns:properties="clr-namespace:Percentage.App.Properties"
+      xmlns:services="clr-namespace:Percentage.App.Services"
       DataContext="{Binding RelativeSource={RelativeSource Self}, Mode=OneTime}"
       Title="{loc:Localize Details_PageTitle}">
     <StackPanel>
+
+        <!-- Windows hides new tray icons. The hint stays closed once the user closes it. -->
+        <Border Margin="0,0,0,20">
+            <Border.Style>
+                <Style TargetType="Border">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding ShowTrayIconHint, Source={x:Static properties:Settings.Default}}"
+                                     Value="False">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding BatteryDisplay, Source={x:Static properties:Settings.Default}}"
+                                     Value="{x:Static services:BatteryDisplay.FloatingWindow}">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
+            <ui:Card>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <ui:SymbolIcon Symbol="Info20"
+                                   FontSize="20"
+                                   VerticalAlignment="Top"
+                                   Margin="0,0,14,0" />
+                    <StackPanel Grid.Column="1">
+                        <ui:TextBlock FontTypography="BodyStrong"
+                                      Text="{loc:Localize Details_TrayIconHintTitle}" />
+                        <ui:TextBlock Text="{loc:Localize Details_TrayIconHintMessage}" />
+                        <Image Source="pack://application:,,,/TrayIconHint.png"
+                               Width="209"
+                               HorizontalAlignment="Left"
+                               Margin="0,12,0,0"
+                               RenderOptions.BitmapScalingMode="HighQuality" />
+                    </StackPanel>
+                    <ui:Button Grid.Column="2"
+                               Appearance="Transparent"
+                               Icon="{ui:SymbolIcon Dismiss20}"
+                               ToolTip="{loc:Localize Details_TrayIconHintClose}"
+                               AutomationProperties.Name="{loc:Localize Details_TrayIconHintClose}"
+                               Padding="4"
+                               Margin="12,-4,0,0"
+                               VerticalAlignment="Top"
+                               Click="OnTrayIconHintCloseButtonClick" />
+                </Grid>
+            </ui:Card>
+        </Border>
+
         <controls:BatteryInformation x:Name="BatteryInformation"
                                      x:FieldModifier="private" />
         <Grid>

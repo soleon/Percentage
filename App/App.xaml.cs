@@ -32,6 +32,7 @@ public partial class App
     internal const BatteryDisplay DefaultBatteryDisplay = BatteryDisplay.TrayIcon;
     internal const bool DefaultShowFullAsNumber = false;
     internal const bool DefaultShowPercentSign = false;
+    internal const bool DefaultShowTrayIconHint = true;
     internal const bool DefaultShutDownWithoutConfirmation = false;
     internal const string DefaultTrayIconFontFamily = "Microsoft Sans Serif";
     internal const int DefaultTrayIconFontSize = 15;

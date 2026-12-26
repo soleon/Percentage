@@ -370,6 +370,21 @@ Considere fechar alguns aplicativos ou serviços em segundo plano para liberar m
         <comment>Button on the Details page that copies all battery information to the clipboard.</comment>
   </data>
 
+    <data name="Details_TrayIconHintTitle" xml:space="preserve">
+    <value>O ícone da bandeja não aparece?</value>
+        <comment>Title of the hint on the Details page for users whose tray icon is hidden by Windows.</comment>
+  </data>
+
+    <data name="Details_TrayIconHintMessage" xml:space="preserve">
+    <value>O Windows pode ocultá-lo atrás da seta ao lado do relógio. Arraste-o de lá para a barra de tarefas para mantê-lo visível.</value>
+        <comment>Explains how to move the tray icon from the hidden icons of Windows onto the taskbar.</comment>
+  </data>
+
+    <data name="Details_TrayIconHintClose" xml:space="preserve">
+    <value>Fechar</value>
+        <comment>Name of the X button that closes the hint about the hidden tray icon.</comment>
+  </data>
+
     <!-- Battery information labels (Details page) -->
     <data name="Battery_Health" xml:space="preserve">
     <value>Saúde da bateria</value>

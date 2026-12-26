@@ -370,6 +370,21 @@
         <comment>Button on the Details page that copies all battery information to the clipboard.</comment>
   </data>
 
+    <data name="Details_TrayIconHintTitle" xml:space="preserve">
+    <value>אם אייקון המגש לא מוצג</value>
+        <comment>Title of the hint on the Details page for users whose tray icon is hidden by Windows.</comment>
+  </data>
+
+    <data name="Details_TrayIconHintMessage" xml:space="preserve">
+    <value>ייתכן שהוא מוסתר מאחורי החץ שליד השעון. גרור אותו משם אל שורת המשימות כדי שיישאר מוצג</value>
+        <comment>Explains how to move the tray icon from the hidden icons of Windows onto the taskbar.</comment>
+  </data>
+
+    <data name="Details_TrayIconHintClose" xml:space="preserve">
+    <value>סגור</value>
+        <comment>Name of the X button that closes the hint about the hidden tray icon.</comment>
+  </data>
+
     <!-- Battery information labels (Details page) -->
     <data name="Battery_Health" xml:space="preserve">
     <value>בריאות הסוללה</value>

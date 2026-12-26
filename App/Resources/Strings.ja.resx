@@ -370,6 +370,21 @@
         <comment>Button on the Details page that copies all battery information to the clipboard.</comment>
   </data>
 
+    <data name="Details_TrayIconHintTitle" xml:space="preserve">
+    <value>トレイアイコンが見えない場合</value>
+        <comment>Title of the hint on the Details page for users whose tray icon is hidden by Windows.</comment>
+  </data>
+
+    <data name="Details_TrayIconHintMessage" xml:space="preserve">
+    <value>時計の横にある矢印の中に隠れていることがあります。そこからタスクバーにドラッグすると、常に表示されます。</value>
+        <comment>Explains how to move the tray icon from the hidden icons of Windows onto the taskbar.</comment>
+  </data>
+
+    <data name="Details_TrayIconHintClose" xml:space="preserve">
+    <value>閉じる</value>
+        <comment>Name of the X button that closes the hint about the hidden tray icon.</comment>
+  </data>
+
     <!-- Battery information labels (Details page) -->
     <data name="Battery_Health" xml:space="preserve">
     <value>バッテリー状態</value>

@@ -444,6 +444,18 @@ namespace Percentage.App.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        public bool ShowTrayIconHint {
+            get {
+                return ((bool)(this["ShowTrayIconHint"]));
+            }
+            set {
+                this["ShowTrayIconHint"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("TrayIcon")]
         public global::Percentage.App.Services.BatteryDisplay BatteryDisplay {
             get {

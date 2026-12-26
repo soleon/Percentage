@@ -58,6 +58,7 @@
         </PackageReference>
         <InternalsVisibleTo Include="Percentage.App.Tests"/>
         <Resource Include="Icon.png"/>
+        <Resource Include="TrayIconHint.png"/>
         <Compile Update="Properties\Settings.Designer.cs">
             <DesignTimeSharedInput>True</DesignTimeSharedInput>
             <AutoGen>True</AutoGen>
