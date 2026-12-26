@@ -444,6 +444,30 @@ namespace Percentage.App.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool ClickOpensPowerSettings {
+            get {
+                return ((bool)(this["ClickOpensPowerSettings"]));
+            }
+            set {
+                this["ClickOpensPowerSettings"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool FloatingWindowShowsTime {
+            get {
+                return ((bool)(this["FloatingWindowShowsTime"]));
+            }
+            set {
+                this["FloatingWindowShowsTime"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("True")]
         public bool ShowTrayIconHint {
             get {

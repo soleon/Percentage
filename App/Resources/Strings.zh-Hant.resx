@@ -762,6 +762,22 @@
     <value>兩者</value>
         <comment>Choice: show the battery percentage in the tray icon and in the floating window.</comment>
   </data>
+    <data name="Settings_FloatingWindowShowsTime" xml:space="preserve">
+    <value>在浮動視窗中顯示剩餘時間</value>
+        <comment>Header of the switch that adds the remaining time to the floating window.</comment>
+  </data>
+    <data name="Settings_FloatingWindowShowsTimeDescription" xml:space="preserve">
+    <value>在 Windows 能夠估算時，顯示距離電量耗盡或充飽的小時和分鐘</value>
+        <comment>Description below the switch for the remaining time. The window shows it as 2:35.</comment>
+  </data>
+    <data name="Settings_ClickOpensPowerSettings" xml:space="preserve">
+    <value>按一下開啟 Windows 電池設定</value>
+        <comment>Header of the switch that lets a click open the battery settings of Windows.</comment>
+  </data>
+    <data name="Settings_ClickOpensPowerSettingsDescription" xml:space="preserve">
+    <value>按一下系統匣圖示或浮動視窗時開啟 Windows 設定，而不是電池詳細資料</value>
+        <comment>Description below the switch for the battery settings of Windows.</comment>
+  </data>
     <data name="Levels_Alarm" xml:space="preserve">
     <value>警報</value>
         <comment>Label of the switch that makes the notification of a battery level ring like an alarm clock.</comment>

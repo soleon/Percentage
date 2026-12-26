@@ -962,6 +962,24 @@ namespace Percentage.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Open Windows battery settings on click.
+        /// </summary>
+        public static string Settings_ClickOpensPowerSettings {
+            get {
+                return ResourceManager.GetString("Settings_ClickOpensPowerSettings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A click on the tray icon or the floating window opens the Windows settings instead of the battery details.
+        /// </summary>
+        public static string Settings_ClickOpensPowerSettingsDescription {
+            get {
+                return ResourceManager.GetString("Settings_ClickOpensPowerSettingsDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Double click activation.
         /// </summary>
         public static string Settings_DoubleClickActivation {
@@ -976,6 +994,24 @@ namespace Percentage.App.Resources {
         public static string Settings_DoubleClickActivationDescription {
             get {
                 return ResourceManager.GetString("Settings_DoubleClickActivationDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remaining time in the floating window.
+        /// </summary>
+        public static string Settings_FloatingWindowShowsTime {
+            get {
+                return ResourceManager.GetString("Settings_FloatingWindowShowsTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Shows the hours and minutes until the battery is empty or full, when Windows can estimate them.
+        /// </summary>
+        public static string Settings_FloatingWindowShowsTimeDescription {
+            get {
+                return ResourceManager.GetString("Settings_FloatingWindowShowsTimeDescription", resourceCulture);
             }
         }
         

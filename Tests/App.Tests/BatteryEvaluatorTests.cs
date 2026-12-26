@@ -1,5 +1,6 @@
 ﻿using System.Globalization;
 using System.Windows;
+using Percentage.App.Extensions;
 
 namespace Percentage.App.Tests;
 
@@ -8,6 +9,9 @@ public sealed class BatteryEvaluatorTests
     private static readonly CultureInfo Invariant = CultureInfo.InvariantCulture;
 
     private readonly IReadOnlyList<BatteryLevel> _levels = BatteryLevelSettings.CreateDefault().Levels;
+
+    // The texts follow the language of the PC.
+    public BatteryEvaluatorTests() => CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = Invariant;
 
     private static BatteryReadings Readings(
         BatteryChargeStatus status = BatteryChargeStatus.High,
@@ -32,6 +36,49 @@ public sealed class BatteryEvaluatorTests
         Assert.True(d.IsCharging);
         Assert.Equal(BatteryLevel.HighId, d.Level?.Id);
         Assert.Equal("80", d.TrayIconText);
+    }
+
+    [Theory]
+    [InlineData(false, 0.5f, 9300, null, 0, "2:35")]
+    [InlineData(false, 0.5f, 59, null, 0, "0:00")]
+    [InlineData(false, 0.5f, 90000, null, 0, "25:00")]
+    [InlineData(false, 0.5f, -1, null, 0, null)] // Windows has no estimate.
+    [InlineData(false, 1f, 18000, null, 0, "5:00")]
+    [InlineData(true, 0.8f, -1, 8000, 40000, "1:15")]
+    [InlineData(true, 0.99f, -1, 8000, 52000, "0:00")] // Over its reported capacity.
+    [InlineData(true, 0.8f, -1, 0, 40000, null)]
+    [InlineData(true, 1f, -1, 8000, 49900, null)]
+    public void The_floating_window_shows_the_remaining_time(bool isCharging, float percent, int seconds,
+        int? rate, int remaining, string? expected) =>
+        Assert.Equal(expected, BatteryEvaluator.Evaluate(
+            Readings(isCharging ? BatteryChargeStatus.Charging : BatteryChargeStatus.High, percent: percent,
+                seconds: seconds, rateMilliwatts: rate, fullMwh: 50000, remainingMwh: remaining),
+            _levels, Invariant).FloatingWindowTime);
+
+    [Theory]
+    [InlineData(0.5f, -8000, 50000, "50% on battery|1 hour remaining|Charge Rate: \u200E-8000 mW|Battery Health: \u200E{0}")]
+    [InlineData(0.5f, 0, null, "50% on battery|1 hour remaining")]
+    [InlineData(0.5f, null, 0, "50% on battery|1 hour remaining")]
+    [InlineData(1f, null, 50000, "Your battery is fully charged|Battery Health: \u200E{0}")]
+    public void The_tooltip_adds_the_charge_rate_and_the_health(float percent, int? rate, int? design, string expected)
+    {
+        var readings = Readings(percent: percent, rateMilliwatts: rate, fullMwh: 40000, designMwh: design);
+
+        Assert.Equal(
+            string.Format(Invariant, expected, ReadableExtensions.GetReadablePercent(0.8)).Replace("|", Environment.NewLine),
+            BatteryEvaluator.GetTooltip(readings, BatteryEvaluator.Evaluate(readings, _levels, Invariant)));
+    }
+
+    [Fact]
+    public void The_tooltip_leaves_out_lines_that_Windows_would_cut_off()
+    {
+        var readings = Readings(rateMilliwatts: -8000, fullMwh: 40000, designMwh: 50000);
+        var decision = BatteryEvaluator.Evaluate(readings, _levels, Invariant) with { TooltipBody = new string('a', 87) };
+
+        var tooltip = BatteryEvaluator.GetTooltip(readings, decision);
+
+        Assert.EndsWith("mW", tooltip);
+        Assert.Equal(127, tooltip.Length);
     }
 
     [Fact]

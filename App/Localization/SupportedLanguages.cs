@@ -34,6 +34,7 @@ public static class SupportedLanguages
         new("it", "Italiano"),
         new("pl", "Polski"),
         new("pt-BR", "Português (Brasil)"),
+        new("pt-PT", "Português (Portugal)"),
         new("ru", "Русский"),
         // TODO(ar, he): RTL layout pass — apply FlowDirection from LocalizationManager.Culture, audit NavigationView/tray menu/Settings cards.
         new("ar", "العربية"),

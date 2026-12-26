@@ -14,6 +14,12 @@ internal static class ReadableExtensions
         fraction.ToString("P", CultureInfo.CurrentCulture).Replace("\u061C", string.Empty);
 
     /// <summary>
+    ///     Formats a charge rate, without the Arabic letter mark that .NET adds before the minus sign.
+    /// </summary>
+    internal static string GetReadableChargeRate(int milliwatts) =>
+        $"{milliwatts} mW".Replace("\u061C", string.Empty);
+
+    /// <summary>
     ///     Formats a <see cref="TimeSpan" /> as a localised "X hours Y minutes" string. Used by both
     ///     the battery evaluator and the Details page so they speak the same vocabulary.
     /// </summary>

@@ -762,6 +762,22 @@ Aby je ponownie włączyć, usuń zasady systemu ograniczające automatyczne uru
     <value>Jedno i drugie</value>
         <comment>Choice: show the battery percentage in the tray icon and in the floating window.</comment>
   </data>
+    <data name="Settings_FloatingWindowShowsTime" xml:space="preserve">
+    <value>Pozostały czas w pływającym oknie</value>
+        <comment>Header of the switch that adds the remaining time to the floating window.</comment>
+  </data>
+    <data name="Settings_FloatingWindowShowsTimeDescription" xml:space="preserve">
+    <value>Pokazuje godziny i minuty do rozładowania lub pełnego naładowania baterii, jeśli system Windows może je oszacować</value>
+        <comment>Description below the switch for the remaining time. The window shows it as 2:35.</comment>
+  </data>
+    <data name="Settings_ClickOpensPowerSettings" xml:space="preserve">
+    <value>Otwieraj ustawienia baterii systemu Windows kliknięciem</value>
+        <comment>Header of the switch that lets a click open the battery settings of Windows.</comment>
+  </data>
+    <data name="Settings_ClickOpensPowerSettingsDescription" xml:space="preserve">
+    <value>Kliknięcie ikony w zasobniku lub pływającego okna otwiera ustawienia systemu Windows zamiast szczegółów baterii</value>
+        <comment>Description below the switch for the battery settings of Windows.</comment>
+  </data>
     <data name="Levels_Alarm" xml:space="preserve">
     <value>Alarm</value>
         <comment>Label of the switch that makes the notification of a battery level ring like an alarm clock.</comment>

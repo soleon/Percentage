@@ -26,7 +26,9 @@ public partial class App
     internal const string DefaultBatteryChargingColour = "#FF10893E";
     internal const string DefaultBatteryCriticalColour = "#FFE81123";
     internal const string DefaultBatteryLowColour = "#FFCA5010";
+    internal const bool DefaultClickOpensPowerSettings = false;
     internal const bool DefaultDoubleClickActivation = false;
+    internal const bool DefaultFloatingWindowShowsTime = false;
     internal const bool DefaultHideAtStartup = false;
     internal const bool DefaultSendErrorReports = false;
     internal const BatteryDisplay DefaultBatteryDisplay = BatteryDisplay.TrayIcon;

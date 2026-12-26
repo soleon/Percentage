@@ -762,6 +762,22 @@ To re-enable it, remove any system policies that restrict auto start, and go to 
     <value>Both</value>
         <comment>Choice: show the battery percentage in the tray icon and in the floating window.</comment>
   </data>
+    <data name="Settings_FloatingWindowShowsTime" xml:space="preserve">
+    <value>Remaining time in the floating window</value>
+        <comment>Header of the switch that adds the remaining time to the floating window.</comment>
+  </data>
+    <data name="Settings_FloatingWindowShowsTimeDescription" xml:space="preserve">
+    <value>Shows the hours and minutes until the battery is empty or full, when Windows can estimate them</value>
+        <comment>Description below the switch for the remaining time. The window shows it as 2:35.</comment>
+  </data>
+    <data name="Settings_ClickOpensPowerSettings" xml:space="preserve">
+    <value>Open Windows battery settings on click</value>
+        <comment>Header of the switch that lets a click open the battery settings of Windows.</comment>
+  </data>
+    <data name="Settings_ClickOpensPowerSettingsDescription" xml:space="preserve">
+    <value>A click on the tray icon or the floating window opens the Windows settings instead of the battery details</value>
+        <comment>Description below the switch for the battery settings of Windows.</comment>
+  </data>
     <data name="Levels_Alarm" xml:space="preserve">
     <value>Alarm</value>
         <comment>Label of the switch that makes the notification of a battery level ring like an alarm clock.</comment>

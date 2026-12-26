@@ -199,7 +199,7 @@ public class BatteryInformation : KeyValueItemsControl
                         : Strings.Battery_ValueUnknown;
                 }
 
-                _chargeRate.Value = rate + " mW";
+                _chargeRate.Value = ReadableExtensions.GetReadableChargeRate(rate.Value);
                 break;
         }
 
@@ -216,15 +216,9 @@ public class BatteryInformation : KeyValueItemsControl
         _fullChargeCapacity.Value = full is { } fc ? fc + " mWh" : Strings.Battery_ValueUnknown;
         _remainingChargeCapacity.Value = remaining is { } rc ? rc + " mWh" : Strings.Battery_ValueUnknown;
 
-        if (readings.DesignCapacityInMilliwattHours is { } design && full is { } ff)
-        {
-            var health = (double)ff / design;
-            _batteryHealth.Value = ReadableExtensions.GetReadablePercent(health > 1 ? 1 : health);
-        }
-        else
-        {
-            _batteryHealth.Value = Strings.Battery_ValueUnknown;
-        }
+        _batteryHealth.Value = readings.Health is { } health
+            ? ReadableExtensions.GetReadablePercent(health)
+            : Strings.Battery_ValueUnknown;
 
         // Not exposed via BatteryReadings because the evaluator uses BatteryChargeStatus instead;
         // this single direct call is cheap.

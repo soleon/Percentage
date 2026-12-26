@@ -762,6 +762,22 @@ Pour le réactiver, supprimez les stratégies système qui restreignent le déma
     <value>Les deux</value>
         <comment>Choice: show the battery percentage in the tray icon and in the floating window.</comment>
   </data>
+    <data name="Settings_FloatingWindowShowsTime" xml:space="preserve">
+    <value>Temps restant dans la fenêtre flottante</value>
+        <comment>Header of the switch that adds the remaining time to the floating window.</comment>
+  </data>
+    <data name="Settings_FloatingWindowShowsTimeDescription" xml:space="preserve">
+    <value>Affiche les heures et les minutes avant que la batterie soit vide ou pleine, si Windows peut les estimer</value>
+        <comment>Description below the switch for the remaining time. The window shows it as 2:35.</comment>
+  </data>
+    <data name="Settings_ClickOpensPowerSettings" xml:space="preserve">
+    <value>Ouvrir les paramètres de batterie de Windows d'un clic</value>
+        <comment>Header of the switch that lets a click open the battery settings of Windows.</comment>
+  </data>
+    <data name="Settings_ClickOpensPowerSettingsDescription" xml:space="preserve">
+    <value>Un clic sur l'icône de la barre d'état ou sur la fenêtre flottante ouvre les paramètres de Windows au lieu des détails de la batterie</value>
+        <comment>Description below the switch for the battery settings of Windows.</comment>
+  </data>
     <data name="Levels_Alarm" xml:space="preserve">
     <value>Alarme</value>
         <comment>Label of the switch that makes the notification of a battery level ring like an alarm clock.</comment>

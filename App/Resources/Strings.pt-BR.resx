@@ -762,6 +762,22 @@ Para reativá-lo, remova as políticas do sistema que restringem o início autom
     <value>Ambas</value>
         <comment>Choice: show the battery percentage in the tray icon and in the floating window.</comment>
   </data>
+    <data name="Settings_FloatingWindowShowsTime" xml:space="preserve">
+    <value>Tempo restante na janela flutuante</value>
+        <comment>Header of the switch that adds the remaining time to the floating window.</comment>
+  </data>
+    <data name="Settings_FloatingWindowShowsTimeDescription" xml:space="preserve">
+    <value>Mostra as horas e os minutos até a bateria acabar ou carregar por completo, se o Windows puder estimá-los</value>
+        <comment>Description below the switch for the remaining time. The window shows it as 2:35.</comment>
+  </data>
+    <data name="Settings_ClickOpensPowerSettings" xml:space="preserve">
+    <value>Abrir as configurações de bateria do Windows com um clique</value>
+        <comment>Header of the switch that lets a click open the battery settings of Windows.</comment>
+  </data>
+    <data name="Settings_ClickOpensPowerSettingsDescription" xml:space="preserve">
+    <value>Um clique no ícone da bandeja ou na janela flutuante abre as configurações do Windows em vez dos detalhes da bateria</value>
+        <comment>Description below the switch for the battery settings of Windows.</comment>
+  </data>
     <data name="Levels_Alarm" xml:space="preserve">
     <value>Alarme</value>
         <comment>Label of the switch that makes the notification of a battery level ring like an alarm clock.</comment>

@@ -25,7 +25,7 @@
         <!-- For ShrinkSelfContainedPublish below: restore the trimmer, and skip its warnings about code it keeps whole. -->
         <_RequiresILLinkPack>true</_RequiresILLinkPack>
         <SuppressTrimAnalysisWarnings>true</SuppressTrimAnalysisWarnings>
-        <SatelliteResourceLanguages>es;fr;de;pt-BR;ja;ru;zh-Hans;zh-Hant;it;ko;pl;he;ar</SatelliteResourceLanguages>
+        <SatelliteResourceLanguages>es;fr;de;pt-BR;pt-PT;ja;ru;zh-Hans;zh-Hant;it;ko;pl;he;ar</SatelliteResourceLanguages>
     </PropertyGroup>
     <!-- Error reports then contain line numbers, with paths that do not depend on the build PC. -->
     <PropertyGroup Condition="'$(Configuration)' == 'Release'">

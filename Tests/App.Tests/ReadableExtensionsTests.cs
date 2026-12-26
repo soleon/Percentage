@@ -12,13 +12,14 @@ public sealed class ReadableExtensionsTests
         Assert.StartsWith("33 ", ReadableExtensions.GetReadableTimeSpan(TimeSpan.FromHours(33)));
 
     [Fact]
-    public void GetReadablePercent_leaves_out_the_Arabic_letter_mark()
+    public void Percentages_and_charge_rates_leave_out_the_Arabic_letter_mark()
     {
         var culture = CultureInfo.CurrentCulture;
         try
         {
             CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("ar");
             Assert.DoesNotContain('\u061C', ReadableExtensions.GetReadablePercent(0.8));
+            Assert.DoesNotContain('\u061C', ReadableExtensions.GetReadableChargeRate(-8000));
         }
         finally
         {

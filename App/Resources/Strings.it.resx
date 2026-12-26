@@ -762,6 +762,22 @@ Per riattivarlo, rimuovi eventuali criteri di sistema che limitano l'avvio autom
     <value>Entrambe</value>
         <comment>Choice: show the battery percentage in the tray icon and in the floating window.</comment>
   </data>
+    <data name="Settings_FloatingWindowShowsTime" xml:space="preserve">
+    <value>Tempo rimanente nella finestra mobile</value>
+        <comment>Header of the switch that adds the remaining time to the floating window.</comment>
+  </data>
+    <data name="Settings_FloatingWindowShowsTimeDescription" xml:space="preserve">
+    <value>Mostra le ore e i minuti fino a batteria scarica o carica, se Windows può stimarli</value>
+        <comment>Description below the switch for the remaining time. The window shows it as 2:35.</comment>
+  </data>
+    <data name="Settings_ClickOpensPowerSettings" xml:space="preserve">
+    <value>Apri le impostazioni batteria di Windows con un clic</value>
+        <comment>Header of the switch that lets a click open the battery settings of Windows.</comment>
+  </data>
+    <data name="Settings_ClickOpensPowerSettingsDescription" xml:space="preserve">
+    <value>Un clic sull'icona della barra delle applicazioni o sulla finestra mobile apre le impostazioni di Windows invece dei dettagli della batteria</value>
+        <comment>Description below the switch for the battery settings of Windows.</comment>
+  </data>
     <data name="Levels_Alarm" xml:space="preserve">
     <value>Allarme</value>
         <comment>Label of the switch that makes the notification of a battery level ring like an alarm clock.</comment>

@@ -6,7 +6,6 @@ using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
 using Percentage.App.Extensions;
-using Percentage.App.Pages;
 using Percentage.App.Services;
 using static Percentage.App.Properties.Settings;
 
@@ -39,6 +38,11 @@ internal sealed partial class FloatingWindow : Window
         Margin = new Thickness(0, -16, 0, -16), VerticalAlignment = VerticalAlignment.Center
     };
 
+    private readonly TextBlock _timeText = new()
+    {
+        Margin = new Thickness(4, -16, 0, -16), VerticalAlignment = VerticalAlignment.Center
+    };
+
     private IntPtr _foregroundHook;
     private IntPtr _handle;
     private bool _isBehindFullScreenApp;
@@ -60,9 +64,10 @@ internal sealed partial class FloatingWindow : Window
 
         Content = new Viewbox
         {
-            Child = new Border
+            Child = new StackPanel
             {
-                Child = _textBlock, Height = NotifyIconExtensions.IconSize, Padding = new Thickness(3, 0, 3, 0)
+                Children = { _textBlock, _timeText }, Height = NotifyIconExtensions.IconSize,
+                Margin = new Thickness(3, 0, 3, 0), Orientation = Orientation.Horizontal
             }
         };
     }
@@ -70,6 +75,10 @@ internal sealed partial class FloatingWindow : Window
     internal void Update(TrayLook look, BatteryDecision decision, string toolTip)
     {
         look.SetText(_textBlock, decision.FloatingWindowText);
+
+        var time = Default.FloatingWindowShowsTime ? decision.FloatingWindowTime : null;
+        look.SetText(_timeText, time ?? string.Empty);
+        _timeText.Visibility = time is null ? Visibility.Collapsed : Visibility.Visible;
         ToolTip = toolTip;
 
         if (!_isDragged)
@@ -351,7 +360,7 @@ internal sealed partial class FloatingWindow : Window
         Application.Current.GetNotifyIconWindow().RequestBatteryStatusUpdate();
         if (e.ClickCount == (Default.DoubleClickActivation ? 2 : 1))
         {
-            Application.Current.ActivateMainWindow().NavigateToPage<DetailsPage>();
+            Application.Current.HandleBatteryClick();
         }
     }
 

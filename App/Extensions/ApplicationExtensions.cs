@@ -1,4 +1,6 @@
 ﻿using System.Windows;
+using Percentage.App.Pages;
+using static Percentage.App.Properties.Settings;
 
 namespace Percentage.App.Extensions;
 
@@ -17,9 +19,7 @@ internal static class ApplicationExtensions
         /// </summary>
         internal MainWindow ActivateMainWindow()
         {
-            // A window whose constructor threw stays in the list without a handle and cannot be used.
-            var window = app.Windows.OfType<MainWindow>()
-                .FirstOrDefault(w => PresentationSource.FromVisual(w) is not null);
+            var window = app.FindMainWindow();
             if (window is not null)
             {
                 if (window.WindowState == WindowState.Minimized)
@@ -34,6 +34,30 @@ internal static class ApplicationExtensions
             window = new MainWindow();
             window.Show();
             return window;
+        }
+
+        // A window whose constructor threw stays in the list without a handle and cannot be used.
+        private MainWindow? FindMainWindow() => app.Windows.OfType<MainWindow>()
+            .FirstOrDefault(w => PresentationSource.FromVisual(w) is not null);
+
+        /// <summary>
+        ///     What a click on the tray icon or the floating window does: opens the Windows settings if the user
+        ///     chose that, or else opens the battery details, or closes them when they are already in front.
+        /// </summary>
+        internal void HandleBatteryClick()
+        {
+            if (Default.ClickOpensPowerSettings)
+            {
+                ExternalProcessExtensions.OpenPowerSettings();
+            }
+            else if (app.FindMainWindow() is { IsShowingDetails: true } window)
+            {
+                window.Close();
+            }
+            else
+            {
+                app.ActivateMainWindow().NavigateToPage<DetailsPage>();
+            }
         }
 
         /// <summary>

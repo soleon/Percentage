@@ -5,6 +5,7 @@ using System.Reactive.Subjects;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Interop;
+using Windows.Devices.Power;
 using Windows.System.Power;
 using Microsoft.Win32;
 using Percentage.App.Extensions;
@@ -22,11 +23,12 @@ using TextBlock = System.Windows.Controls.TextBlock;
 
 namespace Percentage.App;
 
-#pragma warning disable CA1001 // Owns _batteryStatusUpdateSubject; this is the app's tray-icon window with WPF Application lifetime.
+#pragma warning disable CA1001 // Owns two subjects; this is the app's tray-icon window with WPF Application lifetime.
 public partial class NotifyIconWindow
 #pragma warning restore CA1001
 {
     private static readonly TimeSpan _debounceTimeSpan = TimeSpan.FromMilliseconds(500);
+    private readonly Subject<bool> _batteryReportSubject = new();
     private readonly Subject<bool> _batteryStatusUpdateSubject = new();
     private readonly NotificationGate _notificationGate = new();
 
@@ -44,6 +46,9 @@ public partial class NotifyIconWindow
     // Loaded can fire more than once if the window's content is re-rooted; the actual
     // Rx Subscribe below must run only once per process.
     private bool _initialised;
+
+    // Windows returns a new object on every access; hold one so that its event keeps coming.
+    private Battery? _battery;
 
     private FloatingWindow? _floatingWindow;
 
@@ -63,10 +68,7 @@ public partial class NotifyIconWindow
         SystemEvents.UserPreferenceChanged += (_, _) => _batteryStatusUpdateSubject.OnNext(false);
 
         // The tray icon is driven by OS power notifications instead of polling. These cover
-        // everything the icon shows (percentage, charging, plugged in); the tooltip's time
-        // estimate refreshes with them. RemainingDischargeTimeChanged is deliberately left out:
-        // it can fire far more often than the percentage changes and each refresh re-renders
-        // the HICON.
+        // everything the icon shows (percentage, charging, plugged in).
         PowerManager.RemainingChargePercentChanged += (_, _) => _batteryStatusUpdateSubject.OnNext(false);
         PowerManager.BatteryStatusChanged += (_, _) => _batteryStatusUpdateSubject.OnNext(false);
         PowerManager.PowerSupplyStatusChanged += (_, _) => _batteryStatusUpdateSubject.OnNext(false);
@@ -155,17 +157,24 @@ public partial class NotifyIconWindow
             // Throttle continues on a pool thread, which keeps this registry read off the dispatcher.
             .Do(_ => BrushExtensions.RefreshTaskbarTheme())
             .ObserveOn(AsyncOperationManager.SynchronizationContext)
-            .Subscribe(_ =>
-            {
-                try
-                {
-                    UpdateBatteryStatus();
-                }
-                catch (Exception ex)
-                {
-                    App.SetAppError(ex);
-                }
-            });
+            .Subscribe(_ => TryUpdateBatteryStatus(true));
+
+        // The charge rate and the remaining time change far more often than the icon, so battery
+        // reports refresh the tooltip and the floating window without re-rendering the HICON.
+        _batteryReportSubject
+            .Throttle(_debounceTimeSpan)
+            .ObserveOn(AsyncOperationManager.SynchronizationContext)
+            .Subscribe(_ => TryUpdateBatteryStatus(false));
+        try
+        {
+            _battery = Battery.AggregateBattery;
+            _battery.ReportUpdated += (_, _) => _batteryReportSubject.OnNext(false);
+        }
+        catch (Exception e)
+        {
+            // The tray icon works without the reports.
+            App.SetAppError(e);
+        }
 
         Observable.FromEventPattern<PropertyChangedEventHandler, PropertyChangedEventArgs>(
                 handler => Default.PropertyChanged += handler,
@@ -242,17 +251,25 @@ public partial class NotifyIconWindow
         }
     }
 
-    private void UpdateBatteryStatus()
+    private void TryUpdateBatteryStatus(bool rendersIcon)
+    {
+        try
+        {
+            UpdateBatteryStatus(rendersIcon);
+        }
+        catch (Exception ex)
+        {
+            App.SetAppError(ex);
+        }
+    }
+
+    private void UpdateBatteryStatus(bool rendersIcon)
     {
         var readings = SystemBatterySource.Read();
         var settings = BatteryLevelSettings.Current;
         var decision = BatteryEvaluator.Evaluate(readings, settings.Levels, CultureInfo.CurrentCulture);
 
-        // Legacy parity: the Full case never prefixes the tooltip with the title even when the
-        // toast title is set. The toast itself receives the title separately.
-        NotifyIcon.TooltipText = decision.TooltipTitle is null || decision.Situation == BatterySituation.Full
-            ? decision.TooltipBody
-            : decision.TooltipTitle + Environment.NewLine + decision.TooltipBody;
+        NotifyIcon.TooltipText = BatteryEvaluator.GetTooltip(readings, decision);
 
         try
         {
@@ -266,10 +283,14 @@ public partial class NotifyIconWindow
             {
                 // The tray icon shows the battery level instead.
                 App.SetAppError(e);
-                isTrayIconShown = true;
+                isTrayIconShown = rendersIcon = true;
             }
 
-            if (isTrayIconShown)
+            if (!isTrayIconShown)
+            {
+                NotifyIcon.RemoveFromTaskbar();
+            }
+            else if (rendersIcon)
             {
                 look.ApplyTo(_trayTextBlock, decision.TrayIconText);
                 NotifyIcon.SetIcon(_trayTextBlock, look.Background);
@@ -277,15 +298,17 @@ public partial class NotifyIconWindow
                 // After the new picture, because .NET destroys the one that WPF-UI starts with.
                 NotifyIcon.EnsureInTaskbar();
             }
-            else
-            {
-                NotifyIcon.RemoveFromTaskbar();
-            }
         }
         catch (Exception e)
         {
             // Without the icon, the notification matters even more.
             App.SetAppError(e);
+        }
+
+        if (!rendersIcon)
+        {
+            // A report can arrive while the user drags a level, which must not set off its alarm.
+            return;
         }
 
         var isPlugged = readings.LineStatus == PowerLineStatus.Online;
@@ -321,7 +344,7 @@ public partial class NotifyIconWindow
     {
         if (!Default.DoubleClickActivation)
         {
-            Application.Current.ActivateMainWindow().NavigateToPage<DetailsPage>();
+            Application.Current.HandleBatteryClick();
         }
     }
 
@@ -329,7 +352,7 @@ public partial class NotifyIconWindow
     {
         if (Default.DoubleClickActivation)
         {
-            Application.Current.ActivateMainWindow().NavigateToPage<DetailsPage>();
+            Application.Current.HandleBatteryClick();
         }
     }
 #pragma warning restore CA1822

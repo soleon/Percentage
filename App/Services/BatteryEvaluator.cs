@@ -40,11 +40,15 @@ internal static class BatteryEvaluator
             return new BatteryDecision(BatterySituation.Full, percent, charging, level,
                 isPlugged ? Strings.Tray_FullyChargedAndPluggedTitle : Strings.Tray_FullyChargedTitle,
                 isPlugged ? Strings.Tray_FullyChargedAndPluggedTooltip : Strings.Tray_FullyChargedTooltip,
-                null);
+                null,
+                isPlugged || readings.BatteryLifeRemainingSeconds <= 0
+                    ? null
+                    : TimeSpan.FromSeconds(readings.BatteryLifeRemainingSeconds));
         }
 
         string? title;
         string body;
+        TimeSpan? remainingTime = null;
 
         if (charging)
         {
@@ -54,8 +58,9 @@ internal static class BatteryEvaluator
                 && readings is
                     { FullChargeCapacityInMilliwattHours: { } full, RemainingCapacityInMilliwattHours: { } remaining })
             {
+                remainingTime = TimeSpan.FromHours(Math.Max(0, full - remaining) / (double)rate);
                 body = string.Format(culture, Strings.Tray_ChargingBodyEta,
-                    ReadableExtensions.GetReadableTimeSpan(TimeSpan.FromHours((full - remaining) / (double)rate)));
+                    ReadableExtensions.GetReadableTimeSpan(remainingTime.Value));
             }
             else
             {
@@ -72,8 +77,9 @@ internal static class BatteryEvaluator
             if (readings.BatteryLifeRemainingSeconds > 0)
             {
                 title = string.Format(culture, dischargingTitleFormat, percent);
+                remainingTime = TimeSpan.FromSeconds(readings.BatteryLifeRemainingSeconds);
                 body = string.Format(culture, Strings.Tray_DischargingBodyTimeRemaining,
-                    ReadableExtensions.GetReadableTimeSpan(TimeSpan.FromSeconds(readings.BatteryLifeRemainingSeconds)));
+                    ReadableExtensions.GetReadableTimeSpan(remainingTime.Value));
             }
             else
             {
@@ -85,7 +91,48 @@ internal static class BatteryEvaluator
         return new BatteryDecision(
             charging ? BatterySituation.Charging : BatterySituation.Discharging,
             percent, charging, level, title, body,
-            percent.ToString(CultureInfo.InvariantCulture));
+            percent.ToString(CultureInfo.InvariantCulture), remainingTime);
+    }
+
+    /// <summary>
+    ///     The tooltip of the tray icon and the floating window: the texts of <paramref name="decision" />, then the
+    ///     charge rate and the battery health if Windows reports them.
+    /// </summary>
+    public static string GetTooltip(BatteryReadings readings, BatteryDecision decision)
+    {
+        // For a full battery, the body already says what the title says.
+        var tooltip = decision.TooltipTitle is null || decision.Situation == BatterySituation.Full
+            ? decision.TooltipBody
+            : decision.TooltipTitle + Environment.NewLine + decision.TooltipBody;
+
+        if (decision.Percent < 0)
+        {
+            return tooltip;
+        }
+
+        if (readings.ChargeRateInMilliwatts is { } rate and not 0)
+        {
+            AddLine(Strings.Battery_ChargeRate, ReadableExtensions.GetReadableChargeRate(rate));
+        }
+
+        if (readings.Health is { } health)
+        {
+            AddLine(Strings.Battery_Health, ReadableExtensions.GetReadablePercent(health));
+        }
+
+        return tooltip;
+
+        void AddLine(string name, string value)
+        {
+            // After an Arabic or Hebrew name, the left-to-right mark keeps the number and its unit together.
+            var line = $"{Environment.NewLine}{name}: \u200E{value}";
+
+            // Windows cuts off the tooltip of a tray icon after 127 characters.
+            if (tooltip.Length + line.Length <= 127)
+            {
+                tooltip += line;
+            }
+        }
     }
 
     // Plugged in without charging, a weak charger may still drain the battery, so "drops to" comes first.

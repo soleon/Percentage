@@ -108,6 +108,12 @@
         <Setting Name="ShowPercentSign" Type="System.Boolean" Scope="User">
             <Value Profile="(Default)">False</Value>
         </Setting>
+        <Setting Name="ClickOpensPowerSettings" Type="System.Boolean" Scope="User">
+            <Value Profile="(Default)">False</Value>
+        </Setting>
+        <Setting Name="FloatingWindowShowsTime" Type="System.Boolean" Scope="User">
+            <Value Profile="(Default)">False</Value>
+        </Setting>
         <Setting Name="ShowTrayIconHint" Type="System.Boolean" Scope="User">
             <Value Profile="(Default)">True</Value>
         </Setting>

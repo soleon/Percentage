@@ -3,6 +3,7 @@ using System.Windows.Controls;
 using System.Windows.Interop;
 using System.Windows.Media;
 using Percentage.App.Extensions;
+using Percentage.App.Pages;
 using Percentage.App.Services;
 using Wpf.Ui;
 using Wpf.Ui.Appearance;
@@ -39,6 +40,15 @@ public sealed partial class MainWindow
     ///     send later snackbars to it.
     /// </summary>
     internal ISnackbarService SnackbarService { get; } = new SnackbarService();
+
+    /// <summary>
+    ///     Whether the Details page is in front of all other windows. Not <see cref="Window.IsActive" />, because a
+    ///     click on the taskbar has already taken the focus away.
+    /// </summary>
+    internal bool IsShowingDetails =>
+        WindowState != WindowState.Minimized &&
+        NavigationView.SelectedItem?.TargetPageType == typeof(DetailsPage) &&
+        ScreenExtensions.IsInFront(new WindowInteropHelper(this).Handle);
 
     // WPF centres the window but does not keep it on the screen. On a small screen, or with a large display
     // scale, the title bar would be above the screen, so the window could not be moved or closed.

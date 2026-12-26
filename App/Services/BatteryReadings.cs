@@ -27,4 +27,11 @@ internal readonly record struct BatteryReadings(
     int? ChargeRateInMilliwatts,
     int? FullChargeCapacityInMilliwattHours,
     int? RemainingCapacityInMilliwattHours,
-    int? DesignCapacityInMilliwattHours);
+    int? DesignCapacityInMilliwattHours)
+{
+    /// <summary>Full charge capacity as a fraction of the design capacity, at most 1; null when not reported.</summary>
+    public double? Health =>
+        FullChargeCapacityInMilliwattHours is { } full && DesignCapacityInMilliwattHours is { } design and > 0
+            ? Math.Min(1, (double)full / design)
+            : null;
+}

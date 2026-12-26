@@ -134,6 +134,8 @@ public partial class SettingsPage
         Default.ShowTrayIconHint = App.DefaultShowTrayIconHint;
         Default.BatteryDisplay = App.DefaultBatteryDisplay;
         Default.FloatingWindowBounds = Rect.Empty;
+        Default.ClickOpensPowerSettings = App.DefaultClickOpensPowerSettings;
+        Default.FloatingWindowShowsTime = App.DefaultFloatingWindowShowsTime;
         Default.ShutDownWithoutConfirmation = App.DefaultShutDownWithoutConfirmation;
         Default.Language = SupportedLanguages.SystemCultureName;
         Default.SendErrorReports = App.DefaultSendErrorReports;

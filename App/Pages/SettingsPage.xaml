@@ -83,6 +83,19 @@
             </ComboBox>
         </ui:CardControl>
 
+        <!-- Remaining time in the floating window -->
+        <ui:CardControl Icon="{ui:SymbolIcon Clock20}">
+            <ui:CardControl.Header>
+                <StackPanel>
+                    <ui:TextBlock FontTypography="BodyStrong"
+                                  Text="{loc:Localize Settings_FloatingWindowShowsTime}" />
+                    <ui:TextBlock Text="{loc:Localize Settings_FloatingWindowShowsTimeDescription}" />
+                </StackPanel>
+            </ui:CardControl.Header>
+            <ui:ToggleSwitch
+                IsChecked="{Binding FloatingWindowShowsTime, Source={x:Static properties:Settings.Default}, Mode=TwoWay}" />
+        </ui:CardControl>
+
         <!-- Show 100 instead of the full-battery symbol -->
         <ui:CardControl Icon="{ui:SymbolIcon Battery1020}">
             <ui:CardControl.Header>
@@ -120,6 +133,19 @@
             </ui:CardControl.Header>
             <ui:ToggleSwitch
                 IsChecked="{Binding DoubleClickActivation, Source={x:Static properties:Settings.Default}, Mode=TwoWay}" />
+        </ui:CardControl>
+
+        <!-- Click opens the Windows settings -->
+        <ui:CardControl Icon="{ui:SymbolIcon WindowSettings20}">
+            <ui:CardControl.Header>
+                <StackPanel>
+                    <ui:TextBlock FontTypography="BodyStrong"
+                                  Text="{loc:Localize Settings_ClickOpensPowerSettings}" />
+                    <ui:TextBlock Text="{loc:Localize Settings_ClickOpensPowerSettingsDescription}" />
+                </StackPanel>
+            </ui:CardControl.Header>
+            <ui:ToggleSwitch
+                IsChecked="{Binding ClickOpensPowerSettings, Source={x:Static properties:Settings.Default}, Mode=TwoWay}" />
         </ui:CardControl>
 
         <!-- Shut down without confirmation -->
