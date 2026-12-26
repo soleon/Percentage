@@ -14,7 +14,7 @@
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
         <SupportedOSPlatformVersion>10.0.22000.0</SupportedOSPlatformVersion>
         <Platforms>AnyCPU;x64;ARM64</Platforms>
-        <Version>2.4.2</Version>
+        <Version>2.5.0</Version>
         <PackageProjectUrl>https://github.com/soleon/Percentage</PackageProjectUrl>
         <PackageLicenseUrl>https://github.com/soleon/Percentage?tab=MIT-1-ov-file</PackageLicenseUrl>
         <PackageIcon>Icon.png</PackageIcon>
