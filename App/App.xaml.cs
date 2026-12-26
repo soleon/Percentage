@@ -30,6 +30,7 @@ public partial class App
     internal const bool DefaultHideAtStartup = false;
     internal const bool DefaultSendErrorReports = false;
     internal const bool DefaultShowFullAsNumber = false;
+    internal const bool DefaultShowPercentSign = false;
     internal const bool DefaultShutDownWithoutConfirmation = false;
     internal const string DefaultTrayIconFontFamily = "Microsoft Sans Serif";
     internal const int DefaultTrayIconFontSize = 15;

@@ -719,6 +719,14 @@
     <value>تعرض أيقونة شريط المهام الرقم بدلاً من رمز البطارية عندما تكون البطارية مشحونة بالكامل</value>
         <comment>Description below the "Show 100 when full" toggle.</comment>
   </data>
+    <data name="Settings_ShowPercentSign" xml:space="preserve">
+    <value>عرض علامة %</value>
+        <comment>Header of the toggle card on the Settings page that adds a percent sign to the number in the tray icon.</comment>
+  </data>
+    <data name="Settings_ShowPercentSignDescription" xml:space="preserve">
+    <value>تعرض أيقونة شريط المهام 87% بدلاً من 87، بأرقام أضيق</value>
+        <comment>Description of the toggle card on the Settings page that adds a percent sign to the number in the tray icon.</comment>
+  </data>
     <data name="Levels_Alarm" xml:space="preserve">
     <value>منبّه</value>
         <comment>Label of the switch that makes the notification of a battery level ring like an alarm clock.</comment>

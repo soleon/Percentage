@@ -719,6 +719,14 @@
     <value>배터리가 완전히 충전되면 트레이 아이콘에 배터리 기호 대신 숫자를 표시합니다</value>
         <comment>Description below the "Show 100 when full" toggle.</comment>
   </data>
+    <data name="Settings_ShowPercentSign" xml:space="preserve">
+    <value>% 기호 표시</value>
+        <comment>Header of the toggle card on the Settings page that adds a percent sign to the number in the tray icon.</comment>
+  </data>
+    <data name="Settings_ShowPercentSignDescription" xml:space="preserve">
+    <value>트레이 아이콘에 87 대신 87%를 표시합니다. 숫자 폭이 좁아집니다</value>
+        <comment>Description of the toggle card on the Settings page that adds a percent sign to the number in the tray icon.</comment>
+  </data>
     <data name="Levels_Alarm" xml:space="preserve">
     <value>알람</value>
         <comment>Label of the switch that makes the notification of a battery level ring like an alarm clock.</comment>

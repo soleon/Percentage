@@ -31,25 +31,34 @@ public sealed class TrayLookTests
     }
 
     [Fact]
-    public void A_full_battery_is_a_symbol_or_a_number_that_fits_into_the_icon()
+    public void A_number_with_a_percent_sign_and_100_fit_into_the_icon()
     {
         var result = new List<(string Text, double Width)>();
         var thread = new Thread(() =>
         {
             var look = TrayLook.Resolve(BatteryLevelSettings.CreateDefault(), null, false);
             var textBlock = new TextBlock();
-            foreach (var showsNumber in (bool[])[true, false])
+            var container = new Border();
+            foreach (var (text, showsNumber, showsPercentSign) in ((string?, bool, bool)[])
+                     [(null, true, false), (null, true, true), ("87", false, true), (null, false, true), ("❓", false, true)])
             {
                 Settings.Default.ShowFullAsNumber = showsNumber;
-                look.ApplyTo(textBlock, null);
-                textBlock.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+                Settings.Default.ShowPercentSign = showsPercentSign;
+                look.ApplyTo(textBlock, text);
+
+                // Like the tray icon, which has no parent between two updates. WPF does not measure it then.
+                container.Child = textBlock;
+                container.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
                 result.Add((textBlock.Text, Math.Round(textBlock.DesiredSize.Width)));
+                container.Child = null;
             }
         });
         thread.SetApartmentState(ApartmentState.STA);
         thread.Start();
         thread.Join();
 
-        Assert.Equal([("100", NotifyIconExtensions.IconSize), ("\uf5fc", NotifyIconExtensions.IconSize)], result);
+        const double full = NotifyIconExtensions.IconSize;
+        Assert.Equal([("100", full), ("100%", full), ("87%", full), ("\uf5fc", full)], result[..4]);
+        Assert.Equal("❓", result[4].Text);
     }
 }

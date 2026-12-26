@@ -1151,6 +1151,24 @@ namespace Percentage.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Show % sign.
+        /// </summary>
+        public static string Settings_ShowPercentSign {
+            get {
+                return ResourceManager.GetString("Settings_ShowPercentSign", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The tray icon shows 87% instead of 87, with narrower digits.
+        /// </summary>
+        public static string Settings_ShowPercentSignDescription {
+            get {
+                return ResourceManager.GetString("Settings_ShowPercentSignDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Shut down without confirmation.
         /// </summary>
         public static string Settings_ShutDownWithoutConfirmation {

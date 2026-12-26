@@ -76,6 +76,19 @@
                 IsChecked="{Binding ShowFullAsNumber, Source={x:Static properties:Settings.Default}, Mode=TwoWay}" />
         </ui:CardControl>
 
+        <!-- Show 87% instead of 87. SymbolIcon cannot show TextPercent20, because its code is above FFFF. -->
+        <ui:CardControl Icon="{ui:FontIcon &#xF093E;, FontFamily={StaticResource FluentSystemIcons}}">
+            <ui:CardControl.Header>
+                <StackPanel>
+                    <ui:TextBlock FontTypography="BodyStrong"
+                                  Text="{loc:Localize Settings_ShowPercentSign}" />
+                    <ui:TextBlock Text="{loc:Localize Settings_ShowPercentSignDescription}" />
+                </StackPanel>
+            </ui:CardControl.Header>
+            <ui:ToggleSwitch
+                IsChecked="{Binding ShowPercentSign, Source={x:Static properties:Settings.Default}, Mode=TwoWay}" />
+        </ui:CardControl>
+
         <!-- Double click tray icon to activate main UI -->
         <ui:CardControl Icon="{ui:SymbolIcon CursorClick20}">
             <ui:CardControl.Header>

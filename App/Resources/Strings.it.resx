@@ -719,6 +719,14 @@ Per riattivarlo, rimuovi eventuali criteri di sistema che limitano l'avvio autom
     <value>L'icona della barra delle applicazioni mostra il numero invece di un simbolo di batteria quando la batteria è completamente carica</value>
         <comment>Description below the "Show 100 when full" toggle.</comment>
   </data>
+    <data name="Settings_ShowPercentSign" xml:space="preserve">
+    <value>Mostra il segno %</value>
+        <comment>Header of the toggle card on the Settings page that adds a percent sign to the number in the tray icon.</comment>
+  </data>
+    <data name="Settings_ShowPercentSignDescription" xml:space="preserve">
+    <value>L'icona della barra delle applicazioni mostra 87% invece di 87, con cifre più strette</value>
+        <comment>Description of the toggle card on the Settings page that adds a percent sign to the number in the tray icon.</comment>
+  </data>
     <data name="Levels_Alarm" xml:space="preserve">
     <value>Allarme</value>
         <comment>Label of the switch that makes the notification of a battery level ring like an alarm clock.</comment>

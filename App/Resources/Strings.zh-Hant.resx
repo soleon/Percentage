@@ -719,6 +719,14 @@
     <value>電池充飽時，系統匣圖示顯示數字而不是電池符號</value>
         <comment>Description below the "Show 100 when full" toggle.</comment>
   </data>
+    <data name="Settings_ShowPercentSign" xml:space="preserve">
+    <value>顯示 % 符號</value>
+        <comment>Header of the toggle card on the Settings page that adds a percent sign to the number in the tray icon.</comment>
+  </data>
+    <data name="Settings_ShowPercentSignDescription" xml:space="preserve">
+    <value>系統匣圖示顯示 87% 而不是 87，數字會變窄</value>
+        <comment>Description of the toggle card on the Settings page that adds a percent sign to the number in the tray icon.</comment>
+  </data>
     <data name="Levels_Alarm" xml:space="preserve">
     <value>警報</value>
         <comment>Label of the switch that makes the notification of a battery level ring like an alarm clock.</comment>

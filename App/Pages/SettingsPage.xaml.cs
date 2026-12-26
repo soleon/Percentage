@@ -130,6 +130,7 @@ public partial class SettingsPage
         Default.HideAtStartup = App.DefaultHideAtStartup;
         Default.DoubleClickActivation = App.DefaultDoubleClickActivation;
         Default.ShowFullAsNumber = App.DefaultShowFullAsNumber;
+        Default.ShowPercentSign = App.DefaultShowPercentSign;
         Default.ShutDownWithoutConfirmation = App.DefaultShutDownWithoutConfirmation;
         Default.Language = SupportedLanguages.SystemCultureName;
         Default.SendErrorReports = App.DefaultSendErrorReports;

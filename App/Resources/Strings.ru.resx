@@ -719,6 +719,14 @@
     <value>Когда батарея полностью заряжена, значок показывает число вместо символа батареи</value>
         <comment>Description below the "Show 100 when full" toggle.</comment>
   </data>
+    <data name="Settings_ShowPercentSign" xml:space="preserve">
+    <value>Показывать знак %</value>
+        <comment>Header of the toggle card on the Settings page that adds a percent sign to the number in the tray icon.</comment>
+  </data>
+    <data name="Settings_ShowPercentSignDescription" xml:space="preserve">
+    <value>Значок показывает 87% вместо 87, более узкими цифрами</value>
+        <comment>Description of the toggle card on the Settings page that adds a percent sign to the number in the tray icon.</comment>
+  </data>
     <data name="Levels_Alarm" xml:space="preserve">
     <value>Звуковой сигнал</value>
         <comment>Label of the switch that makes the notification of a battery level ring like an alarm clock.</comment>
