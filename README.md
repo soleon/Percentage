@@ -55,7 +55,7 @@ on the "Settings" page:
 - Click it to open the battery details and click again to close them, or double-click if "Double click activation" is on.
 - On the "Settings" page you can add the remaining time next to the number, for example 2:35.
 
-<img src="docs/images/floating-window.png" width="500" alt="Floating window showing 80% on top of the Settings page">
+<img src="docs/images/floating-window.png" width="500" alt="Floating window showing 80% and 2:35 remaining, on top of the Settings page">
 
 ## Feedback
 
