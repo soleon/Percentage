@@ -6,7 +6,8 @@
    charge cycles, temperature, voltage and more.
 4. Show the percentage in a [floating window](#floating-window) that stays on top of other windows.
 5. Switch the Windows [power mode](#power-mode) from the menu of the tray icon.
-6. Send [feedback](#feedback) to the developer from the app.
+6. Get a [notification](#charger-notifications) when your charger is too weak, or when it is disconnected.
+7. Send [feedback](#feedback) to the developer from the app.
 
 **Note**: the native battery percentage icon is also available in Windows 11 Build 26200.7019 or Build 26100.7019. See
 more details
@@ -23,9 +24,8 @@ This app requires Windows 11.
     * Choose `Percentage.App.x64.exe` for Intel and AMD PCs, or `Percentage.App.arm64.exe` for Windows on Arm PCs.
     * It needs the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) for the same processor
       type (x64 or Arm64).
-    * Note that to use the in-app auto start setting, you need to run the app as a Microsoft Store app.
-    * Otherwise, you need to manually create a shortcut of the app in your start menu startup folder located at:
-      `C:\Users\<user name>\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup`.
+    * To start it when you sign in to Windows, turn on "Auto start" on the "Settings" page.
+    * It tells you about [new versions](#updates-of-the-portable-version), and can install them by itself.
 
 GitHub releases are often a few hours or days prior to the Microsoft Store release because store apps must go through
 Microsoft certification process.
@@ -34,7 +34,8 @@ Microsoft certification process.
 
 Click the tray icon to see everything that Windows and your battery report, on one page:
 
-- **At a glance**: the charge, whether the battery is charging, and the remaining time.
+- **At a glance**: the charge, whether the battery is charging, the remaining time, and the time of day when the battery will be
+  empty or full.
 - **Power**: the charge rate, whether the PC is plugged in, and whether the power supply is strong enough and energy saver is on.
 - **Capacity and health**: the battery health, how long a full battery lasts at the current use, and the remaining, full charge and
   design capacity.
@@ -52,8 +53,11 @@ from the battery, and the app hides the ones in "About this battery" that yours 
 
 On the "Battery levels" page you can change or delete the levels critical, low, high and full, and add your own:
 
-- Each level has a name, a percentage and a direction: when the battery drops to it, or when it charges to it.
+- Each level has a name and a condition: when the battery drops to a percentage, when it charges to a percentage, or when the
+  remaining time drops to a value such as 1 hour.
 - Each level can show a notification, once each time the battery reaches it. As an alarm, the notification rings and stays on the screen until you close it, or until you plug in or unplug the charger.
+- Each level can switch the Windows [power mode](#power-mode) while it applies, for example to best power efficiency when the battery
+  is low. After that, the app switches back.
 - The tray icon uses the font, colour and background of the global look, or of the level if it has its own. The global look can change while the battery is charging.
 - On the "Settings" page you can add a % sign to the number in the tray icon, and show 100 instead of a battery symbol when the battery is full.
 - Point at the tray icon to see the remaining time, the charge rate and the battery health.
@@ -62,7 +66,7 @@ On the "Battery levels" page you can change or delete the levels critical, low, 
 
 | Your levels | Edit a level |
 | --- | --- |
-| ![Battery levels page with four original levels and an added one](docs/images/battery-levels.png) | ![Name, percentage and look of an added battery level](docs/images/battery-level-editor.png) |
+| ![Battery levels page with the four original levels and an added one](docs/images/battery-levels.png) | ![Name, remaining time, alarm, power mode and look of an added battery level](docs/images/battery-level-editor.png) |
 
 ## Floating window
 
@@ -74,20 +78,49 @@ on the "Settings" page:
 - It uses the font, colour and background of the tray icon, and follows your battery levels.
 - Click it to open the battery details and click again to close them, or double-click if "Double click activation" is on.
 - On the "Settings" page you can add the remaining time next to the number, for example 2:35.
+- Choose a keyboard shortcut on the "Settings" page to show or hide the window, for example Ctrl+Alt+B.
 
-<img src="docs/images/floating-window.png" width="500" alt="Floating window showing 72% and 4:10 remaining, on top of the Settings page">
+<img src="docs/images/floating-window.png" width="500" alt="Floating window showing 72% and 4:10 remaining, with the battery details below it">
 
 ## Power mode
 
 Right-click the tray icon or the floating window and point at "Power mode" to switch between best power efficiency, balanced and
 best performance:
 
+- A [battery level](#battery-levels) can also switch it for you.
 - Windows keeps one power mode for when your PC is plugged in and one for when it runs on battery. The menu changes the one that
   applies now.
 - "Power mode" is grey while energy saver is on. It is hidden when Windows does not let apps change the power mode, for example on
   older versions of Windows 11, or when the power plan does not use it, for example "High performance".
 
-<img src="docs/images/power-mode.png" width="470" alt="Menu of the tray icon with the three power modes; Balanced has a check mark">
+<img src="docs/images/power-mode.png" width="470" alt="Menu of the floating window with the three power modes; Balanced has a check mark">
+
+## Charger notifications
+
+Turn these on under "Charger notifications" on the "Settings" page:
+
+- **Weak charger**: when the charger is too weak, or when the battery drains although the charger is connected.
+- **Charger disconnected**: for example by a loose cable.
+
+## Take your settings to another PC
+
+"Export" on the "Settings" page saves your settings and battery levels to a file. "Import" reads them on another PC.
+
+## Updates of the portable version
+
+The portable version asks GitHub for the latest version after it starts and once a day. Choose what happens under "Updates" on the
+"Settings" page:
+
+- **Notify me about new versions** (default)
+- **Download new versions and ask me to restart**
+- **Install new versions and restart automatically**
+- **Do not check for new versions**
+
+The app checks each download before it uses it, and keeps the old version if the new one does not start. Smart App Control in Windows
+can block a new version, because the exe file is not signed. The Microsoft Store installs new versions of the Store app, so that one
+does not have this setting. The [privacy policy](https://soleon.github.io/Percentage/privacy-policy.htm) describes what GitHub sees.
+
+<img src="docs/images/updates.png" width="500" alt="Settings page with the group Updates open">
 
 ## Feedback
 
@@ -102,7 +135,7 @@ not add your name or contact details, so you will not get a reply. See the
 
 ### Tray icon
 
-<img src="docs/images/tray-icon.png" width="300" alt="Tray icon showing 80 with the battery status above it">
+<img src="docs/images/tray-icon.png" width="500" alt="Tray icon showing 72 with the battery status above it">
 
 ### Notification
 
@@ -110,4 +143,4 @@ not add your name or contact details, so you will not get a reply. See the
 
 ### Settings
 
-<img src="docs/images/settings.png" width="500" alt="Settings page with the groups General, Tray icon and floating window, and Clicks and tray menu">
+<img src="docs/images/settings.png" width="500" alt="Settings page with the groups General, Updates, Tray icon and floating window, Clicks and tray menu, and Charger notifications">
