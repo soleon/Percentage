@@ -8,7 +8,10 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
       mc:Ignorable="d"
+      ui:NavigationView.HeaderContent="{loc:Localize Nav_Settings}"
       d:DesignWidth="400">
+    <!-- WPF-UI copies the page title from the menu only once. HeaderContent also updates it when the user changes
+         the language, which is only possible on this page. -->
     <Page.Resources>
         <!-- One setting: the header is its name, the tag its description, and the content its control. -->
         <Style TargetType="HeaderedContentControl">
