@@ -594,14 +594,6 @@
   </data>
 
     <!-- Settings page - other settings -->
-    <data name="Settings_AutoStartDisabledTitle" xml:space="preserve">
-    <value>自动启动已禁用</value>
-        <comment>InfoBar title shown on the Settings page when the auto-start feature is unavailable.</comment>
-  </data>
-    <data name="Settings_AutoStartDisabledMessage" xml:space="preserve">
-    <value>自动启动要求此应用作为 Windows 应用商店应用运行。</value>
-        <comment>InfoBar message body explaining why auto-start is disabled.</comment>
-  </data>
     <data name="Settings_AutoStart" xml:space="preserve">
     <value>自动启动</value>
         <comment>Header of the auto-start toggle card on the Settings page.</comment>
@@ -905,5 +897,153 @@
     <data name="Levels_AlarmDescription" xml:space="preserve">
     <value>持续响铃并停留在屏幕上，直到您关闭它，或者接通或拔下充电器</value>
         <comment>Description below the "Alarm" switch of a battery level.</comment>
+  </data>
+    <data name="Battery_FullAt" xml:space="preserve">
+    <value>{0} 充满</value>
+        <comment>Follows the remaining time. {0} is the time of day when the battery is full, for example 15:40.</comment>
+  </data>
+    <data name="Battery_EmptyAt" xml:space="preserve">
+    <value>{0} 耗尽</value>
+        <comment>Follows the remaining time. {0} is the time of day when the battery is empty, for example 18:10.</comment>
+  </data>
+    <data name="Levels_TimeDropsTo" xml:space="preserve">
+    <value>当剩余时间降至</value>
+        <comment>Choice in the list of a battery level, before a slider with the minutes. See also Levels_DropsTo.</comment>
+  </data>
+    <data name="Levels_PowerMode" xml:space="preserve">
+    <value>电源模式</value>
+        <comment>Label of the list with the Windows power modes that a battery level can set.</comment>
+  </data>
+    <data name="Levels_PowerModeDescription" xml:space="preserve">
+    <value>在此级别生效期间设置，之后恢复原来的模式。节能模式开启时，Windows 不允许更改</value>
+        <comment>Description below the "Power mode" list of a battery level.</comment>
+  </data>
+    <data name="Levels_PowerModeUnchanged" xml:space="preserve">
+    <value>不更改</value>
+        <comment>Choice in the "Power mode" list of a battery level: the level leaves the power mode alone.</comment>
+  </data>
+    <data name="Levels_PowerModeBestEfficiency" xml:space="preserve">
+    <value>最佳能效</value>
+        <comment>Name of a Windows power mode in a list. The same as in the tray menu, but without the underscore.</comment>
+  </data>
+    <data name="Levels_PowerModeBalanced" xml:space="preserve">
+    <value>平衡</value>
+        <comment>Name of a Windows power mode in a list. The same as in the tray menu, but without the underscore.</comment>
+  </data>
+    <data name="Levels_PowerModeBestPerformance" xml:space="preserve">
+    <value>最佳性能</value>
+        <comment>Name of a Windows power mode in a list. The same as in the tray menu, but without the underscore.</comment>
+  </data>
+    <data name="Settings_FloatingWindowShortcut" xml:space="preserve">
+    <value>悬浮窗快捷键</value>
+        <comment>Name of the setting for the keys that show or hide the floating window.</comment>
+  </data>
+    <data name="Settings_FloatingWindowShortcutDescription" xml:space="preserve">
+    <value>显示或隐藏悬浮窗。点击输入框并按下按键，例如 Ctrl+Alt+B。按 Backspace 键可删除快捷键</value>
+        <comment>Description of Settings_FloatingWindowShortcut. The user clicks the box and presses the keys.</comment>
+  </data>
+    <data name="Settings_FloatingWindowShortcutPlaceholder" xml:space="preserve">
+    <value>无</value>
+        <comment>Shown in the empty box for the shortcut.</comment>
+  </data>
+    <data name="Settings_FloatingWindowShortcutTaken" xml:space="preserve">
+    <value>Windows 或其他应用已在使用此快捷键。请选择其他快捷键。</value>
+        <comment>Warning below the box for the shortcut.</comment>
+  </data>
+    <data name="Settings_GroupCharger" xml:space="preserve">
+    <value>充电器通知</value>
+        <comment>Name of a group on the Settings page: the notifications about the charger.</comment>
+  </data>
+    <data name="Settings_WeakCharger" xml:space="preserve">
+    <value>充电器功率不足</value>
+        <comment>Name of a setting, and the title of the notification that it turns on.</comment>
+  </data>
+    <data name="Settings_WeakChargerDescription" xml:space="preserve">
+    <value>当充电器功率不足，或已接通充电器但电量仍在下降时显示通知</value>
+        <comment>Description of Settings_WeakCharger.</comment>
+  </data>
+    <data name="Settings_DisconnectedCharger" xml:space="preserve">
+    <value>充电器已断开</value>
+        <comment>Name of a setting, and the title of the notification that it turns on.</comment>
+  </data>
+    <data name="Settings_DisconnectedChargerDescription" xml:space="preserve">
+    <value>当充电器断开时显示通知，例如线缆松动</value>
+        <comment>Description of Settings_DisconnectedCharger.</comment>
+  </data>
+    <data name="Toast_WeakChargerBody" xml:space="preserve">
+    <value>充电器提供的功率不足以供此设备使用。</value>
+        <comment>Text of the notification with the title Settings_WeakCharger.</comment>
+  </data>
+    <data name="Settings_Export" xml:space="preserve">
+    <value>导出</value>
+        <comment>Button on the Settings page that saves or loads all settings, and the title of the window in which the user chooses the file.</comment>
+  </data>
+    <data name="Settings_Import" xml:space="preserve">
+    <value>导入</value>
+        <comment>Button on the Settings page that saves or loads all settings, and the title of the window in which the user chooses the file.</comment>
+  </data>
+    <data name="Settings_ImportFailure" xml:space="preserve">
+    <value>此文件不包含本应用的设置。您的设置未更改。</value>
+        <comment>Shown when the user chose a wrong or damaged file with Settings_Import.</comment>
+  </data>
+    <data name="Settings_GroupUpdates" xml:space="preserve">
+    <value>更新</value>
+        <comment>Name of a group on the Settings page, only in the portable version.</comment>
+  </data>
+    <data name="Settings_Updates" xml:space="preserve">
+    <value>新版本</value>
+        <comment>Name of the setting for what the app does about new versions.</comment>
+  </data>
+    <data name="Settings_UpdatesDescription" xml:space="preserve">
+    <value>应用会在启动后以及每天一次向 GitHub 查询最新版本</value>
+        <comment>Description of Settings_Updates.</comment>
+  </data>
+    <data name="Settings_UpdatesOff" xml:space="preserve">
+    <value>不检查新版本</value>
+        <comment>Choice for Settings_Updates.</comment>
+  </data>
+    <data name="Settings_UpdatesNotify" xml:space="preserve">
+    <value>有新版本时通知我</value>
+        <comment>Choice for Settings_Updates: a notification with a link to the download page.</comment>
+  </data>
+    <data name="Settings_UpdatesDownload" xml:space="preserve">
+    <value>下载新版本并请我重启应用</value>
+        <comment>Choice for Settings_Updates: the app downloads the version, then shows a notification with a restart button.</comment>
+  </data>
+    <data name="Settings_UpdatesAutomatic" xml:space="preserve">
+    <value>安装新版本并自动重启应用</value>
+        <comment>Choice for Settings_Updates: everything happens without a question or a notification.</comment>
+  </data>
+    <data name="Settings_UpdatesSmartAppControl" xml:space="preserve">
+    <value>由于 exe 文件未签名，Windows 的智能应用控制可能会阻止新版本。此时应用会继续以旧版本运行，并通知您。</value>
+        <comment>Note below the last two choices for Settings_Updates. Smart App Control is a part of Windows; use the name that Windows has for it.</comment>
+  </data>
+    <data name="Update_Available" xml:space="preserve">
+    <value>版本 {0} 可用</value>
+        <comment>Title of a notification, and a text on the Settings page. {0} is a version number.</comment>
+  </data>
+    <data name="Update_OpenDownloadPage" xml:space="preserve">
+    <value>打开下载页面</value>
+        <comment>Button that opens the web page with the new version.</comment>
+  </data>
+    <data name="Update_Downloaded" xml:space="preserve">
+    <value>版本 {0} 已就绪</value>
+        <comment>Title of a notification, and a text on the Settings page. {0} is a version number.</comment>
+  </data>
+    <data name="Update_DownloadedBody" xml:space="preserve">
+    <value>重启应用即可使用。</value>
+        <comment>Below Update_Downloaded in the notification.</comment>
+  </data>
+    <data name="Update_Restart" xml:space="preserve">
+    <value>重启应用</value>
+        <comment>Button that restarts the app, not Windows, with the new version.</comment>
+  </data>
+    <data name="Update_Failed" xml:space="preserve">
+    <value>无法安装版本 {0}</value>
+        <comment>Title of a notification. {0} is a version number.</comment>
+  </data>
+    <data name="Update_FailedBody" xml:space="preserve">
+    <value>可能是智能应用控制阻止了它，它需要更新的 .NET，或者应用无法更改其文件夹中的文件。</value>
+        <comment>Below Update_Failed in the notification. See also Settings_UpdatesSmartAppControl.</comment>
   </data>
 </root>

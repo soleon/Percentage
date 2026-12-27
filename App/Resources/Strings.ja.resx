@@ -594,14 +594,6 @@
   </data>
 
     <!-- Settings page - other settings -->
-    <data name="Settings_AutoStartDisabledTitle" xml:space="preserve">
-    <value>自動起動が無効化されています</value>
-        <comment>InfoBar title shown on the Settings page when the auto-start feature is unavailable.</comment>
-  </data>
-    <data name="Settings_AutoStartDisabledMessage" xml:space="preserve">
-    <value>自動起動を使用するには、このアプリを Microsoft Store アプリとして実行する必要があります。</value>
-        <comment>InfoBar message body explaining why auto-start is disabled.</comment>
-  </data>
     <data name="Settings_AutoStart" xml:space="preserve">
     <value>自動起動</value>
         <comment>Header of the auto-start toggle card on the Settings page.</comment>
@@ -905,5 +897,153 @@
     <data name="Levels_AlarmDescription" xml:space="preserve">
     <value>閉じるか、充電器を接続または取り外すまで、音が鳴り続けて画面に表示されます</value>
         <comment>Description below the "Alarm" switch of a battery level.</comment>
+  </data>
+    <data name="Battery_FullAt" xml:space="preserve">
+    <value>{0} に充電完了</value>
+        <comment>Follows the remaining time. {0} is the time of day when the battery is full, for example 15:40.</comment>
+  </data>
+    <data name="Battery_EmptyAt" xml:space="preserve">
+    <value>{0} に電池切れ</value>
+        <comment>Follows the remaining time. {0} is the time of day when the battery is empty, for example 18:10.</comment>
+  </data>
+    <data name="Levels_TimeDropsTo" xml:space="preserve">
+    <value>残り時間が次の値まで減ったとき</value>
+        <comment>Choice in the list of a battery level, before a slider with the minutes. See also Levels_DropsTo.</comment>
+  </data>
+    <data name="Levels_PowerMode" xml:space="preserve">
+    <value>電源モード</value>
+        <comment>Label of the list with the Windows power modes that a battery level can set.</comment>
+  </data>
+    <data name="Levels_PowerModeDescription" xml:space="preserve">
+    <value>このレベルの間だけ設定し、その後元に戻します。省エネ機能がオンの間は Windows では変更できません</value>
+        <comment>Description below the "Power mode" list of a battery level.</comment>
+  </data>
+    <data name="Levels_PowerModeUnchanged" xml:space="preserve">
+    <value>変更しない</value>
+        <comment>Choice in the "Power mode" list of a battery level: the level leaves the power mode alone.</comment>
+  </data>
+    <data name="Levels_PowerModeBestEfficiency" xml:space="preserve">
+    <value>最高の電力効率</value>
+        <comment>Name of a Windows power mode in a list. The same as in the tray menu, but without the underscore.</comment>
+  </data>
+    <data name="Levels_PowerModeBalanced" xml:space="preserve">
+    <value>バランス</value>
+        <comment>Name of a Windows power mode in a list. The same as in the tray menu, but without the underscore.</comment>
+  </data>
+    <data name="Levels_PowerModeBestPerformance" xml:space="preserve">
+    <value>最高のパフォーマンス</value>
+        <comment>Name of a Windows power mode in a list. The same as in the tray menu, but without the underscore.</comment>
+  </data>
+    <data name="Settings_FloatingWindowShortcut" xml:space="preserve">
+    <value>フローティングウィンドウのショートカット</value>
+        <comment>Name of the setting for the keys that show or hide the floating window.</comment>
+  </data>
+    <data name="Settings_FloatingWindowShortcutDescription" xml:space="preserve">
+    <value>フローティングウィンドウの表示と非表示を切り替えます。ボックスをクリックし、Ctrl+Alt+B などのキーを押してください。Backspace キーで解除します</value>
+        <comment>Description of Settings_FloatingWindowShortcut. The user clicks the box and presses the keys.</comment>
+  </data>
+    <data name="Settings_FloatingWindowShortcutPlaceholder" xml:space="preserve">
+    <value>なし</value>
+        <comment>Shown in the empty box for the shortcut.</comment>
+  </data>
+    <data name="Settings_FloatingWindowShortcutTaken" xml:space="preserve">
+    <value>このショートカットは Windows または他のアプリで使用されています。別のショートカットを選んでください。</value>
+        <comment>Warning below the box for the shortcut.</comment>
+  </data>
+    <data name="Settings_GroupCharger" xml:space="preserve">
+    <value>充電器の通知</value>
+        <comment>Name of a group on the Settings page: the notifications about the charger.</comment>
+  </data>
+    <data name="Settings_WeakCharger" xml:space="preserve">
+    <value>充電器の電力不足</value>
+        <comment>Name of a setting, and the title of the notification that it turns on.</comment>
+  </data>
+    <data name="Settings_WeakChargerDescription" xml:space="preserve">
+    <value>充電器の電力が足りないとき、または充電器を接続していてもバッテリーが減るときに通知します</value>
+        <comment>Description of Settings_WeakCharger.</comment>
+  </data>
+    <data name="Settings_DisconnectedCharger" xml:space="preserve">
+    <value>充電器の取り外し</value>
+        <comment>Name of a setting, and the title of the notification that it turns on.</comment>
+  </data>
+    <data name="Settings_DisconnectedChargerDescription" xml:space="preserve">
+    <value>ケーブルの緩みなどで充電器の接続が切れたときに通知します</value>
+        <comment>Description of Settings_DisconnectedCharger.</comment>
+  </data>
+    <data name="Toast_WeakChargerBody" xml:space="preserve">
+    <value>充電器の電力がこのデバイスには足りません。</value>
+        <comment>Text of the notification with the title Settings_WeakCharger.</comment>
+  </data>
+    <data name="Settings_Export" xml:space="preserve">
+    <value>エクスポート</value>
+        <comment>Button on the Settings page that saves or loads all settings, and the title of the window in which the user chooses the file.</comment>
+  </data>
+    <data name="Settings_Import" xml:space="preserve">
+    <value>インポート</value>
+        <comment>Button on the Settings page that saves or loads all settings, and the title of the window in which the user chooses the file.</comment>
+  </data>
+    <data name="Settings_ImportFailure" xml:space="preserve">
+    <value>このファイルにはこのアプリの設定が含まれていません。設定は変更されていません。</value>
+        <comment>Shown when the user chose a wrong or damaged file with Settings_Import.</comment>
+  </data>
+    <data name="Settings_GroupUpdates" xml:space="preserve">
+    <value>更新</value>
+        <comment>Name of a group on the Settings page, only in the portable version.</comment>
+  </data>
+    <data name="Settings_Updates" xml:space="preserve">
+    <value>新しいバージョン</value>
+        <comment>Name of the setting for what the app does about new versions.</comment>
+  </data>
+    <data name="Settings_UpdatesDescription" xml:space="preserve">
+    <value>アプリの起動後と 1 日 1 回、GitHub で最新バージョンを確認します</value>
+        <comment>Description of Settings_Updates.</comment>
+  </data>
+    <data name="Settings_UpdatesOff" xml:space="preserve">
+    <value>新しいバージョンを確認しない</value>
+        <comment>Choice for Settings_Updates.</comment>
+  </data>
+    <data name="Settings_UpdatesNotify" xml:space="preserve">
+    <value>新しいバージョンを通知する</value>
+        <comment>Choice for Settings_Updates: a notification with a link to the download page.</comment>
+  </data>
+    <data name="Settings_UpdatesDownload" xml:space="preserve">
+    <value>新しいバージョンをダウンロードして再起動を求める</value>
+        <comment>Choice for Settings_Updates: the app downloads the version, then shows a notification with a restart button.</comment>
+  </data>
+    <data name="Settings_UpdatesAutomatic" xml:space="preserve">
+    <value>新しいバージョンをインストールして自動的に再起動する</value>
+        <comment>Choice for Settings_Updates: everything happens without a question or a notification.</comment>
+  </data>
+    <data name="Settings_UpdatesSmartAppControl" xml:space="preserve">
+    <value>exe ファイルは署名されていないため、Windows のスマート アプリ コントロールが新しいバージョンをブロックすることがあります。その場合、アプリは古いバージョンのまま動作を続け、通知します。</value>
+        <comment>Note below the last two choices for Settings_Updates. Smart App Control is a part of Windows; use the name that Windows has for it.</comment>
+  </data>
+    <data name="Update_Available" xml:space="preserve">
+    <value>バージョン {0} を利用できます</value>
+        <comment>Title of a notification, and a text on the Settings page. {0} is a version number.</comment>
+  </data>
+    <data name="Update_OpenDownloadPage" xml:space="preserve">
+    <value>ダウンロード ページを開く</value>
+        <comment>Button that opens the web page with the new version.</comment>
+  </data>
+    <data name="Update_Downloaded" xml:space="preserve">
+    <value>バージョン {0} の準備ができました</value>
+        <comment>Title of a notification, and a text on the Settings page. {0} is a version number.</comment>
+  </data>
+    <data name="Update_DownloadedBody" xml:space="preserve">
+    <value>使用するにはアプリを再起動してください。</value>
+        <comment>Below Update_Downloaded in the notification.</comment>
+  </data>
+    <data name="Update_Restart" xml:space="preserve">
+    <value>アプリを再起動</value>
+        <comment>Button that restarts the app, not Windows, with the new version.</comment>
+  </data>
+    <data name="Update_Failed" xml:space="preserve">
+    <value>バージョン {0} をインストールできませんでした</value>
+        <comment>Title of a notification. {0} is a version number.</comment>
+  </data>
+    <data name="Update_FailedBody" xml:space="preserve">
+    <value>スマート アプリ コントロールにブロックされたか、より新しい .NET が必要か、アプリがフォルダー内のファイルを変更できない可能性があります。</value>
+        <comment>Below Update_Failed in the notification. See also Settings_UpdatesSmartAppControl.</comment>
   </data>
 </root>

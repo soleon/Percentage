@@ -29,7 +29,10 @@ public partial class App
     internal const bool DefaultClickOpensPowerSettings = false;
     internal const bool DefaultDoubleClickActivation = false;
     internal const bool DefaultFloatingWindowShowsTime = false;
+    internal const string DefaultFloatingWindowShortcut = "";
     internal const bool DefaultHideAtStartup = false;
+    internal const bool DefaultNotifiesDisconnectedCharger = false;
+    internal const bool DefaultNotifiesWeakCharger = false;
     internal const bool DefaultSendErrorReports = false;
     internal const BatteryDisplay DefaultBatteryDisplay = BatteryDisplay.TrayIcon;
     internal const bool DefaultShowFullAsNumber = false;
@@ -38,20 +41,34 @@ public partial class App
     internal const bool DefaultShutDownWithoutConfirmation = false;
     internal const string DefaultTrayIconFontFamily = "Microsoft Sans Serif";
     internal const int DefaultTrayIconFontSize = 15;
+    internal const UpdateMode DefaultUpdateMode = UpdateMode.Notify;
     internal const string Id = "f05f920a-c997-4817-84bd-c54d87e40625";
 
     private readonly Mutex _appMutex;
+    private readonly bool _ownsMutex;
 
     public App()
     {
+        if (PortableUpdater.IsProbe)
+        {
+            // An older version checks whether this one can start. Before the mutex, which the older one holds. An error
+            // here ends the process with another code, so the older one stays.
+            InitializeComponent();
+            Environment.Exit(0);
+        }
+
         // Set ShutdownMode before any branch that may call Shutdown(): the second-instance
         // path below short-circuits the rest of the constructor, so doing this later would
         // leave the second instance with the framework default and rely on a window opening.
         ShutdownMode = ShutdownMode.OnExplicitShutdown;
 
-        _appMutex = new Mutex(true, Id, out var isNewInstance);
+        _appMutex = new Mutex(true, Id, out _ownsMutex);
+        if (!_ownsMutex && PortableUpdater.IsUpdated)
+        {
+            _ownsMutex = WaitForOlderVersion();
+        }
 
-        if (!isNewInstance)
+        if (!_ownsMutex)
         {
             Shutdown(1);
             return;
@@ -115,8 +132,28 @@ public partial class App
         // window loads, so every binding resolves against the right culture from the start.
         LocalizationManager.Instance.ApplyFromSettings();
 
+        if (PortableUpdater.StartDownloadedVersion())
+        {
+            Shutdown();
+            return;
+        }
+
         // Subscribe to toast notification activations.
         ToastNotificationManagerCompat.OnActivated += OnToastNotificationActivated;
+    }
+
+    // The version that started this one still saves its settings and closes.
+    private bool WaitForOlderVersion()
+    {
+        try
+        {
+            return _appMutex.WaitOne(TimeSpan.FromSeconds(30));
+        }
+        catch (AbandonedMutexException)
+        {
+            // It closed without releasing the mutex, which now belongs to this one.
+            return true;
+        }
     }
 
     private static Task HandleExceptionAsync(object exception)
@@ -364,6 +401,13 @@ public partial class App
             // The app is closing, so there is no page left to show the error on.
         }
 
+        if (_ownsMutex)
+        {
+            // Disposing does not release it. A new version waits for it, and an open error message can keep this process
+            // alive for hours.
+            _appMutex.ReleaseMutex();
+        }
+
         _appMutex.Dispose();
         base.OnExit(e);
     }
@@ -410,6 +454,28 @@ public partial class App
                         .FirstOrDefault(level => level.Id == levelId)?.Notifies = false);
                 }
 
+                break;
+            case ToastNotificationExtensions.Action.DisableWeakChargerNotification:
+                _ = Dispatcher.InvokeAsync(() => Default.NotifiesWeakCharger = false);
+                break;
+            case ToastNotificationExtensions.Action.DisableDisconnectedChargerNotification:
+                _ = Dispatcher.InvokeAsync(() => Default.NotifiesDisconnectedCharger = false);
+                break;
+            case ToastNotificationExtensions.Action.ViewUpdate:
+                _ = Dispatcher.InvokeAsync(() => this.ActivateMainWindow().NavigateToPage<SettingsPage>());
+                break;
+            case ToastNotificationExtensions.Action.OpenDownloadPage:
+                ExternalProcessExtensions.OpenDownloadLocation();
+                break;
+            case ToastNotificationExtensions.Action.RestartToUpdate:
+                _ = Dispatcher.InvokeAsync(async () =>
+                {
+                    // The notification can be older than the version that runs now.
+                    if (!await PortableUpdater.RestartAsync())
+                    {
+                        this.ActivateMainWindow().NavigateToPage<SettingsPage>();
+                    }
+                });
                 break;
             default:
                 throw new InvalidEnumArgumentException(nameof(action), (int)action,

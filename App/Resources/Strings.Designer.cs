@@ -290,6 +290,15 @@ namespace Percentage.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Empty at {0}.
+        /// </summary>
+        public static string Battery_EmptyAt {
+            get {
+                return ResourceManager.GetString("Battery_EmptyAt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Energy Saver.
         /// </summary>
         public static string Battery_EnergySaver {
@@ -316,6 +325,15 @@ namespace Percentage.App.Resources {
             }
         }
 
+        /// <summary>
+        ///   Looks up a localized string similar to Full at {0}.
+        /// </summary>
+        public static string Battery_FullAt {
+            get {
+                return ResourceManager.GetString("Battery_FullAt", resourceCulture);
+            }
+        }
+        
         /// <summary>
         ///   Looks up a localized string similar to Full Charge Capacity.
         /// </summary>
@@ -920,6 +938,60 @@ namespace Percentage.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Power mode.
+        /// </summary>
+        public static string Levels_PowerMode {
+            get {
+                return ResourceManager.GetString("Levels_PowerMode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Balanced.
+        /// </summary>
+        public static string Levels_PowerModeBalanced {
+            get {
+                return ResourceManager.GetString("Levels_PowerModeBalanced", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Best power efficiency.
+        /// </summary>
+        public static string Levels_PowerModeBestEfficiency {
+            get {
+                return ResourceManager.GetString("Levels_PowerModeBestEfficiency", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Best performance.
+        /// </summary>
+        public static string Levels_PowerModeBestPerformance {
+            get {
+                return ResourceManager.GetString("Levels_PowerModeBestPerformance", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Set while this level applies, then set back. Windows does not allow this while energy saver is on.
+        /// </summary>
+        public static string Levels_PowerModeDescription {
+            get {
+                return ResourceManager.GetString("Levels_PowerModeDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Do not change.
+        /// </summary>
+        public static string Levels_PowerModeUnchanged {
+            get {
+                return ResourceManager.GetString("Levels_PowerModeUnchanged", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Reset levels.
         /// </summary>
         public static string Levels_Reset {
@@ -934,6 +1006,15 @@ namespace Percentage.App.Resources {
         public static string Levels_ResetDialogContent {
             get {
                 return ResourceManager.GetString("Levels_ResetDialogContent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to When the remaining time drops to.
+        /// </summary>
+        public static string Levels_TimeDropsTo {
+            get {
+                return ResourceManager.GetString("Levels_TimeDropsTo", resourceCulture);
             }
         }
         
@@ -1142,24 +1223,6 @@ namespace Percentage.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Auto start requires this app to run as a Windows Store app..
-        /// </summary>
-        public static string Settings_AutoStartDisabledMessage {
-            get {
-                return ResourceManager.GetString("Settings_AutoStartDisabledMessage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Auto Start Disabled.
-        /// </summary>
-        public static string Settings_AutoStartDisabledTitle {
-            get {
-                return ResourceManager.GetString("Settings_AutoStartDisabledTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Open Windows battery settings on click.
         /// </summary>
         public static string Settings_ClickOpensPowerSettings {
@@ -1177,6 +1240,78 @@ namespace Percentage.App.Resources {
             }
         }
 
+        /// <summary>
+        ///   Looks up a localized string similar to Charger disconnected.
+        /// </summary>
+        public static string Settings_DisconnectedCharger {
+            get {
+                return ResourceManager.GetString("Settings_DisconnectedCharger", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Shows a notification when the charger is disconnected, for example by a loose cable.
+        /// </summary>
+        public static string Settings_DisconnectedChargerDescription {
+            get {
+                return ResourceManager.GetString("Settings_DisconnectedChargerDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Export settings.
+        /// </summary>
+        public static string Settings_Export {
+            get {
+                return ResourceManager.GetString("Settings_Export", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Shortcut for the floating window.
+        /// </summary>
+        public static string Settings_FloatingWindowShortcut {
+            get {
+                return ResourceManager.GetString("Settings_FloatingWindowShortcut", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Shows or hides the floating window. Click the box and press the keys, for example Ctrl+Alt+B. Backspace removes the shortcut.
+        /// </summary>
+        public static string Settings_FloatingWindowShortcutDescription {
+            get {
+                return ResourceManager.GetString("Settings_FloatingWindowShortcutDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to None.
+        /// </summary>
+        public static string Settings_FloatingWindowShortcutPlaceholder {
+            get {
+                return ResourceManager.GetString("Settings_FloatingWindowShortcutPlaceholder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Windows or another app already uses this shortcut. Please choose another one..
+        /// </summary>
+        public static string Settings_FloatingWindowShortcutTaken {
+            get {
+                return ResourceManager.GetString("Settings_FloatingWindowShortcutTaken", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Charger notifications.
+        /// </summary>
+        public static string Settings_GroupCharger {
+            get {
+                return ResourceManager.GetString("Settings_GroupCharger", resourceCulture);
+            }
+        }
+        
         /// <summary>
         ///   Looks up a localized string similar to General.
         /// </summary>
@@ -1250,6 +1385,15 @@ namespace Percentage.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Updates.
+        /// </summary>
+        public static string Settings_GroupUpdates {
+            get {
+                return ResourceManager.GetString("Settings_GroupUpdates", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Hide at startup.
         /// </summary>
         public static string Settings_HideAtStartup {
@@ -1264,6 +1408,24 @@ namespace Percentage.App.Resources {
         public static string Settings_HideAtStartupDescription {
             get {
                 return ResourceManager.GetString("Settings_HideAtStartupDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Import settings.
+        /// </summary>
+        public static string Settings_Import {
+            get {
+                return ResourceManager.GetString("Settings_Import", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This file does not contain settings of this app. Your settings have not changed..
+        /// </summary>
+        public static string Settings_ImportFailure {
+            get {
+                return ResourceManager.GetString("Settings_ImportFailure", resourceCulture);
             }
         }
         
@@ -1547,6 +1709,87 @@ namespace Percentage.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to New versions.
+        /// </summary>
+        public static string Settings_Updates {
+            get {
+                return ResourceManager.GetString("Settings_Updates", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Install new versions and restart automatically.
+        /// </summary>
+        public static string Settings_UpdatesAutomatic {
+            get {
+                return ResourceManager.GetString("Settings_UpdatesAutomatic", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The app asks GitHub for the latest version after it starts and once a day.
+        /// </summary>
+        public static string Settings_UpdatesDescription {
+            get {
+                return ResourceManager.GetString("Settings_UpdatesDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Download new versions and ask me to restart.
+        /// </summary>
+        public static string Settings_UpdatesDownload {
+            get {
+                return ResourceManager.GetString("Settings_UpdatesDownload", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Notify me about new versions.
+        /// </summary>
+        public static string Settings_UpdatesNotify {
+            get {
+                return ResourceManager.GetString("Settings_UpdatesNotify", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Do not check for new versions.
+        /// </summary>
+        public static string Settings_UpdatesOff {
+            get {
+                return ResourceManager.GetString("Settings_UpdatesOff", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Smart App Control in Windows can block a new version, because the exe file is not signed. The app then keeps running with the old version and tells you..
+        /// </summary>
+        public static string Settings_UpdatesSmartAppControl {
+            get {
+                return ResourceManager.GetString("Settings_UpdatesSmartAppControl", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Weak charger.
+        /// </summary>
+        public static string Settings_WeakCharger {
+            get {
+                return ResourceManager.GetString("Settings_WeakCharger", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Shows a notification when the charger is too weak, or when the battery drains although the charger is connected.
+        /// </summary>
+        public static string Settings_WeakChargerDescription {
+            get {
+                return ResourceManager.GetString("Settings_WeakChargerDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Always Yes.
         /// </summary>
         public static string Shutdown_DialogAlwaysYes {
@@ -1606,6 +1849,15 @@ namespace Percentage.App.Resources {
         public static string Toast_ButtonDisable {
             get {
                 return ResourceManager.GetString("Toast_ButtonDisable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The charger does not deliver enough power for this device..
+        /// </summary>
+        public static string Toast_WeakChargerBody {
+            get {
+                return ResourceManager.GetString("Toast_WeakChargerBody", resourceCulture);
             }
         }
         
@@ -1867,6 +2119,69 @@ namespace Percentage.App.Resources {
         public static string Tray_SleepTooltip {
             get {
                 return ResourceManager.GetString("Tray_SleepTooltip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Version {0} is available.
+        /// </summary>
+        public static string Update_Available {
+            get {
+                return ResourceManager.GetString("Update_Available", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Version {0} is ready.
+        /// </summary>
+        public static string Update_Downloaded {
+            get {
+                return ResourceManager.GetString("Update_Downloaded", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Restart the app to use it..
+        /// </summary>
+        public static string Update_DownloadedBody {
+            get {
+                return ResourceManager.GetString("Update_DownloadedBody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Version {0} could not be installed.
+        /// </summary>
+        public static string Update_Failed {
+            get {
+                return ResourceManager.GetString("Update_Failed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Smart App Control may have blocked it, it may need a newer .NET, or the app may not change files in its folder..
+        /// </summary>
+        public static string Update_FailedBody {
+            get {
+                return ResourceManager.GetString("Update_FailedBody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Open download page.
+        /// </summary>
+        public static string Update_OpenDownloadPage {
+            get {
+                return ResourceManager.GetString("Update_OpenDownloadPage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Restart app.
+        /// </summary>
+        public static string Update_Restart {
+            get {
+                return ResourceManager.GetString("Update_Restart", resourceCulture);
             }
         }
     }

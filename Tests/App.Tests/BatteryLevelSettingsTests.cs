@@ -81,6 +81,28 @@ public sealed class BatteryLevelSettingsTests
     }
 
     [Fact]
+    public void Levels_with_a_time_do_not_share_percentages_with_the_others()
+    {
+        var settings = BatteryLevelSettings.CreateDefault();
+        var (first, second) = (settings.AddNew(), settings.AddNew());
+        first.Kind = BatteryLevelKind.TimeLeft;
+        second.Kind = BatteryLevelKind.TimeLeft;
+        Assert.Equal((30, 25), (first.Minutes, second.Minutes));
+        second.Minutes = 60;
+        settings.Sort();
+        Assert.Equal([10, 20, 30, 60, 80, 100], settings.Levels.Select(level => level.Threshold));
+
+        // Its old percentage is free again.
+        Assert.Equal(50, settings.AddNew().Percent);
+
+        first.Kind = BatteryLevelKind.ChargesTo;
+        Assert.Equal((0, true, BatteryLevelKind.ChargesTo), (first.Minutes, first.IsChargingLevel, first.Kind));
+        second.Kind = BatteryLevelKind.DropsTo;
+        Assert.Equal([10, 20, 49, 50], settings.Levels.Where(level => level.Kind == BatteryLevelKind.DropsTo)
+            .Select(level => level.Percent).Order());
+    }
+
+    [Fact]
     public void Changing_the_direction_ignores_the_levels_of_the_old_one()
     {
         var settings = BatteryLevelSettings.CreateDefault();

@@ -9,7 +9,7 @@ namespace Percentage.App.Tests;
 public sealed class TrayLookTests
 {
     private static Color Foreground(BatteryLook? level, bool isCharging, BatteryLevelSettings settings) =>
-        ((SolidColorBrush)TrayLook.Resolve(settings, level, isCharging).Foreground).Color;
+        ((SolidColorBrush)TrayLook.Resolve(settings, isCharging, level).Foreground).Color;
 
     [Fact]
     public void A_look_without_its_own_part_uses_the_next_one()
@@ -27,7 +27,7 @@ public sealed class TrayLookTests
 
         (level.UsesGlobalForeground, level.IsForegroundAuto, level.Foreground) = (false, false, "#FFFF0000");
         Assert.Equal(Colors.Red, Foreground(level, true, settings));
-        Assert.Same(settings.Global, TrayLook.Resolve(settings, level, true).Font);
+        Assert.Same(settings.Global, TrayLook.Resolve(settings, true, level).Font);
     }
 
     [Fact]
@@ -36,7 +36,7 @@ public sealed class TrayLookTests
         var result = new List<(string Text, double Width)>();
         var thread = new Thread(() =>
         {
-            var look = TrayLook.Resolve(BatteryLevelSettings.CreateDefault(), null, false);
+            var look = TrayLook.Resolve(BatteryLevelSettings.CreateDefault(), false);
             var textBlock = new TextBlock();
             var container = new Border();
             foreach (var (text, showsNumber, showsPercentSign) in ((string?, bool, bool)[])

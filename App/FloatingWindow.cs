@@ -339,6 +339,12 @@ internal sealed partial class FloatingWindow : Window
             _isDragged = false;
         }
 
+        if (PresentationSource.FromVisual(this) is null)
+        {
+            // Closed with the keyboard shortcut in the meantime.
+            return;
+        }
+
         if (_isMoved)
         {
             // Cancelled with Esc. The saved place can be on a screen that is disconnected, so keep it.

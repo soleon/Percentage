@@ -126,6 +126,27 @@
         <Setting Name="BatteryLevels" Type="System.String" Scope="User">
             <Value Profile="(Default)"/>
         </Setting>
+        <Setting Name="NotifiesWeakCharger" Type="System.Boolean" Scope="User">
+            <Value Profile="(Default)">False</Value>
+        </Setting>
+        <Setting Name="NotifiesDisconnectedCharger" Type="System.Boolean" Scope="User">
+            <Value Profile="(Default)">False</Value>
+        </Setting>
+        <Setting Name="FloatingWindowShortcut" Type="System.String" Scope="User">
+            <Value Profile="(Default)"/>
+        </Setting>
+        <Setting Name="PowerModeChange" Type="System.String" Scope="User">
+            <Value Profile="(Default)"/>
+        </Setting>
+        <Setting Name="UpdateMode" Type="Percentage.App.Services.UpdateMode" Scope="User">
+            <Value Profile="(Default)">Notify</Value>
+        </Setting>
+        <Setting Name="AnnouncedVersion" Type="System.String" Scope="User">
+            <Value Profile="(Default)"/>
+        </Setting>
+        <Setting Name="DownloadedDigest" Type="System.String" Scope="User">
+            <Value Profile="(Default)"/>
+        </Setting>
     </Settings>
 </SettingsFile>
 

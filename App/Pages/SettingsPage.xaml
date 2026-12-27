@@ -57,14 +57,6 @@
     </Page.Resources>
     <StackPanel>
 
-        <!-- Auto start disabled warning -->
-        <ui:InfoBar Title="{loc:Localize Settings_AutoStartDisabledTitle}"
-                    Message="{loc:Localize Settings_AutoStartDisabledMessage}"
-                    Severity="Warning"
-                    Margin="0,0,0,20"
-                    x:Name="AutoStartDisabledInfoBar"
-                    x:FieldModifier="private" />
-
         <ui:CardExpander Icon="{ui:SymbolIcon Settings20}"
                          AutomationProperties.Name="{loc:Localize Settings_GroupGeneral}"
                          IsExpanded="True">
@@ -110,6 +102,77 @@
             </StackPanel>
         </ui:CardExpander>
 
+        <!-- New versions, only in the portable version -->
+        <ui:CardExpander x:Name="UpdateGroup"
+                         x:FieldModifier="private"
+                         Icon="{ui:SymbolIcon ArrowSync20}"
+                         AutomationProperties.Name="{loc:Localize Settings_GroupUpdates}">
+            <ui:CardExpander.Header>
+                <StackPanel VerticalAlignment="Center">
+                    <ui:TextBlock FontTypography="BodyStrong"
+                                  Text="{loc:Localize Settings_GroupUpdates}" />
+                    <ui:TextBlock Style="{StaticResource GroupSummary}"
+                                  Text="{loc:Localize Settings_Updates}" />
+                </StackPanel>
+            </ui:CardExpander.Header>
+            <StackPanel>
+                <HeaderedContentControl Header="{loc:Localize Settings_Updates}"
+                                        Tag="{loc:Localize Settings_UpdatesDescription}" />
+                <ComboBox x:Name="UpdateModeComboBox"
+                          x:FieldModifier="private"
+                          Margin="0,0,0,8"
+                          AutomationProperties.Name="{loc:Localize Settings_Updates}"
+                          AutomationProperties.HelpText="{loc:Localize Settings_UpdatesDescription}"
+                          SelectedValuePath="Tag"
+                          SelectedValue="{Binding UpdateMode, Source={x:Static properties:Settings.Default}, Mode=TwoWay}">
+                    <ComboBoxItem Content="{loc:Localize Settings_UpdatesOff}"
+                                  Tag="{x:Static services:UpdateMode.Off}" />
+                    <ComboBoxItem Content="{loc:Localize Settings_UpdatesNotify}"
+                                  Tag="{x:Static services:UpdateMode.Notify}" />
+                    <ComboBoxItem Content="{loc:Localize Settings_UpdatesDownload}"
+                                  Tag="{x:Static services:UpdateMode.Download}" />
+                    <ComboBoxItem Content="{loc:Localize Settings_UpdatesAutomatic}"
+                                  Tag="{x:Static services:UpdateMode.Automatic}" />
+                </ComboBox>
+                <ui:InfoBar IsClosable="False"
+                            Severity="Warning"
+                            Message="{loc:Localize Settings_UpdatesSmartAppControl}"
+                            Margin="0,0,0,8">
+                    <ui:InfoBar.Style>
+                        <Style TargetType="ui:InfoBar"
+                               BasedOn="{StaticResource {x:Type ui:InfoBar}}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding SelectedValue, ElementName=UpdateModeComboBox}"
+                                             Value="{x:Static services:UpdateMode.Download}">
+                                    <Setter Property="IsOpen"
+                                            Value="True" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding SelectedValue, ElementName=UpdateModeComboBox}"
+                                             Value="{x:Static services:UpdateMode.Automatic}">
+                                    <Setter Property="IsOpen"
+                                            Value="True" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ui:InfoBar.Style>
+                </ui:InfoBar>
+                <DockPanel x:Name="UpdateRow"
+                           x:FieldModifier="private"
+                           Visibility="Collapsed"
+                           Margin="0,8">
+                    <ui:Button x:Name="UpdateButton"
+                               x:FieldModifier="private"
+                               DockPanel.Dock="Right"
+                               Margin="16,0,0,0"
+                               Appearance="Primary"
+                               Click="OnUpdateButtonClick" />
+                    <ui:TextBlock x:Name="UpdateText"
+                                  x:FieldModifier="private"
+                                  VerticalAlignment="Center" />
+                </DockPanel>
+            </StackPanel>
+        </ui:CardExpander>
+
         <ui:CardExpander Icon="{ui:SymbolIcon PictureInPicture20}"
                          AutomationProperties.Name="{loc:Localize Settings_GroupDisplay}">
             <ui:CardExpander.Header>
@@ -119,6 +182,7 @@
                     <ui:TextBlock Style="{StaticResource GroupSummary}">
                         <Run Text="{loc:Localize Settings_BatteryDisplay}" /> &#xB7;
                         <Run Text="{loc:Localize Settings_FloatingWindowShowsTime}" /> &#xB7;
+                        <Run Text="{loc:Localize Settings_FloatingWindowShortcut}" /> &#xB7;
                         <Run Text="{loc:Localize Settings_ShowFullAsNumber}" /> &#xB7;
                         <Run Text="{loc:Localize Settings_ShowPercentSign}" />
                     </ui:TextBlock>
@@ -144,6 +208,22 @@
                     <ui:ToggleSwitch
                         IsChecked="{Binding FloatingWindowShowsTime, Source={x:Static properties:Settings.Default}, Mode=TwoWay}" />
                 </HeaderedContentControl>
+                <HeaderedContentControl Header="{loc:Localize Settings_FloatingWindowShortcut}"
+                                        Tag="{loc:Localize Settings_FloatingWindowShortcutDescription}">
+                    <ui:TextBox MinWidth="160"
+                                IsReadOnly="True"
+                                AutomationProperties.Name="{loc:Localize Settings_FloatingWindowShortcut}"
+                                AutomationProperties.HelpText="{loc:Localize Settings_FloatingWindowShortcutDescription}"
+                                PlaceholderText="{loc:Localize Settings_FloatingWindowShortcutPlaceholder}"
+                                PreviewKeyDown="OnShortcutKeyDown"
+                                Text="{Binding FloatingWindowShortcut, Source={x:Static properties:Settings.Default}, Mode=OneWay}" />
+                </HeaderedContentControl>
+                <ui:InfoBar x:Name="ShortcutTakenInfoBar"
+                            x:FieldModifier="private"
+                            IsClosable="False"
+                            Severity="Warning"
+                            Message="{loc:Localize Settings_FloatingWindowShortcutTaken}"
+                            Margin="0,0,0,8" />
                 <HeaderedContentControl Header="{loc:Localize Settings_ShowFullAsNumber}"
                                         Tag="{loc:Localize Settings_ShowFullAsNumberDescription}">
                     <ui:ToggleSwitch
@@ -189,6 +269,32 @@
             </StackPanel>
         </ui:CardExpander>
 
+        <ui:CardExpander Icon="{ui:SymbolIcon PlugDisconnected20}"
+                         AutomationProperties.Name="{loc:Localize Settings_GroupCharger}">
+            <ui:CardExpander.Header>
+                <StackPanel VerticalAlignment="Center">
+                    <ui:TextBlock FontTypography="BodyStrong"
+                                  Text="{loc:Localize Settings_GroupCharger}" />
+                    <ui:TextBlock Style="{StaticResource GroupSummary}">
+                        <Run Text="{loc:Localize Settings_WeakCharger}" /> &#xB7;
+                        <Run Text="{loc:Localize Settings_DisconnectedCharger}" />
+                    </ui:TextBlock>
+                </StackPanel>
+            </ui:CardExpander.Header>
+            <StackPanel>
+                <HeaderedContentControl Header="{loc:Localize Settings_WeakCharger}"
+                                        Tag="{loc:Localize Settings_WeakChargerDescription}">
+                    <ui:ToggleSwitch
+                        IsChecked="{Binding NotifiesWeakCharger, Source={x:Static properties:Settings.Default}, Mode=TwoWay}" />
+                </HeaderedContentControl>
+                <HeaderedContentControl Header="{loc:Localize Settings_DisconnectedCharger}"
+                                        Tag="{loc:Localize Settings_DisconnectedChargerDescription}">
+                    <ui:ToggleSwitch
+                        IsChecked="{Binding NotifiesDisconnectedCharger, Source={x:Static properties:Settings.Default}, Mode=TwoWay}" />
+                </HeaderedContentControl>
+            </StackPanel>
+        </ui:CardExpander>
+
         <!-- Open system power settings -->
         <ui:CardControl Icon="{ui:SymbolIcon FlashSettings20}"
                         AutomationProperties.Name="{loc:Localize Settings_PowerAndBattery}"
@@ -202,6 +308,17 @@
                 </StackPanel>
             </ui:CardControl.Header>
         </ui:CardControl>
+
+        <WrapPanel HorizontalAlignment="Right">
+            <ui:Button Content="{loc:Localize Settings_Export}"
+                       Icon="{ui:SymbolIcon ArrowExportUp20}"
+                       Margin="0,0,8,8"
+                       Click="OnExportButtonClick" />
+            <ui:Button Content="{loc:Localize Settings_Import}"
+                       Icon="{ui:SymbolIcon ArrowImport20}"
+                       Margin="0,0,0,8"
+                       Click="OnImportButtonClick" />
+        </WrapPanel>
 
         <!-- Reset all settings button -->
         <ui:Button Appearance="Caution"

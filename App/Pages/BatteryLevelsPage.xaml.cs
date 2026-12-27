@@ -22,6 +22,10 @@ public sealed partial class BatteryLevelsPage
         ShowSettings();
     }
 
+    /// <summary>Hides the power mode of the levels on a PC without power modes.</summary>
+    public static Visibility PowerModeVisibility =>
+        PowerMode.Get(PowerMode.IsOnBattery) is null ? Visibility.Collapsed : Visibility.Visible;
+
     [MemberNotNull(nameof(_settings))]
     private void ShowSettings()
     {

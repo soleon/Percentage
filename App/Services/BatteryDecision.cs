@@ -1,4 +1,5 @@
 ﻿using System.Globalization;
+using Percentage.App.Extensions;
 
 namespace Percentage.App.Services;
 
@@ -34,4 +35,9 @@ internal readonly record struct BatteryDecision(
     /// <summary>The remaining time for the floating window as hours and minutes, or <c>null</c> when not known.</summary>
     public string? FloatingWindowTime =>
         RemainingTime is { } time ? $"{(int)time.TotalHours}:{time.Minutes:00}" : null;
+
+    /// <summary>Adds the time of day when the battery is full or empty to <see cref="TooltipBody" />.</summary>
+    public BatteryDecision WithEndTime(DateTime now, CultureInfo clockCulture) => RemainingTime is { } time
+        ? this with { TooltipBody = ReadableExtensions.AddEndTime(TooltipBody, now, time, IsCharging, clockCulture) }
+        : this;
 }

@@ -594,14 +594,6 @@
   </data>
 
     <!-- Settings page - other settings -->
-    <data name="Settings_AutoStartDisabledTitle" xml:space="preserve">
-    <value>Автозапуск отключён</value>
-        <comment>InfoBar title shown on the Settings page when the auto-start feature is unavailable.</comment>
-  </data>
-    <data name="Settings_AutoStartDisabledMessage" xml:space="preserve">
-    <value>Для автозапуска это приложение должно работать как приложение Microsoft Store.</value>
-        <comment>InfoBar message body explaining why auto-start is disabled.</comment>
-  </data>
     <data name="Settings_AutoStart" xml:space="preserve">
     <value>Автозапуск</value>
         <comment>Header of the auto-start toggle card on the Settings page.</comment>
@@ -905,5 +897,153 @@
     <data name="Levels_AlarmDescription" xml:space="preserve">
     <value>Звучит и остаётся на экране, пока вы его не закроете либо не подключите или не отключите зарядное устройство</value>
         <comment>Description below the "Alarm" switch of a battery level.</comment>
+  </data>
+    <data name="Battery_FullAt" xml:space="preserve">
+    <value>Полный заряд в {0}</value>
+        <comment>Follows the remaining time. {0} is the time of day when the battery is full, for example 15:40.</comment>
+  </data>
+    <data name="Battery_EmptyAt" xml:space="preserve">
+    <value>Разрядится в {0}</value>
+        <comment>Follows the remaining time. {0} is the time of day when the battery is empty, for example 18:10.</comment>
+  </data>
+    <data name="Levels_TimeDropsTo" xml:space="preserve">
+    <value>Когда оставшееся время падает до</value>
+        <comment>Choice in the list of a battery level, before a slider with the minutes. See also Levels_DropsTo.</comment>
+  </data>
+    <data name="Levels_PowerMode" xml:space="preserve">
+    <value>Режим питания</value>
+        <comment>Label of the list with the Windows power modes that a battery level can set.</comment>
+  </data>
+    <data name="Levels_PowerModeDescription" xml:space="preserve">
+    <value>Действует, пока активен этот уровень, затем возвращается прежний. Windows не позволяет это, пока включена экономия энергии</value>
+        <comment>Description below the "Power mode" list of a battery level.</comment>
+  </data>
+    <data name="Levels_PowerModeUnchanged" xml:space="preserve">
+    <value>Не менять</value>
+        <comment>Choice in the "Power mode" list of a battery level: the level leaves the power mode alone.</comment>
+  </data>
+    <data name="Levels_PowerModeBestEfficiency" xml:space="preserve">
+    <value>Максимальная энергоэффективность</value>
+        <comment>Name of a Windows power mode in a list. The same as in the tray menu, but without the underscore.</comment>
+  </data>
+    <data name="Levels_PowerModeBalanced" xml:space="preserve">
+    <value>Сбалансированный</value>
+        <comment>Name of a Windows power mode in a list. The same as in the tray menu, but without the underscore.</comment>
+  </data>
+    <data name="Levels_PowerModeBestPerformance" xml:space="preserve">
+    <value>Максимальная производительность</value>
+        <comment>Name of a Windows power mode in a list. The same as in the tray menu, but without the underscore.</comment>
+  </data>
+    <data name="Settings_FloatingWindowShortcut" xml:space="preserve">
+    <value>Сочетание клавиш для плавающего окна</value>
+        <comment>Name of the setting for the keys that show or hide the floating window.</comment>
+  </data>
+    <data name="Settings_FloatingWindowShortcutDescription" xml:space="preserve">
+    <value>Показывает или скрывает плавающее окно. Щёлкните поле и нажмите клавиши, например Ctrl+Alt+B. Клавиша Backspace удаляет сочетание</value>
+        <comment>Description of Settings_FloatingWindowShortcut. The user clicks the box and presses the keys.</comment>
+  </data>
+    <data name="Settings_FloatingWindowShortcutPlaceholder" xml:space="preserve">
+    <value>Нет</value>
+        <comment>Shown in the empty box for the shortcut.</comment>
+  </data>
+    <data name="Settings_FloatingWindowShortcutTaken" xml:space="preserve">
+    <value>Windows или другое приложение уже использует это сочетание. Выберите другое.</value>
+        <comment>Warning below the box for the shortcut.</comment>
+  </data>
+    <data name="Settings_GroupCharger" xml:space="preserve">
+    <value>Уведомления о зарядном устройстве</value>
+        <comment>Name of a group on the Settings page: the notifications about the charger.</comment>
+  </data>
+    <data name="Settings_WeakCharger" xml:space="preserve">
+    <value>Слабое зарядное устройство</value>
+        <comment>Name of a setting, and the title of the notification that it turns on.</comment>
+  </data>
+    <data name="Settings_WeakChargerDescription" xml:space="preserve">
+    <value>Показывает уведомление, если зарядное устройство слишком слабое или батарея разряжается, хотя оно подключено</value>
+        <comment>Description of Settings_WeakCharger.</comment>
+  </data>
+    <data name="Settings_DisconnectedCharger" xml:space="preserve">
+    <value>Зарядное устройство отключено</value>
+        <comment>Name of a setting, and the title of the notification that it turns on.</comment>
+  </data>
+    <data name="Settings_DisconnectedChargerDescription" xml:space="preserve">
+    <value>Показывает уведомление, когда зарядное устройство отключается, например из-за плохо вставленного кабеля</value>
+        <comment>Description of Settings_DisconnectedCharger.</comment>
+  </data>
+    <data name="Toast_WeakChargerBody" xml:space="preserve">
+    <value>Зарядное устройство не даёт достаточно мощности для этого устройства.</value>
+        <comment>Text of the notification with the title Settings_WeakCharger.</comment>
+  </data>
+    <data name="Settings_Export" xml:space="preserve">
+    <value>Экспорт</value>
+        <comment>Button on the Settings page that saves or loads all settings, and the title of the window in which the user chooses the file.</comment>
+  </data>
+    <data name="Settings_Import" xml:space="preserve">
+    <value>Импорт</value>
+        <comment>Button on the Settings page that saves or loads all settings, and the title of the window in which the user chooses the file.</comment>
+  </data>
+    <data name="Settings_ImportFailure" xml:space="preserve">
+    <value>Этот файл не содержит параметров этого приложения. Ваши параметры не изменились.</value>
+        <comment>Shown when the user chose a wrong or damaged file with Settings_Import.</comment>
+  </data>
+    <data name="Settings_GroupUpdates" xml:space="preserve">
+    <value>Обновления</value>
+        <comment>Name of a group on the Settings page, only in the portable version.</comment>
+  </data>
+    <data name="Settings_Updates" xml:space="preserve">
+    <value>Новые версии</value>
+        <comment>Name of the setting for what the app does about new versions.</comment>
+  </data>
+    <data name="Settings_UpdatesDescription" xml:space="preserve">
+    <value>Приложение узнаёт на GitHub последнюю версию после запуска и раз в день</value>
+        <comment>Description of Settings_Updates.</comment>
+  </data>
+    <data name="Settings_UpdatesOff" xml:space="preserve">
+    <value>Не проверять новые версии</value>
+        <comment>Choice for Settings_Updates.</comment>
+  </data>
+    <data name="Settings_UpdatesNotify" xml:space="preserve">
+    <value>Уведомлять о новых версиях</value>
+        <comment>Choice for Settings_Updates: a notification with a link to the download page.</comment>
+  </data>
+    <data name="Settings_UpdatesDownload" xml:space="preserve">
+    <value>Загружать новые версии и просить перезапустить</value>
+        <comment>Choice for Settings_Updates: the app downloads the version, then shows a notification with a restart button.</comment>
+  </data>
+    <data name="Settings_UpdatesAutomatic" xml:space="preserve">
+    <value>Устанавливать новые версии и перезапускать автоматически</value>
+        <comment>Choice for Settings_Updates: everything happens without a question or a notification.</comment>
+  </data>
+    <data name="Settings_UpdatesSmartAppControl" xml:space="preserve">
+    <value>Интеллектуальное управление приложениями в Windows может заблокировать новую версию, потому что файл exe не подписан. Тогда приложение продолжит работать в старой версии и сообщит об этом.</value>
+        <comment>Note below the last two choices for Settings_Updates. Smart App Control is a part of Windows; use the name that Windows has for it.</comment>
+  </data>
+    <data name="Update_Available" xml:space="preserve">
+    <value>Доступна версия {0}</value>
+        <comment>Title of a notification, and a text on the Settings page. {0} is a version number.</comment>
+  </data>
+    <data name="Update_OpenDownloadPage" xml:space="preserve">
+    <value>Открыть страницу загрузки</value>
+        <comment>Button that opens the web page with the new version.</comment>
+  </data>
+    <data name="Update_Downloaded" xml:space="preserve">
+    <value>Версия {0} готова</value>
+        <comment>Title of a notification, and a text on the Settings page. {0} is a version number.</comment>
+  </data>
+    <data name="Update_DownloadedBody" xml:space="preserve">
+    <value>Перезапустите приложение, чтобы использовать её.</value>
+        <comment>Below Update_Downloaded in the notification.</comment>
+  </data>
+    <data name="Update_Restart" xml:space="preserve">
+    <value>Перезапустить приложение</value>
+        <comment>Button that restarts the app, not Windows, with the new version.</comment>
+  </data>
+    <data name="Update_Failed" xml:space="preserve">
+    <value>Не удалось установить версию {0}</value>
+        <comment>Title of a notification. {0} is a version number.</comment>
+  </data>
+    <data name="Update_FailedBody" xml:space="preserve">
+    <value>Возможно, её заблокировало Интеллектуальное управление приложениями, ей нужна более новая версия .NET или приложению нельзя изменять файлы в своей папке.</value>
+        <comment>Below Update_Failed in the notification. See also Settings_UpdatesSmartAppControl.</comment>
   </data>
 </root>

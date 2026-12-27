@@ -4,6 +4,8 @@
       xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
       xmlns:controls="clr-namespace:Percentage.App.Controls"
       xmlns:loc="clr-namespace:Percentage.App.Localization"
+      xmlns:pages="clr-namespace:Percentage.App.Pages"
+      xmlns:services="clr-namespace:Percentage.App.Services"
       xmlns:system="clr-namespace:System;assembly=System.Runtime">
     <StackPanel>
 
@@ -78,34 +80,68 @@
                             <ComboBox Margin="0,12,0,0"
                                       AutomationProperties.Name="{Binding Rule, Mode=OneWay}"
                                       SelectedValuePath="Tag"
-                                      SelectedValue="{Binding IsChargingLevel}">
-                                <ComboBoxItem Content="{loc:Localize Levels_DropsTo}">
-                                    <ComboBoxItem.Tag>
-                                        <system:Boolean>False</system:Boolean>
-                                    </ComboBoxItem.Tag>
-                                </ComboBoxItem>
-                                <ComboBoxItem Content="{loc:Localize Levels_ChargesTo}">
-                                    <ComboBoxItem.Tag>
-                                        <system:Boolean>True</system:Boolean>
-                                    </ComboBoxItem.Tag>
-                                </ComboBoxItem>
+                                      SelectedValue="{Binding Kind}">
+                                <ComboBoxItem Content="{loc:Localize Levels_DropsTo}"
+                                              Tag="{x:Static services:BatteryLevelKind.DropsTo}" />
+                                <ComboBoxItem Content="{loc:Localize Levels_TimeDropsTo}"
+                                              Tag="{x:Static services:BatteryLevelKind.TimeLeft}" />
+                                <ComboBoxItem Content="{loc:Localize Levels_ChargesTo}"
+                                              Tag="{x:Static services:BatteryLevelKind.ChargesTo}" />
                             </ComboBox>
-                            <DockPanel Margin="0,8,0,0">
-                                <TextBlock DockPanel.Dock="Right"
-                                           Width="40"
-                                           TextAlignment="Right"
-                                           Text="{Binding Percent, StringFormat={}{0}%}" />
-                                <!-- A marker every 5%, but every percentage can be chosen, so no snapping. -->
-                                <Slider Margin="0,12,12,12"
-                                        TickPlacement="Both"
-                                        TickFrequency="5"
-                                        Minimum="0"
-                                        Maximum="100"
-                                        SmallChange="1"
-                                        LargeChange="5"
-                                        AutomationProperties.Name="{Binding Rule, Mode=OneWay}"
-                                        Value="{Binding Percent}" />
-                            </DockPanel>
+                            <!-- The value of the slider that is visible. -->
+                            <ui:TextBlock FontTypography="BodyStrong"
+                                          Margin="0,12,0,0"
+                                          Text="{Binding Rule, Mode=OneWay}" />
+                            <!-- A marker every 5%, but every percentage can be chosen, so no snapping. -->
+                            <Slider Margin="0,8,0,12"
+                                    TickPlacement="Both"
+                                    TickFrequency="5"
+                                    Minimum="0"
+                                    Maximum="100"
+                                    SmallChange="1"
+                                    LargeChange="5"
+                                    AutomationProperties.Name="{Binding Rule, Mode=OneWay}"
+                                    Value="{Binding Percent}">
+                                <Slider.Style>
+                                    <Style TargetType="Slider"
+                                           BasedOn="{StaticResource {x:Type Slider}}">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Kind}"
+                                                         Value="{x:Static services:BatteryLevelKind.TimeLeft}">
+                                                <Setter Property="Visibility"
+                                                        Value="Collapsed" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Slider.Style>
+                            </Slider>
+                            <Slider Margin="0,8,0,12"
+                                    TickPlacement="Both"
+                                    TickFrequency="5"
+                                    IsSnapToTickEnabled="True"
+                                    Minimum="5"
+                                    Maximum="120"
+                                    SmallChange="5"
+                                    LargeChange="15"
+                                    AutomationProperties.Name="{Binding Rule, Mode=OneWay}">
+                                <Slider.Style>
+                                    <Style TargetType="Slider"
+                                           BasedOn="{StaticResource {x:Type Slider}}">
+                                        <Setter Property="Visibility"
+                                                Value="Collapsed" />
+                                        <Style.Triggers>
+                                            <!-- Only then, because the slider would turn the 0 of the other levels into 5. -->
+                                            <DataTrigger Binding="{Binding Kind}"
+                                                         Value="{x:Static services:BatteryLevelKind.TimeLeft}">
+                                                <Setter Property="Visibility"
+                                                        Value="Visible" />
+                                                <Setter Property="Value"
+                                                        Value="{Binding Minutes}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Slider.Style>
+                            </Slider>
                             <DockPanel Margin="0,12,0,0"
                                        IsEnabled="{Binding Notifies}">
                                 <ui:ToggleSwitch DockPanel.Dock="Right"
@@ -116,6 +152,30 @@
                                     <ui:TextBlock FontTypography="BodyStrong"
                                                   Text="{loc:Localize Levels_Alarm}" />
                                     <ui:TextBlock Text="{loc:Localize Levels_AlarmDescription}" />
+                                </StackPanel>
+                            </DockPanel>
+                            <DockPanel Margin="0,12,0,0"
+                                       Visibility="{x:Static pages:BatteryLevelsPage.PowerModeVisibility}">
+                                <ComboBox DockPanel.Dock="Right"
+                                          VerticalAlignment="Center"
+                                          Margin="12,0,0,0"
+                                          AutomationProperties.Name="{loc:Localize Levels_PowerMode}"
+                                          AutomationProperties.HelpText="{loc:Localize Levels_PowerModeDescription}"
+                                          SelectedValuePath="Tag"
+                                          SelectedValue="{Binding PowerMode, TargetNullValue={x:Static system:String.Empty}}">
+                                    <ComboBoxItem Content="{loc:Localize Levels_PowerModeUnchanged}"
+                                                  Tag="{x:Static system:String.Empty}" />
+                                    <ComboBoxItem Content="{loc:Localize Levels_PowerModeBestEfficiency}"
+                                                  Tag="{x:Static services:PowerMode.BestEfficiency}" />
+                                    <ComboBoxItem Content="{loc:Localize Levels_PowerModeBalanced}"
+                                                  Tag="{x:Static services:PowerMode.Balanced}" />
+                                    <ComboBoxItem Content="{loc:Localize Levels_PowerModeBestPerformance}"
+                                                  Tag="{x:Static services:PowerMode.BestPerformance}" />
+                                </ComboBox>
+                                <StackPanel>
+                                    <ui:TextBlock FontTypography="BodyStrong"
+                                                  Text="{loc:Localize Levels_PowerMode}" />
+                                    <ui:TextBlock Text="{loc:Localize Levels_PowerModeDescription}" />
                                 </StackPanel>
                             </DockPanel>
                             <controls:BatteryLookEditor />

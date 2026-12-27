@@ -594,14 +594,6 @@ Considere cerrar algunas aplicaciones o servicios en segundo plano para liberar 
   </data>
 
     <!-- Settings page - other settings -->
-    <data name="Settings_AutoStartDisabledTitle" xml:space="preserve">
-    <value>Inicio automático desactivado</value>
-        <comment>InfoBar title shown on the Settings page when the auto-start feature is unavailable.</comment>
-  </data>
-    <data name="Settings_AutoStartDisabledMessage" xml:space="preserve">
-    <value>El inicio automático requiere que esta aplicación se ejecute como una aplicación de la Microsoft Store.</value>
-        <comment>InfoBar message body explaining why auto-start is disabled.</comment>
-  </data>
     <data name="Settings_AutoStart" xml:space="preserve">
     <value>Inicio automático</value>
         <comment>Header of the auto-start toggle card on the Settings page.</comment>
@@ -905,5 +897,153 @@ Para volver a activarlo, elimina las directivas del sistema que restringen el in
     <data name="Levels_AlarmDescription" xml:space="preserve">
     <value>Suena y permanece en la pantalla hasta que se cierre, o hasta que se conecte o desconecte el cargador</value>
         <comment>Description below the "Alarm" switch of a battery level.</comment>
+  </data>
+    <data name="Battery_FullAt" xml:space="preserve">
+    <value>Llena a las {0}</value>
+        <comment>Follows the remaining time. {0} is the time of day when the battery is full, for example 15:40.</comment>
+  </data>
+    <data name="Battery_EmptyAt" xml:space="preserve">
+    <value>Vacía a las {0}</value>
+        <comment>Follows the remaining time. {0} is the time of day when the battery is empty, for example 18:10.</comment>
+  </data>
+    <data name="Levels_TimeDropsTo" xml:space="preserve">
+    <value>Cuando el tiempo restante baja a</value>
+        <comment>Choice in the list of a battery level, before a slider with the minutes. See also Levels_DropsTo.</comment>
+  </data>
+    <data name="Levels_PowerMode" xml:space="preserve">
+    <value>Modo de energía</value>
+        <comment>Label of the list with the Windows power modes that a battery level can set.</comment>
+  </data>
+    <data name="Levels_PowerModeDescription" xml:space="preserve">
+    <value>Se aplica mientras este nivel está activo y luego se restablece. Windows no lo permite mientras el ahorro de energía está activado</value>
+        <comment>Description below the "Power mode" list of a battery level.</comment>
+  </data>
+    <data name="Levels_PowerModeUnchanged" xml:space="preserve">
+    <value>No cambiar</value>
+        <comment>Choice in the "Power mode" list of a battery level: the level leaves the power mode alone.</comment>
+  </data>
+    <data name="Levels_PowerModeBestEfficiency" xml:space="preserve">
+    <value>Mejor eficiencia energética</value>
+        <comment>Name of a Windows power mode in a list. The same as in the tray menu, but without the underscore.</comment>
+  </data>
+    <data name="Levels_PowerModeBalanced" xml:space="preserve">
+    <value>Equilibrado</value>
+        <comment>Name of a Windows power mode in a list. The same as in the tray menu, but without the underscore.</comment>
+  </data>
+    <data name="Levels_PowerModeBestPerformance" xml:space="preserve">
+    <value>Mejor rendimiento</value>
+        <comment>Name of a Windows power mode in a list. The same as in the tray menu, but without the underscore.</comment>
+  </data>
+    <data name="Settings_FloatingWindowShortcut" xml:space="preserve">
+    <value>Atajo para la ventana flotante</value>
+        <comment>Name of the setting for the keys that show or hide the floating window.</comment>
+  </data>
+    <data name="Settings_FloatingWindowShortcutDescription" xml:space="preserve">
+    <value>Muestra u oculta la ventana flotante. Hacer clic en el cuadro y pulsar las teclas, por ejemplo Ctrl+Alt+B. La tecla Retroceso quita el atajo</value>
+        <comment>Description of Settings_FloatingWindowShortcut. The user clicks the box and presses the keys.</comment>
+  </data>
+    <data name="Settings_FloatingWindowShortcutPlaceholder" xml:space="preserve">
+    <value>Ninguno</value>
+        <comment>Shown in the empty box for the shortcut.</comment>
+  </data>
+    <data name="Settings_FloatingWindowShortcutTaken" xml:space="preserve">
+    <value>Windows u otra aplicación ya usa este atajo. Es necesario elegir otro.</value>
+        <comment>Warning below the box for the shortcut.</comment>
+  </data>
+    <data name="Settings_GroupCharger" xml:space="preserve">
+    <value>Notificaciones del cargador</value>
+        <comment>Name of a group on the Settings page: the notifications about the charger.</comment>
+  </data>
+    <data name="Settings_WeakCharger" xml:space="preserve">
+    <value>Cargador insuficiente</value>
+        <comment>Name of a setting, and the title of the notification that it turns on.</comment>
+  </data>
+    <data name="Settings_WeakChargerDescription" xml:space="preserve">
+    <value>Muestra una notificación cuando el cargador es insuficiente o cuando la batería se descarga aunque el cargador esté conectado</value>
+        <comment>Description of Settings_WeakCharger.</comment>
+  </data>
+    <data name="Settings_DisconnectedCharger" xml:space="preserve">
+    <value>Cargador desconectado</value>
+        <comment>Name of a setting, and the title of the notification that it turns on.</comment>
+  </data>
+    <data name="Settings_DisconnectedChargerDescription" xml:space="preserve">
+    <value>Muestra una notificación cuando se desconecta el cargador, por ejemplo por un cable suelto</value>
+        <comment>Description of Settings_DisconnectedCharger.</comment>
+  </data>
+    <data name="Toast_WeakChargerBody" xml:space="preserve">
+    <value>El cargador no suministra suficiente energía para este dispositivo.</value>
+        <comment>Text of the notification with the title Settings_WeakCharger.</comment>
+  </data>
+    <data name="Settings_Export" xml:space="preserve">
+    <value>Exportar</value>
+        <comment>Button on the Settings page that saves or loads all settings, and the title of the window in which the user chooses the file.</comment>
+  </data>
+    <data name="Settings_Import" xml:space="preserve">
+    <value>Importar</value>
+        <comment>Button on the Settings page that saves or loads all settings, and the title of the window in which the user chooses the file.</comment>
+  </data>
+    <data name="Settings_ImportFailure" xml:space="preserve">
+    <value>Este archivo no contiene la configuración de esta aplicación. La configuración no ha cambiado.</value>
+        <comment>Shown when the user chose a wrong or damaged file with Settings_Import.</comment>
+  </data>
+    <data name="Settings_GroupUpdates" xml:space="preserve">
+    <value>Actualizaciones</value>
+        <comment>Name of a group on the Settings page, only in the portable version.</comment>
+  </data>
+    <data name="Settings_Updates" xml:space="preserve">
+    <value>Nuevas versiones</value>
+        <comment>Name of the setting for what the app does about new versions.</comment>
+  </data>
+    <data name="Settings_UpdatesDescription" xml:space="preserve">
+    <value>La aplicación consulta en GitHub cuál es la última versión después de iniciarse y una vez al día</value>
+        <comment>Description of Settings_Updates.</comment>
+  </data>
+    <data name="Settings_UpdatesOff" xml:space="preserve">
+    <value>No buscar nuevas versiones</value>
+        <comment>Choice for Settings_Updates.</comment>
+  </data>
+    <data name="Settings_UpdatesNotify" xml:space="preserve">
+    <value>Notificarme las nuevas versiones</value>
+        <comment>Choice for Settings_Updates: a notification with a link to the download page.</comment>
+  </data>
+    <data name="Settings_UpdatesDownload" xml:space="preserve">
+    <value>Descargar las nuevas versiones y pedirme que reinicie</value>
+        <comment>Choice for Settings_Updates: the app downloads the version, then shows a notification with a restart button.</comment>
+  </data>
+    <data name="Settings_UpdatesAutomatic" xml:space="preserve">
+    <value>Instalar las nuevas versiones y reiniciar automáticamente</value>
+        <comment>Choice for Settings_Updates: everything happens without a question or a notification.</comment>
+  </data>
+    <data name="Settings_UpdatesSmartAppControl" xml:space="preserve">
+    <value>Control Inteligente de Aplicaciones de Windows puede bloquear una nueva versión, porque el archivo exe no está firmado. En ese caso, la aplicación sigue funcionando con la versión anterior y muestra un aviso.</value>
+        <comment>Note below the last two choices for Settings_Updates. Smart App Control is a part of Windows; use the name that Windows has for it.</comment>
+  </data>
+    <data name="Update_Available" xml:space="preserve">
+    <value>La versión {0} está disponible</value>
+        <comment>Title of a notification, and a text on the Settings page. {0} is a version number.</comment>
+  </data>
+    <data name="Update_OpenDownloadPage" xml:space="preserve">
+    <value>Abrir la página de descarga</value>
+        <comment>Button that opens the web page with the new version.</comment>
+  </data>
+    <data name="Update_Downloaded" xml:space="preserve">
+    <value>La versión {0} está lista</value>
+        <comment>Title of a notification, and a text on the Settings page. {0} is a version number.</comment>
+  </data>
+    <data name="Update_DownloadedBody" xml:space="preserve">
+    <value>Es necesario reiniciar la aplicación para usarla.</value>
+        <comment>Below Update_Downloaded in the notification.</comment>
+  </data>
+    <data name="Update_Restart" xml:space="preserve">
+    <value>Reiniciar la aplicación</value>
+        <comment>Button that restarts the app, not Windows, with the new version.</comment>
+  </data>
+    <data name="Update_Failed" xml:space="preserve">
+    <value>No se pudo instalar la versión {0}</value>
+        <comment>Title of a notification. {0} is a version number.</comment>
+  </data>
+    <data name="Update_FailedBody" xml:space="preserve">
+    <value>Es posible que Control Inteligente de Aplicaciones la haya bloqueado, que necesite una versión más reciente de .NET o que la aplicación no pueda cambiar archivos en su carpeta.</value>
+        <comment>Below Update_Failed in the notification. See also Settings_UpdatesSmartAppControl.</comment>
   </data>
 </root>

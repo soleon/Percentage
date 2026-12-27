@@ -66,8 +66,8 @@ internal sealed class TrayIconPreview : Border
 
         var settings = BatteryLevelSettings.Current;
         var level = look as BatteryLevel;
-        var trayLook = TrayLook.Resolve(settings, level, level?.IsChargingLevel ?? look == settings.Charging);
-        var percent = level?.Percent ?? 50;
+        var trayLook = TrayLook.Resolve(settings, level?.IsChargingLevel ?? look == settings.Charging, level);
+        var percent = level is { Kind: not BatteryLevelKind.TimeLeft } ? level.Percent : 50;
         trayLook.ApplyTo(_textBlock, percent == 100 ? null : percent.ToString(CultureInfo.InvariantCulture));
         _icon.Background = trayLook.Background;
         Background = BrushExtensions.TaskbarBrush;

@@ -170,15 +170,15 @@ internal sealed class BatteryLevelSettings
     /// <summary>Adds a new level near 50% that the user can then change.</summary>
     public BatteryLevel AddNew()
     {
-        var level = new BatteryLevel { Id = Guid.NewGuid().ToString("N"), Percent = GetFreePercent(false, 50) };
+        var level = new BatteryLevel { Id = Guid.NewGuid().ToString("N"), Percent = GetFreeThreshold(BatteryLevelKind.DropsTo, 50) };
         Add(level);
         return level;
     }
 
-    /// <summary>Orders the levels from low to high, "drops to" first.</summary>
+    /// <summary>Orders the levels by their kind, then from low to high.</summary>
     public void Sort()
     {
-        var sorted = _levels.OrderBy(level => level.IsChargingLevel).ThenBy(level => level.Percent).ToList();
+        var sorted = _levels.OrderBy(level => level.Kind).ThenBy(level => level.Threshold).ToList();
         for (var i = 0; i < sorted.Count; i++)
         {
             // Every move saves the settings, even one to the same place.
@@ -190,25 +190,29 @@ internal sealed class BatteryLevelSettings
     }
 
     /// <summary>
-    ///     The closest percentage to <paramref name="wanted" /> that no other level uses. It lies beyond a
-    ///     used one, seen from the current percentage of <paramref name="moved" />, so that the arrow keys
-    ///     can move a level past another one.
+    ///     The closest threshold to <paramref name="wanted" /> that no other level of this kind uses. It lies
+    ///     beyond a used one, seen from the current threshold of <paramref name="moved" />, so that the arrow
+    ///     keys can move a level past another one.
     /// </summary>
-    public int GetFreePercent(bool isChargingLevel, int wanted, BatteryLevel? moved = null)
+    public int GetFreeThreshold(BatteryLevelKind kind, int wanted, BatteryLevel? moved = null)
     {
-        var isMovingUp = wanted > (moved?.Percent ?? wanted);
-        return Enumerable.Range(0, 101)
-            .Where(percent => !_levels.Any(level => level != moved && level.IsChargingLevel == isChargingLevel &&
-                                                    level.Percent == percent))
-            .OrderBy(percent => isMovingUp ? percent < wanted : percent > wanted)
-            .ThenBy(percent => Math.Abs(percent - wanted))
+        var isMovingUp = wanted > (moved?.Threshold ?? wanted);
+
+        // Every percentage, or every 5 minutes up to 2 hours, like the sliders.
+        var all = kind == BatteryLevelKind.TimeLeft
+            ? Enumerable.Range(1, 24).Select(step => step * 5)
+            : Enumerable.Range(0, 101);
+        return all.Where(value => !_levels.Any(level => level != moved && level.Kind == kind &&
+                                                        level.Threshold == value))
+            .OrderBy(value => isMovingUp ? value < wanted : value > wanted)
+            .ThenBy(value => Math.Abs(value - wanted))
             .FirstOrDefault(wanted);
     }
 
-    // Skips a level that could never apply, because another one has the same percentage.
+    // Skips a level that could never apply, because another one has the same threshold.
     private void Add(BatteryLevel level)
     {
-        if (_levels.Any(other => other.IsChargingLevel == level.IsChargingLevel && other.Percent == level.Percent))
+        if (_levels.Any(other => other.Kind == level.Kind && other.Threshold == level.Threshold))
         {
             return;
         }

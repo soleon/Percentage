@@ -513,5 +513,89 @@ namespace Percentage.App.Properties {
                 this["BatteryLevels"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool NotifiesWeakCharger {
+            get {
+                return ((bool)(this["NotifiesWeakCharger"]));
+            }
+            set {
+                this["NotifiesWeakCharger"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool NotifiesDisconnectedCharger {
+            get {
+                return ((bool)(this["NotifiesDisconnectedCharger"]));
+            }
+            set {
+                this["NotifiesDisconnectedCharger"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string FloatingWindowShortcut {
+            get {
+                return ((string)(this["FloatingWindowShortcut"]));
+            }
+            set {
+                this["FloatingWindowShortcut"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string PowerModeChange {
+            get {
+                return ((string)(this["PowerModeChange"]));
+            }
+            set {
+                this["PowerModeChange"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("Notify")]
+        public global::Percentage.App.Services.UpdateMode UpdateMode {
+            get {
+                return ((global::Percentage.App.Services.UpdateMode)(this["UpdateMode"]));
+            }
+            set {
+                this["UpdateMode"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string AnnouncedVersion {
+            get {
+                return ((string)(this["AnnouncedVersion"]));
+            }
+            set {
+                this["AnnouncedVersion"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string DownloadedDigest {
+            get {
+                return ((string)(this["DownloadedDigest"]));
+            }
+            set {
+                this["DownloadedDigest"] = value;
+            }
+        }
     }
 }

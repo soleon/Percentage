@@ -36,6 +36,10 @@ internal static class ApplicationExtensions
             return window;
         }
 
+        /// <summary>Whether a window or a dialog is open that the user opened.</summary>
+        internal bool HasOpenWindow => app.Windows.OfType<Window>()
+            .Any(window => window.IsVisible && window is not (NotifyIconWindow or FloatingWindow));
+
         // A window whose constructor threw stays in the list without a handle and cannot be used.
         private MainWindow? FindMainWindow() => app.Windows.OfType<MainWindow>()
             .FirstOrDefault(w => PresentationSource.FromVisual(w) is not null);

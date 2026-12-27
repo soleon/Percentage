@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Interop;
+using Percentage.App.Resources;
 using MessageBox = Wpf.Ui.Controls.MessageBox;
 using MessageBoxResult = Wpf.Ui.Controls.MessageBoxResult;
 
@@ -16,6 +17,13 @@ internal static class MessageBoxExtensions
         messageBox.SourceInitialized += (_, _) =>
             ((HwndSource)PresentationSource.FromVisual(messageBox)!).CompositionTarget!.RenderMode =
             RenderMode.SoftwareOnly;
+
+        if (messageBox.ReadLocalValue(MessageBox.CloseButtonTextProperty) == DependencyProperty.UnsetValue)
+        {
+            // The default of WPF-UI is always English.
+            messageBox.CloseButtonText = Strings.Details_TrayIconHintClose;
+        }
+
         return messageBox.ShowDialogAsync();
     }
 }

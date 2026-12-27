@@ -138,12 +138,10 @@ internal partial class BatteryInformation
         var remaining = readings.RemainingCapacityInMilliwattHours;
         var time = readings.ChargeRateInMilliwatts switch
         {
-            > 0 and var rate when full is { } f && remaining is { } r => RightToLeftMark + string.Format(
-                CultureInfo.CurrentCulture, Strings.Battery_TimeUntilFull,
-                ReadableExtensions.GetReadableTimeSpan(TimeSpan.FromHours((f - r) / (double)rate))),
-            < 0 when readings.BatteryLifeRemainingSeconds > 0 => string.Format(CultureInfo.CurrentCulture,
-                Strings.Battery_TimeRemaining,
-                ReadableExtensions.GetReadableTimeSpan(TimeSpan.FromSeconds(readings.BatteryLifeRemainingSeconds))),
+            > 0 and var rate when full is { } f && remaining is { } r => RightToLeftMark + GetReadableTime(
+                Strings.Battery_TimeUntilFull, TimeSpan.FromHours(Math.Max(0, f - r) / (double)rate), true),
+            < 0 when readings.BatteryLifeRemainingSeconds > 0 => GetReadableTime(
+                Strings.Battery_TimeRemaining, TimeSpan.FromSeconds(readings.BatteryLifeRemainingSeconds), false),
             _ => null
         };
 
@@ -263,6 +261,11 @@ internal partial class BatteryInformation
         new(Strings.Battery_CriticalLevel, GetReadableCapacity(battery.CriticalLevelInMilliwattHours)),
         new(Strings.Battery_ReservedCapacity, GetReadableCapacity(battery.ReservedCapacityInMilliwattHours))
     ];
+
+    private static string GetReadableTime(string format, TimeSpan time, bool isCharging) =>
+        ReadableExtensions.AddEndTime(
+            string.Format(CultureInfo.CurrentCulture, format, ReadableExtensions.GetReadableTimeSpan(time)),
+            DateTime.Now, time, isCharging, LocalizationManager.RegionalCulture);
 
     private static string? GetReadableCapacity(long? milliwattHours) =>
         milliwattHours is null ? null : $"{milliwattHours} mWh";

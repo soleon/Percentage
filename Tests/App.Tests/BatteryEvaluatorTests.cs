@@ -1,4 +1,5 @@
-﻿using System.Globalization;
+﻿using System.Collections.ObjectModel;
+using System.Globalization;
 using System.Windows;
 using Percentage.App.Extensions;
 
@@ -8,7 +9,7 @@ public sealed class BatteryEvaluatorTests
 {
     private static readonly CultureInfo Invariant = CultureInfo.InvariantCulture;
 
-    private readonly IReadOnlyList<BatteryLevel> _levels = BatteryLevelSettings.CreateDefault().Levels;
+    private readonly ObservableCollection<BatteryLevel> _levels = BatteryLevelSettings.CreateDefault().Levels;
 
     // The texts follow the language of the PC.
     public BatteryEvaluatorTests() => CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = Invariant;
@@ -79,6 +80,44 @@ public sealed class BatteryEvaluatorTests
 
         Assert.EndsWith("mW", tooltip);
         Assert.Equal(127, tooltip.Length);
+    }
+
+    [Theory]
+    [InlineData(false, 3600, "1 hour remaining \u00B7 Empty at 00:30")]
+    [InlineData(true, 0, "2 hours until fully charged \u00B7 Full at 01:30")]
+    [InlineData(false, 86400, "24 hours remaining")]
+    [InlineData(false, -1, "50% on battery")]
+    public void The_end_time_follows_the_remaining_time(bool isCharging, int seconds, string expected) =>
+        Assert.Equal(expected, BatteryEvaluator.Evaluate(
+            Readings(isCharging ? BatteryChargeStatus.Charging : BatteryChargeStatus.High, seconds: seconds,
+                rateMilliwatts: isCharging ? 10000 : null, fullMwh: 40000, remainingMwh: 20000),
+            _levels, Invariant).WithEndTime(new DateTime(2026, 1, 1, 23, 30, 0), Invariant).TooltipBody);
+
+    [Theory]
+    [InlineData(PowerLineStatus.Offline, 25, null)]
+    [InlineData(PowerLineStatus.Offline, 20, "low")]
+    [InlineData(PowerLineStatus.Offline, 5, "low")] // "Critical" has no power mode of its own.
+    [InlineData(PowerLineStatus.Online, 90, "high")]
+    [InlineData(PowerLineStatus.Online, 100, "high")]
+    [InlineData(PowerLineStatus.Offline, 90, null)]
+    public void A_level_without_a_power_mode_keeps_the_one_before(PowerLineStatus line, int percent, string? expected)
+    {
+        _levels[1].PowerMode = PowerMode.BestEfficiency;
+        _levels[2].PowerMode = PowerMode.BestPerformance;
+        var decision = BatteryEvaluator.Evaluate(Readings(line: line, percent: percent / 100f), _levels, Invariant);
+
+        Assert.Equal(expected switch
+        {
+            "low" => PowerMode.BestEfficiency, "high" => PowerMode.BestPerformance, _ => (Guid?)null
+        }, BatteryEvaluator.FindPowerMode(_levels, decision, line == PowerLineStatus.Online));
+    }
+
+    [Fact]
+    public void A_level_with_a_time_does_not_count_as_a_percentage()
+    {
+        _levels[1].Kind = BatteryLevelKind.TimeLeft;
+
+        Assert.Null(BatteryEvaluator.Evaluate(Readings(percent: 0.15f), _levels, Invariant).Level);
     }
 
     [Fact]

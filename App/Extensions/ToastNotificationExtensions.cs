@@ -1,4 +1,5 @@
-﻿using System.Runtime.InteropServices;
+﻿using System.Globalization;
+using System.Runtime.InteropServices;
 using Microsoft.Toolkit.Uwp.Notifications;
 using Percentage.App.Resources;
 using Percentage.App.Services;
@@ -21,7 +22,9 @@ internal static class ToastNotificationExtensions
 
     // Windows shows one notification per tag, so a new one replaces the last.
     private const string AlarmTag = "alarm";
+    private const string ChargerTag = "charger";
     private const string ErrorReportTag = "errorReports";
+    private const string UpdateTag = "update";
 
     /// <summary>
     ///     Shows a toast for the given <paramref name="level" /> with View-Details and
@@ -36,33 +39,51 @@ internal static class ToastNotificationExtensions
     /// <param name="body">The last line.</param>
     internal static void ShowToastNotification(BatteryLevel level, string? header, string body)
     {
+        var toast = new ToastContentBuilder().AddText(level.DisplayName);
+        if (level.IsAlarm)
+        {
+            // Windows 11 plays the sound of an alarm for 5 seconds, unless it is told to repeat it.
+            toast.SetToastScenario(ToastScenario.Alarm)
+                .AddAudio(new Uri("ms-winsoundevent:Notification.Looping.Alarm"), loop: true);
+        }
+
+        if (header is not null)
+        {
+            toast.AddText(header);
+        }
+
+        ShowWithButtons(toast.AddText(body), new ToastButton()
+            .AddArgument(ActionArgumentKey, Action.DisableBatteryNotification)
+            .AddArgument(LevelIdArgumentKey, level.Id), level.IsAlarm ? AlarmTag : null);
+    }
+
+    /// <summary>Shows what happened to the charger. A new notification replaces the last one.</summary>
+    /// <param name="disable">What the "Disable" button does.</param>
+    /// <param name="lines">The texts; <c>null</c> for no line.</param>
+    internal static void ShowChargerToast(Action disable, params IEnumerable<string?> lines)
+    {
+        var toast = new ToastContentBuilder();
+        foreach (var line in lines.OfType<string>())
+        {
+            toast.AddText(line);
+        }
+
+        ShowWithButtons(toast, new ToastButton().AddArgument(ActionArgumentKey, disable), ChargerTag);
+    }
+
+    private static void ShowWithButtons(ToastContentBuilder toast, ToastButton disableButton, string? tag)
+    {
         try
         {
-            var toast = new ToastContentBuilder().AddText(level.DisplayName);
-            if (level.IsAlarm)
-            {
-                // Windows 11 plays the sound of an alarm for 5 seconds, unless it is told to repeat it.
-                toast.SetToastScenario(ToastScenario.Alarm)
-                    .AddAudio(new Uri("ms-winsoundevent:Notification.Looping.Alarm"), loop: true);
-            }
-
-            if (header is not null)
-            {
-                toast.AddText(header);
-            }
-
-            toast.AddText(body)
-                .AddButton(new ToastButton().SetContent(Strings.Toast_ButtonDetails)
+            toast.AddButton(new ToastButton().SetContent(Strings.Toast_ButtonDetails)
                     .AddArgument(ActionArgumentKey, Action.ViewDetails))
-                .AddButton(new ToastButton().SetContent(Strings.Toast_ButtonDisable)
-                    .AddArgument(ActionArgumentKey, Action.DisableBatteryNotification)
-                    .AddArgument(LevelIdArgumentKey, level.Id))
+                .AddButton(disableButton.SetContent(Strings.Toast_ButtonDisable))
                 .AddButton(new ToastButtonDismiss())
                 .Show(notification =>
                 {
-                    if (level.IsAlarm)
+                    if (tag is not null)
                     {
-                        notification.Tag = AlarmTag;
+                        notification.Tag = tag;
                     }
                 });
         }
@@ -71,6 +92,9 @@ internal static class ToastNotificationExtensions
             App.SetAppError(e);
         }
     }
+
+    /// <summary>Removes the notification about the charger, which is out of date.</summary>
+    internal static void RemoveChargerToast() => RemoveToast(ChargerTag);
 
     /// <summary>
     ///     Asks the user to send error reports, or to turn on automatic reports. A click outside the buttons
@@ -112,6 +136,45 @@ internal static class ToastNotificationExtensions
 
     /// <summary>Stops the alarm that is on the screen, if any.</summary>
     internal static void RemoveAlarmToast() => RemoveToast(AlarmTag);
+
+    /// <summary>Tells the user about a new version that they have to download.</summary>
+    internal static void ShowNewVersionToast(Version version) => ShowUpdateToast(
+        string.Format(CultureInfo.CurrentCulture, Strings.Update_Available, version), null, new ToastButton()
+            .SetContent(Strings.Update_OpenDownloadPage).AddArgument(ActionArgumentKey, Action.OpenDownloadPage));
+
+    /// <summary>Asks the user to restart the app with a new version.</summary>
+    internal static void ShowRestartToast(Version version) => ShowUpdateToast(
+        string.Format(CultureInfo.CurrentCulture, Strings.Update_Downloaded, version), Strings.Update_DownloadedBody,
+        new ToastButton().SetContent(Strings.Update_Restart)
+            .AddArgument(ActionArgumentKey, Action.RestartToUpdate));
+
+    /// <summary>Tells the user that they have to install a new version themselves.</summary>
+    internal static void ShowUpdateFailureToast(Version version) => ShowUpdateToast(
+        string.Format(CultureInfo.CurrentCulture, Strings.Update_Failed, version), Strings.Update_FailedBody,
+        new ToastButton().SetContent(Strings.Update_OpenDownloadPage)
+            .AddArgument(ActionArgumentKey, Action.OpenDownloadPage));
+
+    /// <summary>Removes the notification about a new version, which runs now.</summary>
+    internal static void RemoveUpdateToast() => RemoveToast(UpdateTag);
+
+    private static void ShowUpdateToast(string title, string? body, ToastButton button)
+    {
+        var toast = new ToastContentBuilder().AddArgument(ActionArgumentKey, Action.ViewUpdate).AddText(title);
+        if (body is not null)
+        {
+            toast.AddText(body);
+        }
+
+        try
+        {
+            toast.AddButton(button).AddButton(new ToastButtonDismiss())
+                .Show(notification => notification.Tag = UpdateTag);
+        }
+        catch (COMException e)
+        {
+            App.SetAppError(e);
+        }
+    }
 
     private static void RemoveToast(string tag)
     {
@@ -171,6 +234,21 @@ internal static class ToastNotificationExtensions
         SendAllErrorReports,
 
         /// <summary>Turn on automatic error reports, which also sends all unsent ones.</summary>
-        AlwaysSendErrorReports
+        AlwaysSendErrorReports,
+
+        /// <summary>Turn off the notification about a weak charger.</summary>
+        DisableWeakChargerNotification,
+
+        /// <summary>Turn off the notification about a disconnected charger.</summary>
+        DisableDisconnectedChargerNotification,
+
+        /// <summary>Open the Settings page, which shows the new version.</summary>
+        ViewUpdate,
+
+        /// <summary>Open the web page with the new version.</summary>
+        OpenDownloadPage,
+
+        /// <summary>Restart the app with the new version.</summary>
+        RestartToUpdate
     }
 }

@@ -16,6 +16,10 @@ public sealed class LocalizationManager : NotificationObject
     // The Windows display language, read before the Culture setter changes CurrentUICulture.
     private static readonly CultureInfo SystemCulture = CultureInfo.CurrentUICulture;
 
+    /// <summary>The regional format of Windows, which the clock in the taskbar uses in every language.</summary>
+    // Also read before the Culture setter changes it.
+    public static readonly CultureInfo RegionalCulture = CultureInfo.CurrentCulture;
+
     // Not the system culture, so that applying that one the first time also sets the number format.
     private CultureInfo _culture = CultureInfo.InvariantCulture;
     private bool _subscribed;

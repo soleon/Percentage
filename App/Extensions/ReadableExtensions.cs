@@ -20,6 +20,18 @@ internal static class ReadableExtensions
         $"{milliwatts} mW".Replace("\u061C", string.Empty);
 
     /// <summary>
+    ///     Adds when the battery is full or empty, such as "Empty at 18:10", but not when that is a day away or more,
+    ///     because the time of day alone would be misleading.
+    /// </summary>
+    internal static string AddEndTime(string text, DateTime now, TimeSpan remainingTime, bool isCharging,
+        CultureInfo clockCulture) =>
+        remainingTime.TotalDays >= 1
+            ? text
+            : $"{text} \u00B7 " + string.Format(CultureInfo.CurrentCulture,
+                isCharging ? Strings.Battery_FullAt : Strings.Battery_EmptyAt,
+                (now + remainingTime).ToString("t", clockCulture));
+
+    /// <summary>
     ///     Formats a <see cref="TimeSpan" /> as a localised "X hours Y minutes" string. Used by both
     ///     the battery evaluator and the Details page so they speak the same vocabulary.
     /// </summary>

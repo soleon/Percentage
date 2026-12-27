@@ -135,6 +135,14 @@ internal static class BatteryEvaluator
         }
     }
 
+    /// <summary>
+    ///     The power mode that the levels with a percentage ask for, or <c>null</c> for none. A level without one keeps
+    ///     that of the level before it, so that "Critical" does not end what "Low" started.
+    /// </summary>
+    public static Guid? FindPowerMode(IReadOnlyList<BatteryLevel> levels, BatteryDecision decision, bool isPlugged) =>
+        FindLevel([.. levels.Where(level => level.PowerMode is not null)], decision.Percent, decision.IsCharging,
+            isPlugged)?.PowerMode;
+
     // Plugged in without charging, a weak charger may still drain the battery, so "drops to" comes first.
     // Otherwise the PC rests at its charge limit, where "charges to" must not end.
     private static BatteryLevel? FindLevel(IReadOnlyList<BatteryLevel> levels, int percent, bool isCharging,
@@ -148,7 +156,8 @@ internal static class BatteryEvaluator
         BatteryLevel? found = null;
         foreach (var level in levels)
         {
-            if (level.IsChargingLevel && percent >= level.Percent && level.Percent >= (found?.Percent ?? 0))
+            if (level.Kind == BatteryLevelKind.ChargesTo && percent >= level.Percent &&
+                level.Percent >= (found?.Percent ?? 0))
             {
                 found = level;
             }
@@ -163,7 +172,8 @@ internal static class BatteryEvaluator
         BatteryLevel? found = null;
         foreach (var level in levels)
         {
-            if (!level.IsChargingLevel && percent <= level.Percent && level.Percent <= (found?.Percent ?? 100))
+            if (level.Kind == BatteryLevelKind.DropsTo && percent <= level.Percent &&
+                level.Percent <= (found?.Percent ?? 100))
             {
                 found = level;
             }

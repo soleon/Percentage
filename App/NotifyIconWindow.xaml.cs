@@ -1,14 +1,17 @@
 ﻿using System.ComponentModel;
+using System.Diagnostics;
 using System.Globalization;
 using System.Reactive.Linq;
 using System.Reactive.Subjects;
 using System.Runtime.InteropServices;
 using System.Windows;
+using System.Windows.Input;
 using System.Windows.Interop;
 using Windows.Devices.Power;
 using Windows.System.Power;
 using Microsoft.Win32;
 using Percentage.App.Extensions;
+using Percentage.App.Localization;
 using Percentage.App.Pages;
 using Percentage.App.Resources;
 using Percentage.App.Services;
@@ -27,10 +30,17 @@ namespace Percentage.App;
 public partial class NotifyIconWindow
 #pragma warning restore CA1001
 {
+    private const int ShortcutId = 1;
     private static readonly TimeSpan _debounceTimeSpan = TimeSpan.FromMilliseconds(500);
+
+    // A bit longer than the minute that the trackers wait.
+    private static readonly TimeSpan _quietTimeSpan = TimeSpan.FromSeconds(65);
     private readonly Subject<bool> _batteryReportSubject = new();
     private readonly Subject<bool> _batteryStatusUpdateSubject = new();
+    private readonly ChargerMonitor _chargerMonitor = new();
+    private readonly LevelPowerMode _levelPowerMode = new(PowerMode.Get, PowerMode.Set);
     private readonly NotificationGate _notificationGate = new();
+    private readonly TimeLevelTracker _timeLevels = new();
 
     // Windows broadcasts "TaskbarCreated" when Explorer has restarted and lost every tray icon.
     // This window is hidden from the taskbar and therefore owned, and owned windows do not reliably
@@ -52,6 +62,14 @@ public partial class NotifyIconWindow
 
     private FloatingWindow? _floatingWindow;
 
+    private DateTime _awakeTime;
+    private long _lastUpdate = Stopwatch.GetTimestamp();
+
+    // What the shortcut goes back to.
+    // shortcut: forgotten when the app ends, so someone without a tray icon who hides the window and then restarts
+    // gets both back. Save it if users notice.
+    private BatteryDisplay _displayWithFloatingWindow = BatteryDisplay.Both;
+
     private bool? _isPlugged;
 
     public NotifyIconWindow()
@@ -72,7 +90,13 @@ public partial class NotifyIconWindow
         PowerManager.RemainingChargePercentChanged += (_, _) => _batteryStatusUpdateSubject.OnNext(false);
         PowerManager.BatteryStatusChanged += (_, _) => _batteryStatusUpdateSubject.OnNext(false);
         PowerManager.PowerSupplyStatusChanged += (_, _) => _batteryStatusUpdateSubject.OnNext(false);
+
+        // A level cannot change the power mode before energy saver ends.
+        PowerManager.EnergySaverStatusChanged += (_, _) => _batteryStatusUpdateSubject.OnNext(false);
     }
+
+    /// <summary>Whether the keyboard shortcut does not work, because Windows or another app uses it.</summary>
+    internal bool IsShortcutTaken { get; private set; }
 
     private static async Task ShutDownAsync()
     {
@@ -120,6 +144,7 @@ public partial class NotifyIconWindow
     {
         // Windows would let it ring on without the app.
         ToastNotificationExtensions.RemoveAlarmToast();
+        TrySetLevelPowerMode(null);
         Application.Current.Shutdown();
     }
 
@@ -161,7 +186,9 @@ public partial class NotifyIconWindow
 
         // The charge rate and the remaining time change far more often than the icon, so battery
         // reports refresh the tooltip and the floating window without re-rendering the HICON.
+        // One more update after a quiet minute ends the wait of the charger and time trackers.
         _batteryReportSubject
+            .Merge(_batteryReportSubject.Merge(_batteryStatusUpdateSubject).Throttle(_quietTimeSpan))
             .Throttle(_debounceTimeSpan)
             .ObserveOn(AsyncOperationManager.SynchronizationContext)
             .Subscribe(_ => TryUpdateBatteryStatus(false));
@@ -197,9 +224,14 @@ public partial class NotifyIconWindow
         var taskbarCreated = RegisterWindowMessage("TaskbarCreated");
         _taskbarListener.AddHook((IntPtr _, int message, IntPtr _, IntPtr _, ref bool _) =>
         {
+            const int hotKey = 0x312;
             if (message == taskbarCreated)
             {
                 _batteryStatusUpdateSubject.OnNext(false);
+            }
+            else if (message == hotKey)
+            {
+                ToggleFloatingWindow();
             }
 
             return IntPtr.Zero;
@@ -208,8 +240,23 @@ public partial class NotifyIconWindow
         // Initial update.
         _batteryStatusUpdateSubject.OnNext(false);
 
+        RegisterShortcut();
+        Default.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(Default.FloatingWindowShortcut))
+            {
+                RegisterShortcut();
+            }
+        };
+
+        PortableUpdater.Start();
+        if (!PackageExtensions.IsPackaged)
+        {
+            _ = Task.Run(PortableAutoStart.Current.UpdatePath);
+        }
+
         // Last, so that the tray icon still works if this window fails to open.
-        if (!Default.HideAtStartup)
+        if (!Default.HideAtStartup && !PortableUpdater.IsSilentStart)
         {
             Application.Current.ActivateMainWindow().NavigateToPage<DetailsPage>();
         }
@@ -217,7 +264,7 @@ public partial class NotifyIconWindow
 
     private void OnMenuOpened(object sender, RoutedEventArgs e)
     {
-        var mode = PowerMode.Get();
+        var mode = PowerMode.Get(PowerMode.IsOnBattery);
         PowerModeMenuItem.Visibility = mode is null ? Visibility.Collapsed : Visibility.Visible;
 
         // As in the Windows settings: energy saver overrides the power mode.
@@ -233,8 +280,42 @@ public partial class NotifyIconWindow
     {
         if (e.OriginalSource is MenuItem { Tag: Guid mode })
         {
-            PowerMode.Set(mode);
+            PowerMode.Set(PowerMode.IsOnBattery, mode);
         }
+    }
+
+    private void RegisterShortcut()
+    {
+        const int noRepeat = 0x4000;
+        _ = UnregisterHotKey(_taskbarListener.Handle, ShortcutId);
+        KeyGesture? shortcut = null;
+        try
+        {
+            shortcut = new KeyGestureConverter().ConvertFromInvariantString(Default.FloatingWindowShortcut) as KeyGesture;
+        }
+        catch (Exception e) when (e is NotSupportedException or ArgumentException or OverflowException)
+        {
+            // From a damaged settings file. The Settings page shows it, so the user can choose another one.
+        }
+
+        IsShortcutTaken = shortcut is { Key: not Key.None } && !RegisterHotKey(_taskbarListener.Handle, ShortcutId,
+            (int)shortcut.Modifiers | noRepeat, KeyInterop.VirtualKeyFromKey(shortcut.Key));
+    }
+
+    private void ToggleFloatingWindow()
+    {
+        if (Default.BatteryDisplay == BatteryDisplay.TrayIcon)
+        {
+            Default.BatteryDisplay = _displayWithFloatingWindow;
+        }
+        else
+        {
+            _displayWithFloatingWindow = Default.BatteryDisplay;
+            Default.BatteryDisplay = BatteryDisplay.TrayIcon;
+        }
+
+        // The changed setting does this too, but only after a second.
+        TryUpdateBatteryStatus(true);
     }
 
     private void OnShutDownMenuItemClick(object sender, RoutedEventArgs e) => _ = ShutDownAsync();
@@ -258,6 +339,14 @@ public partial class NotifyIconWindow
 
     [LibraryImport("user32.dll", EntryPoint = "RegisterWindowMessageW", StringMarshalling = StringMarshalling.Utf16)]
     private static partial int RegisterWindowMessage(string message);
+
+    [LibraryImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static partial bool RegisterHotKey(IntPtr window, int id, int modifiers, int virtualKey);
+
+    [LibraryImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static partial bool UnregisterHotKey(IntPtr window, int id);
 
     public void RequestBatteryStatusUpdate() => _batteryStatusUpdateSubject.OnNext(false);
 
@@ -289,13 +378,33 @@ public partial class NotifyIconWindow
     {
         var readings = SystemBatterySource.Read();
         var settings = BatteryLevelSettings.Current;
-        var decision = BatteryEvaluator.Evaluate(readings, settings.Levels, CultureInfo.CurrentCulture);
+        var decision = BatteryEvaluator.Evaluate(readings, settings.Levels, CultureInfo.CurrentCulture)
+            .WithEndTime(DateTime.Now, LocalizationManager.RegionalCulture);
+        var isPlugged = readings.LineStatus == PowerLineStatus.Online;
+
+        // The trackers wait for a steady minute, without the time that the PC sleeps. While they wait, the next
+        // update comes after the quiet time at the latest.
+        var sinceLastUpdate = Stopwatch.GetElapsedTime(_lastUpdate);
+        _lastUpdate = Stopwatch.GetTimestamp();
+        if (sinceLastUpdate < _quietTimeSpan + TimeSpan.FromSeconds(10))
+        {
+            _awakeTime += sinceLastUpdate;
+        }
+
+        var previousTimeLevels = _timeLevels.Levels;
+        var newTimeLevel = _timeLevels.Update(decision.RemainingTime, isPlugged || decision.IsCharging,
+            settings.Levels, _awakeTime);
+        if (!rendersIcon && !previousTimeLevels.SequenceEqual(_timeLevels.Levels))
+        {
+            // The level can change the look of the icon.
+            _batteryStatusUpdateSubject.OnNext(false);
+        }
 
         NotifyIcon.TooltipText = BatteryEvaluator.GetTooltip(readings, decision);
 
         try
         {
-            var look = TrayLook.Resolve(settings, decision.Level, decision.IsCharging);
+            var look = TrayLook.Resolve(settings, decision.IsCharging, [.. _timeLevels.Levels, decision.Level]);
             var isTrayIconShown = Default.BatteryDisplay != BatteryDisplay.FloatingWindow;
             try
             {
@@ -327,13 +436,35 @@ public partial class NotifyIconWindow
             App.SetAppError(e);
         }
 
+        ShowChargerChange(_chargerMonitor.Update(PowerManager.PowerSupplyStatus, readings.ChargeRateInMilliwatts,
+            Default.NotifiesWeakCharger, _awakeTime), decision);
+        if (newTimeLevel is not null)
+        {
+            ToastNotificationExtensions.ShowToastNotification(newTimeLevel, decision.TooltipTitle,
+                decision.TooltipBody);
+        }
+
         if (!rendersIcon)
         {
             // A report can arrive while the user drags a level, which must not set off its alarm.
             return;
         }
 
-        var isPlugged = readings.LineStatus == PowerLineStatus.Online;
+        if (decision.Percent >= 0)
+        {
+            TrySetLevelPowerMode(_timeLevels.Levels.FirstOrDefault(level => level.PowerMode is not null)?.PowerMode ??
+                                 BatteryEvaluator.FindPowerMode(settings.Levels, decision, isPlugged));
+        }
+
+        if (_isPlugged is null && PortableUpdater.IsSilentStart)
+        {
+            // The older version has already shown the notification of this level, and its alarm may still ring.
+            // shortcut: not for a level with a time and a weak charger, whose notifications come once more.
+            _isPlugged = isPlugged;
+            _ = _notificationGate.ShouldNotify(decision, isPlugged, settings.Levels);
+            return;
+        }
+
         if (_isPlugged != isPlugged)
         {
             // Plugging in or unplugging is what an alarm asks for.
@@ -345,6 +476,51 @@ public partial class NotifyIconWindow
         {
             ToastNotificationExtensions.ShowToastNotification(decision.Level!, decision.TooltipTitle,
                 decision.TooltipBody);
+        }
+    }
+
+    private static void ShowChargerChange(ChargerChange change, BatteryDecision decision)
+    {
+        if (change is ChargerChange.Connected or ChargerChange.Disconnected)
+        {
+            ToastNotificationExtensions.RemoveChargerToast();
+        }
+
+        if (change == ChargerChange.TooWeak)
+        {
+            ToastNotificationExtensions.ShowChargerToast(
+                ToastNotificationExtensions.Action.DisableWeakChargerNotification, Strings.Settings_WeakCharger,
+                Strings.Toast_WeakChargerBody, decision.TooltipTitle ?? decision.TooltipBody);
+        }
+        else if (change == ChargerChange.Disconnected && Default.NotifiesDisconnectedCharger)
+        {
+            ToastNotificationExtensions.ShowChargerToast(
+                ToastNotificationExtensions.Action.DisableDisconnectedChargerNotification,
+                Strings.Settings_DisconnectedCharger, decision.TooltipTitle, decision.TooltipBody);
+        }
+    }
+
+    // Its own error handling, because the notifications after it matter more.
+    private void TrySetLevelPowerMode(Guid? mode)
+    {
+        // Windows does not change the power mode while energy saver is on.
+        if (PowerManager.EnergySaverStatus == EnergySaverStatus.On)
+        {
+            return;
+        }
+
+        try
+        {
+            var change = _levelPowerMode.Update(mode, PowerMode.IsOnBattery, Default.PowerModeChange);
+            if (change != Default.PowerModeChange)
+            {
+                // The same value again would count as a change, and every change of a setting leads back here.
+                Default.PowerModeChange = change;
+            }
+        }
+        catch (Exception e)
+        {
+            App.SetAppError(e);
         }
     }
 

@@ -13,12 +13,18 @@ internal readonly record struct TrayLook(BatteryLook Font, Brush Foreground, Bru
     private static readonly FontFamily SymbolFont = new("Segoe Fluent Icons");
 
     /// <summary>
-    ///     Takes each part from <paramref name="level" />, then from the look while charging, then from
+    ///     Takes each part from the <paramref name="levels" />, then from the look while charging, then from
     ///     the global look: the first that has its own.
     /// </summary>
-    internal static TrayLook Resolve(BatteryLevelSettings settings, BatteryLook? level, bool isCharging)
+    internal static TrayLook Resolve(BatteryLevelSettings settings, bool isCharging,
+        params IEnumerable<BatteryLook?> levels)
     {
-        var charging = isCharging ? settings.Charging : null;
+        List<BatteryLook> looks = [.. levels.OfType<BatteryLook>()];
+        if (isCharging)
+        {
+            looks.Add(settings.Charging);
+        }
+
         var foreground = Find(look => look.UsesGlobalForeground);
         var background = Find(look => look.UsesGlobalBackground);
         return new TrayLook(
@@ -27,9 +33,7 @@ internal readonly record struct TrayLook(BatteryLook Font, Brush Foreground, Bru
             BrushExtensions.GetBackgroundBrush(background.IsBackgroundAuto, background.Background));
 
         BatteryLook Find(Func<BatteryLook, bool> usesGlobal) =>
-            level is not null && !usesGlobal(level) ? level
-            : charging is not null && !usesGlobal(charging) ? charging
-            : settings.Global;
+            looks.FirstOrDefault(look => !usesGlobal(look)) ?? settings.Global;
     }
 
     /// <summary>

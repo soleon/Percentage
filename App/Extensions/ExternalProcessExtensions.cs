@@ -13,6 +13,10 @@ internal static class ExternalProcessExtensions
     public static void OpenDonationLocation() =>
         StartShellExecutedProgress("https://www.paypal.com/donate/?hosted_button_id=EFS3E8WPF8SJL");
 
+    /// <summary>Opens the page with the latest portable version.</summary>
+    internal static void OpenDownloadLocation() =>
+        StartShellExecutedProgress("https://github.com/soleon/Percentage/releases/latest");
+
     /// <summary>Opens Windows Settings &gt; System &gt; Power &amp; sleep.</summary>
     internal static void OpenPowerSettings() => StartShellExecutedProgress("ms-settings:powersleep");
 

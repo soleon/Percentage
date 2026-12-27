@@ -1,9 +1,9 @@
 namespace Percentage.App.Services;
 
 /// <summary>
-///     Decides when a battery notification is shown. Every level is shown once, and again only after the
-///     battery has clearly left it. A level that was passed on the way to a further one is not shown on
-///     the way back.
+///     Decides when the notification of a level with a percentage is shown. Every level is shown once, and
+///     again only after the battery has clearly left it. A level that was passed on the way to a further one
+///     is not shown on the way back. <see cref="TimeLevelTracker" /> does this for levels with a time.
 /// </summary>
 internal sealed class NotificationGate
 {
@@ -57,7 +57,7 @@ internal sealed class NotificationGate
 
         foreach (var level in levels)
         {
-            if (level.IsChargingLevel == current.IsChargingLevel && GetDistance(level, percent) <= 0)
+            if (level.Kind == current.Kind && GetDistance(level, percent) <= 0)
             {
                 _shown[level.Id] = (level.IsChargingLevel, level.Percent);
             }

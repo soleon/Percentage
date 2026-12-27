@@ -6,7 +6,7 @@ namespace Percentage.App.Services;
 
 /// <summary>
 ///     Reads and sets the Windows power mode. Windows keeps one for when the device is plugged in and one
-///     for when it runs on battery; this always works on the one that applies now.
+///     for when it runs on battery.
 /// </summary>
 internal static partial class PowerMode
 {
@@ -17,10 +17,11 @@ internal static partial class PowerMode
     private static readonly Guid _noSubgroup = new("fea3413e-7e05-4911-9a71-700331f1c294");
     private static readonly Guid _planType = new("245d8541-3943-4422-b025-13a784f679b7");
 
-    private static bool IsOnBattery => PowerManager.PowerSupplyStatus == PowerSupplyStatus.NotPresent;
+    /// <summary>Which of the two power modes applies now.</summary>
+    public static bool IsOnBattery => PowerManager.PowerSupplyStatus == PowerSupplyStatus.NotPresent;
 
     /// <summary>Returns the power mode that the user chose, or null when power modes do not work on this PC.</summary>
-    public static Guid? Get()
+    public static Guid? Get(bool isOnBattery)
     {
         if (!IsPlanBalanced())
         {
@@ -29,7 +30,7 @@ internal static partial class PowerMode
 
         try
         {
-            var error = IsOnBattery
+            var error = isOnBattery
                 ? PowerGetUserConfiguredDCPowerMode(out var mode)
                 : PowerGetUserConfiguredACPowerMode(out mode);
             return error == 0 ? mode : null;
@@ -42,9 +43,9 @@ internal static partial class PowerMode
     }
 
     /// <exception cref="Win32Exception">Windows did not accept the power mode.</exception>
-    public static void Set(Guid mode)
+    public static void Set(bool isOnBattery, Guid mode)
     {
-        var error = IsOnBattery
+        var error = isOnBattery
             ? PowerSetUserConfiguredDCPowerMode(mode)
             : PowerSetUserConfiguredACPowerMode(mode);
         if (error != 0)
