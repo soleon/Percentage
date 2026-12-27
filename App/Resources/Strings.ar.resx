@@ -139,6 +139,26 @@
     <value>فتح إعدادات الطاقة والبطارية لنظام Windows</value>
         <comment>Tray context menu item tooltip.</comment>
   </data>
+    <data name="Tray_PowerModeHeader" xml:space="preserve">
+    <value>وضع الطاقة(_M)</value>
+        <comment>Tray context menu item header. Opens the submenu with the three power modes. Keep exactly one underscore mnemonic.</comment>
+  </data>
+    <data name="Tray_PowerModeTooltip" xml:space="preserve">
+    <value>تعيين وضع طاقة Windows لمصدر الطاقة الحالي (التوصيل بالكهرباء أو البطارية)</value>
+        <comment>Tray context menu item tooltip. Windows keeps one power mode for plugged in and one for battery.</comment>
+  </data>
+    <data name="Tray_PowerModeBestEfficiency" xml:space="preserve">
+    <value>أفضل كفاءة في استخدام الطاقة(_E)</value>
+        <comment>Power mode in the tray context menu, named as in the Windows settings. Keep exactly one underscore mnemonic.</comment>
+  </data>
+    <data name="Tray_PowerModeBalanced" xml:space="preserve">
+    <value>متوازن(_B)</value>
+        <comment>Power mode in the tray context menu, named as in the Windows settings. Keep exactly one underscore mnemonic.</comment>
+  </data>
+    <data name="Tray_PowerModeBestPerformance" xml:space="preserve">
+    <value>أفضل أداء(_P)</value>
+        <comment>Power mode in the tray context menu, named as in the Windows settings. Keep exactly one underscore mnemonic.</comment>
+  </data>
     <data name="Tray_SleepHeader" xml:space="preserve">
     <value>وضع السكون(_S)</value>
         <comment>Tray context menu item header. Keep exactly one underscore mnemonic.</comment>

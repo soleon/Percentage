@@ -2,9 +2,10 @@
 
 1. See your battery percentage and charging status in the Windows system tray.
 2. Get Windows notification when your battery is critical, low, high, and full, or at [battery levels](#battery-levels) that you add yourself.
-3. See more battery details such as charge rate, designed capacity and battery health in the main app window.
+3. See more battery details such as charge rate, battery time, designed capacity and battery health in the main app window.
 4. Show the percentage in a [floating window](#floating-window) that stays on top of other windows.
-5. Send [feedback](#feedback) to the developer from the app.
+5. Switch the Windows [power mode](#power-mode) from the menu of the tray icon.
+6. Send [feedback](#feedback) to the developer from the app.
 
 **Note**: the native battery percentage icon is also available in Windows 11 Build 26200.7019 or Build 26100.7019. See
 more details
@@ -56,6 +57,18 @@ on the "Settings" page:
 - On the "Settings" page you can add the remaining time next to the number, for example 2:35.
 
 <img src="docs/images/floating-window.png" width="500" alt="Floating window showing 80% and 2:35 remaining, on top of the Settings page">
+
+## Power mode
+
+Right-click the tray icon or the floating window and point at "Power mode" to switch between best power efficiency, balanced and
+best performance:
+
+- Windows keeps one power mode for when your PC is plugged in and one for when it runs on battery. The menu changes the one that
+  applies now.
+- "Power mode" is grey while energy saver is on. It is hidden when Windows does not let apps change the power mode, for example on
+  older versions of Windows 11, or when the power plan does not use it, for example "High performance".
+
+<img src="docs/images/power-mode.png" width="470" alt="Menu of the tray icon with the three power modes; Balanced has a check mark">
 
 ## Feedback
 

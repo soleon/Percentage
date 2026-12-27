@@ -139,6 +139,26 @@ Considere cerrar algunas aplicaciones o servicios en segundo plano para liberar 
     <value>Abrir la configuración de energía y batería del sistema Windows</value>
         <comment>Tray context menu item tooltip.</comment>
   </data>
+    <data name="Tray_PowerModeHeader" xml:space="preserve">
+    <value>_Modo de energía</value>
+        <comment>Tray context menu item header. Opens the submenu with the three power modes. Keep exactly one underscore mnemonic.</comment>
+  </data>
+    <data name="Tray_PowerModeTooltip" xml:space="preserve">
+    <value>Establecer el modo de energía de Windows para la fuente de alimentación actual (corriente o batería)</value>
+        <comment>Tray context menu item tooltip. Windows keeps one power mode for plugged in and one for battery.</comment>
+  </data>
+    <data name="Tray_PowerModeBestEfficiency" xml:space="preserve">
+    <value>Mejor _eficiencia energética</value>
+        <comment>Power mode in the tray context menu, named as in the Windows settings. Keep exactly one underscore mnemonic.</comment>
+  </data>
+    <data name="Tray_PowerModeBalanced" xml:space="preserve">
+    <value>E_quilibrado</value>
+        <comment>Power mode in the tray context menu, named as in the Windows settings. Keep exactly one underscore mnemonic.</comment>
+  </data>
+    <data name="Tray_PowerModeBestPerformance" xml:space="preserve">
+    <value>Mejor _rendimiento</value>
+        <comment>Power mode in the tray context menu, named as in the Windows settings. Keep exactly one underscore mnemonic.</comment>
+  </data>
     <data name="Tray_SleepHeader" xml:space="preserve">
     <value>_Suspender dispositivo</value>
         <comment>Tray context menu item header. Keep exactly one underscore mnemonic.</comment>

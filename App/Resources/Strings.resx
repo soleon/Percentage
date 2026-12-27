@@ -139,6 +139,26 @@ Please consider closing some running applications or background services to free
     <value>Open Windows system power and battery settings</value>
         <comment>Tray context menu item tooltip.</comment>
   </data>
+    <data name="Tray_PowerModeHeader" xml:space="preserve">
+    <value>Power _mode</value>
+        <comment>Tray context menu item header. Opens the submenu with the three power modes. Keep exactly one underscore mnemonic.</comment>
+  </data>
+    <data name="Tray_PowerModeTooltip" xml:space="preserve">
+    <value>Set the Windows power mode for the current power source (plugged in or battery)</value>
+        <comment>Tray context menu item tooltip. Windows keeps one power mode for plugged in and one for battery.</comment>
+  </data>
+    <data name="Tray_PowerModeBestEfficiency" xml:space="preserve">
+    <value>Best power _efficiency</value>
+        <comment>Power mode in the tray context menu, named as in the Windows settings. Keep exactly one underscore mnemonic.</comment>
+  </data>
+    <data name="Tray_PowerModeBalanced" xml:space="preserve">
+    <value>_Balanced</value>
+        <comment>Power mode in the tray context menu, named as in the Windows settings. Keep exactly one underscore mnemonic.</comment>
+  </data>
+    <data name="Tray_PowerModeBestPerformance" xml:space="preserve">
+    <value>Best _performance</value>
+        <comment>Power mode in the tray context menu, named as in the Windows settings. Keep exactly one underscore mnemonic.</comment>
+  </data>
     <data name="Tray_SleepHeader" xml:space="preserve">
     <value>_Sleep device</value>
         <comment>Tray context menu item header. Keep exactly one underscore mnemonic.</comment>

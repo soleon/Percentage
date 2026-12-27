@@ -215,6 +215,28 @@ public partial class NotifyIconWindow
         }
     }
 
+    private void OnMenuOpened(object sender, RoutedEventArgs e)
+    {
+        var mode = PowerMode.Get();
+        PowerModeMenuItem.Visibility = mode is null ? Visibility.Collapsed : Visibility.Visible;
+
+        // As in the Windows settings: energy saver overrides the power mode.
+        PowerModeMenuItem.IsEnabled = PowerManager.EnergySaverStatus != EnergySaverStatus.On;
+        foreach (MenuItem item in PowerModeMenuItem.Items)
+        {
+            item.IsChecked = mode.Equals(item.Tag);
+        }
+    }
+
+    // The clicks of the three modes bubble up to their parent.
+    private void OnPowerModeMenuItemClick(object sender, RoutedEventArgs e)
+    {
+        if (e.OriginalSource is MenuItem { Tag: Guid mode })
+        {
+            PowerMode.Set(mode);
+        }
+    }
+
     private void OnShutDownMenuItemClick(object sender, RoutedEventArgs e) => _ = ShutDownAsync();
 
     private void OnSleepMenuItemClick(object sender, RoutedEventArgs e) => ExternalProcessExtensions.SleepDevice();

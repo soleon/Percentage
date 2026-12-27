@@ -4,6 +4,7 @@
         xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
         xmlns:controls="clr-namespace:Percentage.App.Controls"
         xmlns:loc="clr-namespace:Percentage.App.Localization"
+        xmlns:services="clr-namespace:Percentage.App.Services"
         Loaded="OnLoaded"
         ShowInTaskbar="False"
         Left="-100"
@@ -16,7 +17,7 @@
                              LeftDoubleClick="OnNotifyIconLeftDoubleClick"
                              LeftClick="OnNotifyIconLeftClick">
         <controls:SafeNotifyIcon.Menu>
-            <ContextMenu>
+            <ContextMenu Opened="OnMenuOpened">
                 <ui:MenuItem Header="{loc:Localize Tray_DetailsHeader}"
                              Click="OnDetailsMenuItemClick"
                              Icon="{ui:SymbolIcon AppsListDetail20}"
@@ -29,6 +30,29 @@
                              Click="OnSystemSettingsMenuItemClick"
                              Icon="{ui:SymbolIcon FlashSettings20}"
                              ToolTip="{loc:Localize Tray_PowerSettingsTooltip}" />
+                <!-- The margin takes back the border that WPF-UI adds to items with a submenu. -->
+                <ui:MenuItem x:Name="PowerModeMenuItem"
+                             x:FieldModifier="private"
+                             Margin="-1"
+                             Header="{loc:Localize Tray_PowerModeHeader}"
+                             Click="OnPowerModeMenuItemClick"
+                             Icon="{ui:SymbolIcon TopSpeed20}"
+                             ToolTip="{loc:Localize Tray_PowerModeTooltip}">
+                    <ui:MenuItem.Resources>
+                        <!-- Only one mode can be on, so show a check mark without the check box around it. -->
+                        <SolidColorBrush x:Key="CheckBoxBackground" Color="Transparent" />
+                        <SolidColorBrush x:Key="CheckBoxBorderBrush" Color="Transparent" />
+                    </ui:MenuItem.Resources>
+                    <ui:MenuItem Header="{loc:Localize Tray_PowerModeBestEfficiency}"
+                                 IsCheckable="True"
+                                 Tag="{x:Static services:PowerMode.BestEfficiency}" />
+                    <ui:MenuItem Header="{loc:Localize Tray_PowerModeBalanced}"
+                                 IsCheckable="True"
+                                 Tag="{x:Static services:PowerMode.Balanced}" />
+                    <ui:MenuItem Header="{loc:Localize Tray_PowerModeBestPerformance}"
+                                 IsCheckable="True"
+                                 Tag="{x:Static services:PowerMode.BestPerformance}" />
+                </ui:MenuItem>
                 <ui:MenuItem Header="{loc:Localize Tray_SleepHeader}"
                              ToolTip="{loc:Localize Tray_SleepTooltip}"
                              Icon="{ui:SymbolIcon WeatherMoon20}"

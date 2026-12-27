@@ -1556,6 +1556,51 @@ namespace Percentage.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to _Balanced.
+        /// </summary>
+        public static string Tray_PowerModeBalanced {
+            get {
+                return ResourceManager.GetString("Tray_PowerModeBalanced", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Best power _efficiency.
+        /// </summary>
+        public static string Tray_PowerModeBestEfficiency {
+            get {
+                return ResourceManager.GetString("Tray_PowerModeBestEfficiency", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Best _performance.
+        /// </summary>
+        public static string Tray_PowerModeBestPerformance {
+            get {
+                return ResourceManager.GetString("Tray_PowerModeBestPerformance", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Power _mode.
+        /// </summary>
+        public static string Tray_PowerModeHeader {
+            get {
+                return ResourceManager.GetString("Tray_PowerModeHeader", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Set the Windows power mode for the current power source (plugged in or battery).
+        /// </summary>
+        public static string Tray_PowerModeTooltip {
+            get {
+                return ResourceManager.GetString("Tray_PowerModeTooltip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to _Power &amp; battery settings.
         /// </summary>
         public static string Tray_PowerSettingsHeader {
