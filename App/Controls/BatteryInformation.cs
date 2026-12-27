@@ -207,8 +207,10 @@ public class BatteryInformation : KeyValueItemsControl
                 break;
         }
 
+        // The mark keeps the number in front of "hours" in Arabic and Hebrew.
         _batteryTimeWhenFull.Value = readings.TimeWhenFull is { } timeWhenFull
-            ? ReadableExtensions.GetReadableTimeSpan(timeWhenFull)
+            ? (CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "\u200F" : null) +
+              ReadableExtensions.GetReadableTimeSpan(timeWhenFull)
             : Strings.Battery_ValueUnknown;
 
         _powerLineStatus.Value = readings.LineStatus switch
