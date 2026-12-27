@@ -410,6 +410,10 @@ Si consiglia di chiudere applicazioni o servizi in background per liberare memor
     <value>Tempo della batteria</value>
         <comment>Label for the time remaining / time until full row on the Details page.</comment>
   </data>
+    <data name="Battery_TimeWhenFull" xml:space="preserve">
+    <value>Tempo della batteria a carica completa</value>
+        <comment>Label for the row on the Details page that shows how long a full battery lasts at the current use.</comment>
+  </data>
     <data name="Battery_ChargeRate" xml:space="preserve">
     <value>Velocità di carica</value>
         <comment>Label for the charge rate row on the Details page.</comment>

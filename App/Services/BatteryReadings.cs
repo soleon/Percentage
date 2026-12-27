@@ -34,4 +34,11 @@ internal readonly record struct BatteryReadings(
         FullChargeCapacityInMilliwattHours is { } full && DesignCapacityInMilliwattHours is { } design and > 0
             ? Math.Min(1, (double)full / design)
             : null;
+
+    /// <summary>How long a full battery lasts at the current use; null when Windows does not know the remaining time.</summary>
+    public TimeSpan? TimeWhenFull =>
+        BatteryLifeRemainingSeconds > 0 && BatteryLifePercent is > 0 and <= 1
+            // Rounded, because 0.8f is not exactly 0.8 and 5 hours would show as 4 hours 59 minutes.
+            ? TimeSpan.FromSeconds(Math.Round(BatteryLifeRemainingSeconds / (double)BatteryLifePercent))
+            : null;
 }

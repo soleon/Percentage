@@ -410,6 +410,10 @@ Considere cerrar algunas aplicaciones o servicios en segundo plano para liberar 
     <value>Tiempo de batería</value>
         <comment>Label for the time remaining / time until full row on the Details page.</comment>
   </data>
+    <data name="Battery_TimeWhenFull" xml:space="preserve">
+    <value>Tiempo de batería con carga completa</value>
+        <comment>Label for the row on the Details page that shows how long a full battery lasts at the current use.</comment>
+  </data>
     <data name="Battery_ChargeRate" xml:space="preserve">
     <value>Velocidad de carga</value>
         <comment>Label for the charge rate row on the Details page.</comment>

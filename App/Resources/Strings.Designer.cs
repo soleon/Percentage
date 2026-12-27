@@ -353,6 +353,15 @@ namespace Percentage.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Battery Time When Full.
+        /// </summary>
+        public static string Battery_TimeWhenFull {
+            get {
+                return ResourceManager.GetString("Battery_TimeWhenFull", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Connected.
         /// </summary>
         public static string Battery_ValueConnected {

@@ -410,6 +410,10 @@ Rozważ zamknięcie uruchomionych aplikacji lub usług w tle, aby zwolnić pami�
     <value>Czas baterii</value>
         <comment>Label for the time remaining / time until full row on the Details page.</comment>
   </data>
+    <data name="Battery_TimeWhenFull" xml:space="preserve">
+    <value>Czas baterii przy pełnym naładowaniu</value>
+        <comment>Label for the row on the Details page that shows how long a full battery lasts at the current use.</comment>
+  </data>
     <data name="Battery_ChargeRate" xml:space="preserve">
     <value>Szybkość ładowania</value>
         <comment>Label for the charge rate row on the Details page.</comment>

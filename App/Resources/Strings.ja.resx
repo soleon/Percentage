@@ -410,6 +410,10 @@
     <value>バッテリー時間</value>
         <comment>Label for the time remaining / time until full row on the Details page.</comment>
   </data>
+    <data name="Battery_TimeWhenFull" xml:space="preserve">
+    <value>完全充電時のバッテリー時間</value>
+        <comment>Label for the row on the Details page that shows how long a full battery lasts at the current use.</comment>
+  </data>
     <data name="Battery_ChargeRate" xml:space="preserve">
     <value>充電速度</value>
         <comment>Label for the charge rate row on the Details page.</comment>

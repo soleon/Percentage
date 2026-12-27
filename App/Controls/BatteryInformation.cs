@@ -16,7 +16,7 @@ namespace Percentage.App.Controls;
 
 /// <summary>
 ///     Details-page control that renders the live battery readout (capacity, charge rate, time
-///     remaining, design / full / remaining capacity, status, health) as a list of
+///     remaining, time when full, design / full / remaining capacity, status, health) as a list of
 ///     <c>KeyValuePair</c> rows. Refreshes (debounced) on battery report changes and on language switches; no
 ///     dependency properties because every value is computed from
 ///     <see cref="SystemBatterySource" /> + <c>Battery.AggregateBattery</c>.
@@ -36,6 +36,9 @@ public class BatteryInformation : KeyValueItemsControl
 
     private readonly BatteryInformationObservableValue _batteryTime =
         new(SymbolRegular.Clock20, () => Strings.Battery_Time);
+
+    private readonly BatteryInformationObservableValue _batteryTimeWhenFull =
+        new(SymbolRegular.Timer20, () => Strings.Battery_TimeWhenFull);
 
     private readonly BatteryInformationObservableValue _chargeRate =
         new(SymbolRegular.BatteryCharge20, () => Strings.Battery_ChargeRate);
@@ -144,6 +147,7 @@ public class BatteryInformation : KeyValueItemsControl
             _chargeRate,
             _powerLineStatus,
             _batteryTime,
+            _batteryTimeWhenFull,
             _designCapacity,
             _fullChargeCapacity,
             _remainingChargeCapacity,
@@ -202,6 +206,10 @@ public class BatteryInformation : KeyValueItemsControl
                 _chargeRate.Value = ReadableExtensions.GetReadableChargeRate(rate.Value);
                 break;
         }
+
+        _batteryTimeWhenFull.Value = readings.TimeWhenFull is { } timeWhenFull
+            ? ReadableExtensions.GetReadableTimeSpan(timeWhenFull)
+            : Strings.Battery_ValueUnknown;
 
         _powerLineStatus.Value = readings.LineStatus switch
         {
