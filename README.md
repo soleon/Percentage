@@ -2,7 +2,8 @@
 
 1. See your battery percentage and charging status in the Windows system tray.
 2. Get Windows notification when your battery is critical, low, high, and full, or at [battery levels](#battery-levels) that you add yourself.
-3. See more battery details such as charge rate, battery time, designed capacity and battery health in the main app window.
+3. See everything about your battery on one clear [details page](#battery-details): remaining time, charge rate, health, capacity,
+   charge cycles, temperature, voltage and more.
 4. Show the percentage in a [floating window](#floating-window) that stays on top of other windows.
 5. Switch the Windows [power mode](#power-mode) from the menu of the tray icon.
 6. Send [feedback](#feedback) to the developer from the app.
@@ -28,6 +29,24 @@ This app requires Windows 11.
 
 GitHub releases are often a few hours or days prior to the Microsoft Store release because store apps must go through
 Microsoft certification process.
+
+## Battery details
+
+Click the tray icon to see everything that Windows and your battery report, on one page:
+
+- **At a glance**: the charge, whether the battery is charging, and the remaining time.
+- **Power**: the charge rate, whether the PC is plugged in, and whether the power supply is strong enough and energy saver is on.
+- **Capacity and health**: the battery health, how long a full battery lasts at the current use, and the remaining, full charge and
+  design capacity.
+- **About this battery**: the battery type, manufacturer, model, serial number, manufacture date, charge cycles, voltage,
+  temperature and more. A PC with two batteries shows each one.
+
+Open and close the groups as you like. "Copy" copies all details as text. Not every battery reports every detail: Windows gets them
+from the battery, and the app hides the ones in "About this battery" that yours does not report.
+
+| Power, capacity and health | About this battery |
+| --- | --- |
+| ![Details page with the charge, the remaining time, the charge rate, the battery health and the capacities](docs/images/details.png) | ![Details page with the type, manufacturer, model, charge cycles, voltage and temperature of the battery](docs/images/details-battery.png) |
 
 ## Battery levels
 
@@ -56,7 +75,7 @@ on the "Settings" page:
 - Click it to open the battery details and click again to close them, or double-click if "Double click activation" is on.
 - On the "Settings" page you can add the remaining time next to the number, for example 2:35.
 
-<img src="docs/images/floating-window.png" width="500" alt="Floating window showing 80% and 2:35 remaining, on top of the Settings page">
+<img src="docs/images/floating-window.png" width="500" alt="Floating window showing 72% and 4:10 remaining, on top of the Settings page">
 
 ## Power mode
 
@@ -89,8 +108,6 @@ not add your name or contact details, so you will not get a reply. See the
 
 <img src="docs/images/notification.png" width="470" alt="Notification for the battery level High at 80%">
 
-### Battery details and settings
+### Settings
 
-| Details | Settings |
-| --- | --- |
-| ![Battery details page](docs/images/details.png) | ![Settings page](docs/images/settings.png) |
+<img src="docs/images/settings.png" width="500" alt="Settings page with the groups General, Tray icon and floating window, and Clicks and tray menu">
