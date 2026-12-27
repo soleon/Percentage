@@ -159,6 +159,46 @@
     <value>ביצועים מיטביים(_P)</value>
         <comment>Power mode in the tray context menu, named as in the Windows settings. Keep exactly one underscore mnemonic.</comment>
   </data>
+    <data name="Tray_MoveHeader" xml:space="preserve">
+    <value>העברה אל(_V)</value>
+        <comment>Header of a submenu in the menu of the floating window. The items are the four corners of the screen. Keep exactly one underscore mnemonic.</comment>
+  </data>
+    <data name="Tray_MoveTopLeft" xml:space="preserve">
+    <value>למעלה משמאל(_L)</value>
+        <comment>Corner of the screen in the "Move to" submenu. Keep exactly one underscore mnemonic.</comment>
+  </data>
+    <data name="Tray_MoveTopRight" xml:space="preserve">
+    <value>למעלה מימין(_R)</value>
+        <comment>Corner of the screen in the "Move to" submenu. Keep exactly one underscore mnemonic.</comment>
+  </data>
+    <data name="Tray_MoveBottomLeft" xml:space="preserve">
+    <value>למטה משמאל(_E)</value>
+        <comment>Corner of the screen in the "Move to" submenu. Keep exactly one underscore mnemonic.</comment>
+  </data>
+    <data name="Tray_MoveBottomRight" xml:space="preserve">
+    <value>למטה מימין(_I)</value>
+        <comment>Corner of the screen in the "Move to" submenu. Keep exactly one underscore mnemonic.</comment>
+  </data>
+    <data name="Tray_SizeHeader" xml:space="preserve">
+    <value>גודל(_Z)</value>
+        <comment>Header of a submenu in the menu of the floating window. The items are four sizes. Keep exactly one underscore mnemonic.</comment>
+  </data>
+    <data name="Tray_SizeSmall" xml:space="preserve">
+    <value>קטן(_S)</value>
+        <comment>Size of the floating window in the "Size" submenu. Keep exactly one underscore mnemonic.</comment>
+  </data>
+    <data name="Tray_SizeMedium" xml:space="preserve">
+    <value>בינוני(_M)</value>
+        <comment>Size of the floating window in the "Size" submenu. Keep exactly one underscore mnemonic.</comment>
+  </data>
+    <data name="Tray_SizeLarge" xml:space="preserve">
+    <value>גדול(_L)</value>
+        <comment>Size of the floating window in the "Size" submenu. Keep exactly one underscore mnemonic.</comment>
+  </data>
+    <data name="Tray_SizeExtraLarge" xml:space="preserve">
+    <value>גדול מאוד(_X)</value>
+        <comment>Size of the floating window in the "Size" submenu. Keep exactly one underscore mnemonic.</comment>
+  </data>
     <data name="Tray_SleepHeader" xml:space="preserve">
     <value>מצב שינה(_S)</value>
         <comment>Tray context menu item header. Keep exactly one underscore mnemonic.</comment>

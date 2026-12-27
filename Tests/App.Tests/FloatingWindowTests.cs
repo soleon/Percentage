@@ -37,16 +37,28 @@ public sealed class FloatingWindowTests
 
     [Theory]
     [InlineData(45, 20, 0)]
-    [InlineData(1, 20, 1)]
+    [InlineData(10, 20, 0)]
+    [InlineData(9, 20, 1)]
     [InlineData(89, 20, 2)]
-    [InlineData(45, 1, 3)]
-    [InlineData(10, 1, 4)] // Corners reach further along the edges.
+    [InlineData(45, 9, 3)]
+    [InlineData(12, 1, 4)] // Corners reach further along the edges.
     [InlineData(89, 10, 5)]
     [InlineData(45, 39, 6)]
     [InlineData(1, 39, 7)]
     [InlineData(89, 39, 8)]
     public void Edges_and_corners_have_the_numbers_of_Windows(double x, double y, int edge) =>
         Assert.Equal(edge, FloatingWindow.GetEdge(new Point(x, y), new Size(90, 40)));
+
+    [Theory]
+    [InlineData(11, 25, 1)]
+    [InlineData(11, 23, 4)]
+    [InlineData(12, 100, 0)]
+    public void The_edges_of_a_large_window_do_not_grow_with_it(double x, double y, int edge) =>
+        Assert.Equal(edge, FloatingWindow.GetEdge(new Point(x, y), new Size(500, 200)));
+
+    [Fact]
+    public void Corners_of_a_small_window_reach_to_the_middle_of_its_side() =>
+        Assert.Equal(4, FloatingWindow.GetEdge(new Point(5, 11), new Size(54, 24)));
 
     [Fact]
     public void The_smallest_window_can_still_be_moved() =>
@@ -66,6 +78,15 @@ public sealed class FloatingWindowTests
     public void The_limits_of_a_drag_grow_with_the_display_scale() =>
         Assert.Equal(600,
             FloatingWindow.Resize(new Rect(1000, 500, 225, 100), new Vector(5000, 3000), 8, 2.5).Height, 6);
+
+    [Theory]
+    [InlineData(30, 30, 30, 30)] // The closest corner of the screen is the top left one.
+    [InlineData(1800, 30, 1710, 30)] // Top right.
+    [InlineData(30, 1130, 30, 1090)] // Bottom left.
+    [InlineData(1800, 1130, 1710, 1090)] // Bottom right.
+    public void A_new_size_keeps_the_distance_to_the_closest_corner(double left, double top, double newLeft,
+        double newTop) => Assert.Equal(new Rect(newLeft, newTop, 180, 80),
+        FloatingWindow.KeepCorner(new Rect(left, top, 90, 40), new Size(180, 80), new Rect(0, 0, 1920, 1200)));
 
     [Theory]
     [InlineData(1, 180, 40, 910, 480, 180, 80)] // Left edge: the right one stays, both others grow alike.

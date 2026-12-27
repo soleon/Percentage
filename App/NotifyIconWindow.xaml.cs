@@ -62,6 +62,9 @@ public partial class NotifyIconWindow
 
     private FloatingWindow? _floatingWindow;
 
+    // Not PlacementTarget: WPF remembers the floating window until its menu has faded out.
+    private bool _isFloatingWindowMenu;
+
     private DateTime _awakeTime;
     private long _lastUpdate = Stopwatch.GetTimestamp();
 
@@ -250,6 +253,7 @@ public partial class NotifyIconWindow
         };
 
         PortableUpdater.Start();
+        StoreUpdater.Start();
         if (!PackageExtensions.IsPackaged)
         {
             _ = Task.Run(PortableAutoStart.Current.UpdatePath);
@@ -273,7 +277,18 @@ public partial class NotifyIconWindow
         {
             item.IsChecked = mode.Equals(item.Tag);
         }
+
+        MoveMenuItem.Visibility = SizeMenuItem.Visibility =
+            _isFloatingWindowMenu ? Visibility.Visible : Visibility.Collapsed;
+        _isFloatingWindowMenu = false;
     }
+
+    private void OnMoveMenuItemClick(object sender, RoutedEventArgs e) => _floatingWindow?.MoveToCorner(GetTag(e));
+
+    private void OnSizeMenuItemClick(object sender, RoutedEventArgs e) => _floatingWindow?.SetHeight(GetTag(e));
+
+    private static int GetTag(RoutedEventArgs e) =>
+        int.Parse((string)((MenuItem)e.OriginalSource).Tag, CultureInfo.InvariantCulture);
 
     // The clicks of the three modes bubble up to their parent.
     private void OnPowerModeMenuItemClick(object sender, RoutedEventArgs e)
@@ -533,7 +548,12 @@ public partial class NotifyIconWindow
             return;
         }
 
-        _floatingWindow ??= new FloatingWindow { ContextMenu = NotifyIcon.Menu };
+        if (_floatingWindow is null)
+        {
+            _floatingWindow = new FloatingWindow { ContextMenu = NotifyIcon.Menu };
+            _floatingWindow.ContextMenuOpening += (_, _) => _isFloatingWindowMenu = true;
+        }
+
         _floatingWindow.Update(look, decision, NotifyIcon.TooltipText);
     }
 

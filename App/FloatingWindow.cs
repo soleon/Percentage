@@ -26,9 +26,6 @@ internal sealed partial class FloatingWindow : Window
     // WM_APP. Windows sends it when a full-screen app opens or closes.
     private const int AppBarMessage = 0x8000;
 
-    // WM_NCACTIVATE
-    private const int ActivateFrameMessage = 0x86;
-
     // A field, because Windows keeps calling it.
     private readonly WinEventHandler _onForegroundChanged;
 
@@ -137,23 +134,23 @@ internal sealed partial class FloatingWindow : Window
             // Twice, because the size in pixels changes with the scale of the screen.
             for (var i = 0; i < 2; i++)
             {
-                var position = KeepInside(GetSavedArea(), screen);
+                var position = KeepInside(KeepCorner(GetSavedArea(), GetArea().Size, screen), screen);
                 MoveTo(position.X, position.Y);
                 UpdateLayout();
             }
         }
         else
         {
-            MoveToCorner();
+            PlaceInCorner(8);
         }
     }
 
-    /// <summary>The saved place with the current size, in pixels.</summary>
+    /// <summary>The saved place and size, in pixels. The current size can differ, because it follows the text.</summary>
     private Rect GetSavedArea()
     {
         var scale = VisualTreeHelper.GetDpi(this).DpiScaleX;
         return Default.FloatingWindowBounds is { IsEmpty: false } bounds
-            ? new Rect(bounds.X, bounds.Y, ActualWidth * scale, ActualHeight * scale)
+            ? new Rect(bounds.X, bounds.Y, bounds.Width * scale, bounds.Height * scale)
             : Rect.Empty;
     }
 
@@ -164,7 +161,14 @@ internal sealed partial class FloatingWindow : Window
         Math.Max(screen.Left, Math.Min(area.X, screen.Right - area.Width)),
         Math.Max(screen.Top, Math.Min(area.Y, screen.Bottom - area.Height)));
 
-    private void MoveToCorner()
+    /// <summary>Moves the window to a corner of its screen, with the numbers of <see cref="GetEdge" />.</summary>
+    internal void MoveToCorner(int corner)
+    {
+        PlaceInCorner(corner);
+        Default.FloatingWindowBounds = GetBounds();
+    }
+
+    private void PlaceInCorner(int corner)
     {
         if (ScreenExtensions.GetWorkArea(_handle) is not { } workArea)
         {
@@ -178,21 +182,42 @@ internal sealed partial class FloatingWindow : Window
             UpdateLayout();
         }
 
-        var scale = VisualTreeHelper.GetDpi(this);
-        MoveTo(workArea.X + workArea.Width - (int)((ActualWidth + ScreenMargin) * scale.DpiScaleX),
-            workArea.Y + workArea.Height - (int)((ActualHeight + ScreenMargin) * scale.DpiScaleY));
+        var scale = VisualTreeHelper.GetDpi(this).DpiScaleX;
+        MoveTo(corner % 3 == 1
+                ? workArea.X + ScreenMargin * scale
+                : workArea.X + workArea.Width - (int)((ActualWidth + ScreenMargin) * scale),
+            corner / 3 == 1
+                ? workArea.Y + ScreenMargin * scale
+                : workArea.Y + workArea.Height - (int)((ActualHeight + ScreenMargin) * scale));
+    }
+
+    /// <summary>Gives the window this height. Its width follows the proportions.</summary>
+    internal void SetHeight(double height)
+    {
+        Height = height;
+        MoveToSavedPlace();
+        Default.FloatingWindowBounds = GetBounds();
+    }
+
+    /// <summary>In pixels.</summary>
+    private Rect GetArea()
+    {
+        var scale = VisualTreeHelper.GetDpi(this).DpiScaleX;
+        return new Rect(PointToScreen(new Point()), new Size(ActualWidth * scale, ActualHeight * scale));
     }
 
     /// <summary>In pixels: the scale of WPF's Left and Top depends on the screen that the window is on.</summary>
     private void MoveTo(double left, double top)
     {
         const int noSizeNoZOrderNoActivate = 0x15;
-        _ = SetWindowPos(_handle, IntPtr.Zero, (int)left, (int)top, 0, 0, noSizeNoZOrderNoActivate);
+        _ = SetWindowPos(_handle, IntPtr.Zero, (int)Math.Round(left), (int)Math.Round(top), 0, 0,
+            noSizeNoZOrderNoActivate);
     }
 
     protected override void OnSourceInitialized(EventArgs e)
     {
         base.OnSourceInitialized(e);
+        this.KeepAcrylic();
 
         // Keeps the window out of Alt+Tab.
         const int extendedStyle = -20;
@@ -212,7 +237,6 @@ internal sealed partial class FloatingWindow : Window
         const int cornerPreference = 33;
         const int round = 2;
         _ = SetWindowAttribute(cornerPreference, round);
-        _ = DefWindowProc(_handle, ActivateFrameMessage, 1, -1);
 
         if (Default.FloatingWindowBounds is { IsEmpty: false } bounds)
         {
@@ -236,13 +260,6 @@ internal sealed partial class FloatingWindow : Window
 
     private IntPtr OnMessage(IntPtr window, int message, IntPtr wParam, IntPtr lParam, ref bool handled)
     {
-        // Windows shows acrylic only in the active window, and this one almost never is.
-        if (message == ActivateFrameMessage)
-        {
-            handled = true;
-            return DefWindowProc(window, message, 1, lParam);
-        }
-
         const int sizing = 0x214;
         const int moving = 0x216;
         if (_isDragged && message is (sizing or moving))
@@ -320,7 +337,7 @@ internal sealed partial class FloatingWindow : Window
 
         var edge = GetEdge(e.GetPosition(this), RenderSize);
         var scale = VisualTreeHelper.GetDpi(this).DpiScaleX;
-        _dragStart = new Rect(PointToScreen(new Point()), new Size(ActualWidth * scale, ActualHeight * scale));
+        _dragStart = GetArea();
         _isMoved = false;
         _isDragged = true;
         try
@@ -404,8 +421,9 @@ internal sealed partial class FloatingWindow : Window
     /// </summary>
     internal static int GetEdge(Point point, Size size)
     {
-        // Leaves half of a very small window for moving it.
-        var border = Math.Min(6, size.Height / 4);
+        // Leaves the middle half of a small window for moving it.
+        var shortSide = Math.Min(size.Width, size.Height);
+        var border = Math.Min(12, shortSide / 4);
         if (point.X >= border && point.X < size.Width - border &&
             point.Y >= border && point.Y < size.Height - border)
         {
@@ -413,7 +431,7 @@ internal sealed partial class FloatingWindow : Window
         }
 
         // Corners reach further along the edges, to be easier to hit.
-        var corner = border * 2;
+        var corner = Math.Min(border * 2, Math.Max(12, shortSide / 3));
         var column = point.X < corner ? 1 : point.X >= size.Width - corner ? 2 : 0;
         var row = point.Y < corner ? 1 : point.Y >= size.Height - corner ? 2 : 0;
         return row * 3 + column;
@@ -451,7 +469,7 @@ internal sealed partial class FloatingWindow : Window
         // From the saved bounds, because WPF rounds those of the window to whole pixels.
         var bounds = GetScreenArea(GetSavedArea()) is null
             ? GetBounds()
-            : Default.FloatingWindowBounds with { Width = ActualWidth };
+            : Default.FloatingWindowBounds;
         bounds = Resize(bounds, e.Delta, VisualTreeHelper.GetDpi(this).DpiScaleX);
         Default.FloatingWindowBounds = bounds;
         Height = bounds.Height;
@@ -467,6 +485,14 @@ internal sealed partial class FloatingWindow : Window
         return new Rect(bounds.X - (width - bounds.Width) / 2 * scale, bounds.Y - (height - bounds.Height) / 2 * scale,
             width, height);
     }
+
+    /// <summary>
+    ///     Where to put a window from <paramref name="area" /> that now has another size or a longer text, so that it
+    ///     keeps its distance to the closest corner of the screen.
+    /// </summary>
+    internal static Rect KeepCorner(Rect area, Size size, Rect screen) => new(
+        area.X + area.Right < screen.X + screen.Right ? area.X : area.Right - size.Width,
+        area.Y + area.Bottom < screen.Y + screen.Bottom ? area.Y : area.Bottom - size.Height, size.Width, size.Height);
 
     // The position in pixels, but the size in WPF units, so that it follows the display scale.
     // shortcut: pixels count from the main screen, so the window is in another place while another screen is the main
@@ -497,9 +523,6 @@ internal sealed partial class FloatingWindow : Window
 
     [LibraryImport("user32.dll", EntryPoint = "SendMessageW")]
     private static partial IntPtr SendMessage(IntPtr window, int message, IntPtr wParam, IntPtr lParam);
-
-    [LibraryImport("user32.dll", EntryPoint = "DefWindowProcW")]
-    private static partial IntPtr DefWindowProc(IntPtr window, int message, IntPtr wParam, IntPtr lParam);
 
     [LibraryImport("dwmapi.dll")]
     private static partial int DwmSetWindowAttribute(IntPtr window, int attribute, ref int value, int size);

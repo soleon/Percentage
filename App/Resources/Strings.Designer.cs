@@ -2015,6 +2015,51 @@ namespace Percentage.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Bottom l_eft.
+        /// </summary>
+        public static string Tray_MoveBottomLeft {
+            get {
+                return ResourceManager.GetString("Tray_MoveBottomLeft", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Bottom r_ight.
+        /// </summary>
+        public static string Tray_MoveBottomRight {
+            get {
+                return ResourceManager.GetString("Tray_MoveBottomRight", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mo_ve to.
+        /// </summary>
+        public static string Tray_MoveHeader {
+            get {
+                return ResourceManager.GetString("Tray_MoveHeader", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Top _left.
+        /// </summary>
+        public static string Tray_MoveTopLeft {
+            get {
+                return ResourceManager.GetString("Tray_MoveTopLeft", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Top _right.
+        /// </summary>
+        public static string Tray_MoveTopRight {
+            get {
+                return ResourceManager.GetString("Tray_MoveTopRight", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to No battery detected.
         /// </summary>
         public static string Tray_NoBattery {
@@ -2101,6 +2146,51 @@ namespace Percentage.App.Resources {
         public static string Tray_ShutDownTooltip {
             get {
                 return ResourceManager.GetString("Tray_ShutDownTooltip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to _Extra large.
+        /// </summary>
+        public static string Tray_SizeExtraLarge {
+            get {
+                return ResourceManager.GetString("Tray_SizeExtraLarge", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Si_ze.
+        /// </summary>
+        public static string Tray_SizeHeader {
+            get {
+                return ResourceManager.GetString("Tray_SizeHeader", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to _Large.
+        /// </summary>
+        public static string Tray_SizeLarge {
+            get {
+                return ResourceManager.GetString("Tray_SizeLarge", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to _Medium.
+        /// </summary>
+        public static string Tray_SizeMedium {
+            get {
+                return ResourceManager.GetString("Tray_SizeMedium", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to _Small.
+        /// </summary>
+        public static string Tray_SizeSmall {
+            get {
+                return ResourceManager.GetString("Tray_SizeSmall", resourceCulture);
             }
         }
         

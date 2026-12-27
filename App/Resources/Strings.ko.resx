@@ -159,6 +159,46 @@
     <value>최고의 성능(_P)</value>
         <comment>Power mode in the tray context menu, named as in the Windows settings. Keep exactly one underscore mnemonic.</comment>
   </data>
+    <data name="Tray_MoveHeader" xml:space="preserve">
+    <value>이동(_V)</value>
+        <comment>Header of a submenu in the menu of the floating window. The items are the four corners of the screen. Keep exactly one underscore mnemonic.</comment>
+  </data>
+    <data name="Tray_MoveTopLeft" xml:space="preserve">
+    <value>왼쪽 위(_L)</value>
+        <comment>Corner of the screen in the "Move to" submenu. Keep exactly one underscore mnemonic.</comment>
+  </data>
+    <data name="Tray_MoveTopRight" xml:space="preserve">
+    <value>오른쪽 위(_R)</value>
+        <comment>Corner of the screen in the "Move to" submenu. Keep exactly one underscore mnemonic.</comment>
+  </data>
+    <data name="Tray_MoveBottomLeft" xml:space="preserve">
+    <value>왼쪽 아래(_E)</value>
+        <comment>Corner of the screen in the "Move to" submenu. Keep exactly one underscore mnemonic.</comment>
+  </data>
+    <data name="Tray_MoveBottomRight" xml:space="preserve">
+    <value>오른쪽 아래(_I)</value>
+        <comment>Corner of the screen in the "Move to" submenu. Keep exactly one underscore mnemonic.</comment>
+  </data>
+    <data name="Tray_SizeHeader" xml:space="preserve">
+    <value>크기(_Z)</value>
+        <comment>Header of a submenu in the menu of the floating window. The items are four sizes. Keep exactly one underscore mnemonic.</comment>
+  </data>
+    <data name="Tray_SizeSmall" xml:space="preserve">
+    <value>작게(_S)</value>
+        <comment>Size of the floating window in the "Size" submenu. Keep exactly one underscore mnemonic.</comment>
+  </data>
+    <data name="Tray_SizeMedium" xml:space="preserve">
+    <value>보통(_M)</value>
+        <comment>Size of the floating window in the "Size" submenu. Keep exactly one underscore mnemonic.</comment>
+  </data>
+    <data name="Tray_SizeLarge" xml:space="preserve">
+    <value>크게(_L)</value>
+        <comment>Size of the floating window in the "Size" submenu. Keep exactly one underscore mnemonic.</comment>
+  </data>
+    <data name="Tray_SizeExtraLarge" xml:space="preserve">
+    <value>아주 크게(_X)</value>
+        <comment>Size of the floating window in the "Size" submenu. Keep exactly one underscore mnemonic.</comment>
+  </data>
     <data name="Tray_SleepHeader" xml:space="preserve">
     <value>장치 절전(_S)</value>
         <comment>Tray context menu item header. Keep exactly one underscore mnemonic.</comment>

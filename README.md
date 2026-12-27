@@ -43,7 +43,7 @@ Click the tray icon to see everything that Windows and your battery report, on o
   temperature and more. A PC with two batteries shows each one.
 
 Open and close the groups as you like. "Copy" copies all details as text. Not every battery reports every detail: Windows gets them
-from the battery, and the app hides the ones in "About this battery" that yours does not report.
+from the battery, and the app shows "Unknown" for the ones that yours does not report.
 
 | Power, capacity and health | About this battery |
 | --- | --- |
@@ -75,6 +75,7 @@ on the "Settings" page:
 
 - It stays on top of other windows, except full-screen apps.
 - Drag it anywhere, also onto the taskbar. Drag an edge or corner, or turn the mouse wheel over it, to resize it.
+- Right-click it to move it to a corner of the screen ("Move to") or to choose one of four sizes ("Size").
 - It uses the font, colour and background of the tray icon, and follows your battery levels.
 - Click it to open the battery details and click again to close them, or double-click if "Double click activation" is on.
 - On the "Settings" page you can add the remaining time next to the number, for example 2:35.

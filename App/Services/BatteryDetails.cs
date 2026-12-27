@@ -64,7 +64,7 @@ internal sealed partial class BatteryDetails
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                // Removed a moment ago, or not readable: the same as a battery that reports nothing.
+                // Removed a moment ago, or not readable: leave it out.
             }
         }
 

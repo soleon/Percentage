@@ -7,9 +7,9 @@ namespace Percentage.App.Tests;
 public sealed class BatteryInformationTests
 {
     [Fact]
-    public void Each_battery_gets_a_group_with_only_the_values_it_reports()
+    public void Each_battery_gets_a_group_and_unreported_values_are_unknown()
     {
-        string none = "", one = "", two = "";
+        string none = "", one = "", three = "";
         object? group = null, sameGroup = null;
         var thread = new Thread(() =>
         {
@@ -19,7 +19,7 @@ public sealed class BatteryInformationTests
                 new BatteryDetails { Model = "A1", CycleCount = 312 }, new BatteryDetails(),
                 new BatteryDetails { Model = "B2" }
             ]);
-            two = control.ToString();
+            three = control.ToString();
             group = groups[2];
             control.UpdateDetails([new BatteryDetails { Model = "C3" }]);
             one = control.ToString();
@@ -31,11 +31,12 @@ public sealed class BatteryInformationTests
         thread.Start();
         thread.Join();
 
-        Assert.EndsWith(Lines(Strings.Battery_GroupNumbered.Replace("{0}", "1"), $"{Strings.Battery_Model}: A1",
-            $"{Strings.Battery_CycleCount}: 312", "", Strings.Battery_GroupNumbered.Replace("{0}", "2"),
-            $"{Strings.Battery_Model}: B2"), two);
-        Assert.EndsWith(Lines(Strings.Battery_GroupAbout, $"{Strings.Battery_Model}: C3"), one);
-        Assert.DoesNotContain(Strings.Battery_Model, none);
+        Assert.EndsWith(GetGroup(GetTitle(1), "A1", "312") +
+                        GetGroup(GetTitle(2)) +
+                        GetGroup(GetTitle(3), "B2"), three);
+        Assert.EndsWith(GetGroup(Strings.Battery_GroupAbout, "C3"), one);
+        Assert.EndsWith(GetGroup(Strings.Battery_GroupAbout), none);
+        Assert.DoesNotContain(GetTitle(1), one);
 
         // A new object would close the group that the user opened.
         Assert.NotNull(group);
@@ -43,6 +44,20 @@ public sealed class BatteryInformationTests
         Assert.Equal(Strings.Battery_GroupAbout, group.ToString());
     }
 
-    private static string Lines(params string[] lines) =>
-        Environment.NewLine + string.Join(Environment.NewLine, lines);
+    private static string GetTitle(int number) => Strings.Battery_GroupNumbered.Replace("{0}", $"{number}");
+
+    private static string GetGroup(string title, string? model = null, string? cycleCount = null)
+    {
+        var unknown = Strings.Battery_ValueUnknown;
+        string[] lines =
+        [
+            "", "", title, $"{Strings.Battery_Chemistry}: {unknown}", $"{Strings.Battery_Manufacturer}: {unknown}",
+            $"{Strings.Battery_Model}: {model ?? unknown}", $"{Strings.Battery_SerialNumber}: {unknown}",
+            $"{Strings.Battery_ManufactureDate}: {unknown}", $"{Strings.Battery_CycleCount}: {cycleCount ?? unknown}",
+            $"{Strings.Battery_Voltage}: {unknown}", $"{Strings.Battery_Temperature}: {unknown}",
+            $"{Strings.Battery_LowLevel}: {unknown}", $"{Strings.Battery_CriticalLevel}: {unknown}",
+            $"{Strings.Battery_ReservedCapacity}: {unknown}"
+        ];
+        return string.Join(Environment.NewLine, lines);
+    }
 }

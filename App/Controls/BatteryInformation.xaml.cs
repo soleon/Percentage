@@ -48,6 +48,9 @@ internal partial class BatteryInformation
         InitializeComponent();
         GroupList.ItemsSource = _groups = [_power, _capacity];
 
+        // Until the batteries answer, which can take a moment.
+        UpdateDetails([]);
+
         IDisposable? updateSubscription = null;
         Loaded += (_, _) =>
         {
@@ -131,7 +134,6 @@ internal partial class BatteryInformation
     private void Update()
     {
         var readings = SystemBatterySource.Read();
-        var unknown = Strings.Battery_ValueUnknown;
         var hasPercent =
             readings.ChargeStatus is not (BatteryChargeStatus.NoSystemBattery or BatteryChargeStatus.Unknown);
         var full = readings.FullChargeCapacityInMilliwattHours;
@@ -155,22 +157,23 @@ internal partial class BatteryInformation
             _ => Strings.Tray_NoBattery
         };
 
-        PercentText.Text = hasPercent ? ReadableExtensions.GetReadablePercent(readings.BatteryLifePercent, "P0") : "";
+        PercentText.Text = hasPercent
+            ? ReadableExtensions.GetReadablePercent(readings.BatteryLifePercent, "P0")
+            : Strings.Battery_ValueUnknown;
         PercentBar.Value = readings.BatteryLifePercent;
-        PercentText.Visibility = PercentBar.Visibility = hasPercent ? Visibility.Visible : Visibility.Collapsed;
+        PercentBar.Visibility = hasPercent ? Visibility.Visible : Visibility.Collapsed;
         StatusText.Text = status;
-        TimeText.Text = time;
-        TimeText.Visibility = time is null ? Visibility.Collapsed : Visibility.Visible;
         _summary =
         [
-            new(Strings.Battery_Capacity, hasPercent ? PercentText.Text : unknown),
+            new(Strings.Battery_Capacity, PercentText.Text),
             new(Strings.Battery_Status, status),
-            new(Strings.Battery_Time, time ?? unknown)
+            new(Strings.Battery_Time, time)
         ];
+        TimeText.Text = time ?? _summary[^1].ToString();
 
         var chargeRate = new Row(Strings.Battery_ChargeRate, readings.ChargeRateInMilliwatts switch
         {
-            null => unknown,
+            null => null,
             0 => Strings.Battery_ValueNotCharging,
             { } rate => ReadableExtensions.GetReadableChargeRate(rate)
         });
@@ -181,12 +184,13 @@ internal partial class BatteryInformation
             {
                 PowerLineStatus.Online => Strings.Battery_ValueConnected,
                 PowerLineStatus.Offline => Strings.Battery_ValueDisconnected,
-                _ => unknown
+                _ => null
             }),
             new(Strings.Battery_PowerSupply, PowerManager.PowerSupplyStatus switch
             {
                 PowerSupplyStatus.Adequate => Strings.Battery_PowerSupplySufficient,
                 PowerSupplyStatus.Inadequate => Strings.Battery_PowerSupplyTooWeak,
+                PowerSupplyStatus.NotPresent => Strings.Battery_ValueDisconnected,
                 _ => null
             }),
             new(Strings.Battery_EnergySaver, PowerManager.EnergySaverStatus == EnergySaverStatus.On
@@ -195,54 +199,56 @@ internal partial class BatteryInformation
         ]);
 
         var health = new Row(Strings.Battery_Health,
-            readings.Health is { } fraction ? ReadableExtensions.GetReadablePercent(fraction) : unknown);
+            readings.Health is { } fraction ? ReadableExtensions.GetReadablePercent(fraction) : null);
         _capacity.Update(Strings.Battery_GroupCapacity, health.Summary,
         [
             health,
             new(Strings.Battery_TimeWhenFull, readings.TimeWhenFull is { } timeWhenFull
                 ? RightToLeftMark + ReadableExtensions.GetReadableTimeSpan(timeWhenFull)
-                : unknown),
-            new(Strings.Battery_RemainingChargeCapacity, GetReadableCapacity(remaining) ?? unknown),
-            new(Strings.Battery_FullChargeCapacity, GetReadableCapacity(full) ?? unknown),
-            new(Strings.Battery_DesignCapacity,
-                GetReadableCapacity(readings.DesignCapacityInMilliwattHours) ?? unknown)
+                : null),
+            new(Strings.Battery_RemainingChargeCapacity, GetReadableCapacity(remaining)),
+            new(Strings.Battery_FullChargeCapacity, GetReadableCapacity(full)),
+            new(Strings.Battery_DesignCapacity, GetReadableCapacity(readings.DesignCapacityInMilliwattHours))
         ]);
     }
 
-    /// <summary>Shows one group for each battery. Rows without a value and groups without a row stay hidden.</summary>
+    /// <summary>Shows one group for each battery, or an unknown battery if there is none.</summary>
     internal void UpdateDetails(List<BatteryDetails> batteries)
     {
         const int firstBattery = 2;
-        var reported = batteries.Select(battery => (Battery: battery, Rows: GetRows(battery)))
-            .Where(item => item.Rows.Any(row => row.Value is not null))
-            .ToList();
-        for (var i = 0; i < reported.Count; i++)
+        if (batteries.Count == 0)
+        {
+            batteries = [new BatteryDetails()];
+        }
+
+        for (var i = 0; i < batteries.Count; i++)
         {
             if (_groups.Count == firstBattery + i)
             {
                 _groups.Add(new Group(SymbolRegular.Info20));
             }
 
-            var (battery, rows) = reported[i];
+            var battery = batteries[i];
+            var cycleCount = new Row(Strings.Battery_CycleCount,
+                battery.CycleCount?.ToString(CultureInfo.CurrentCulture));
             string?[] summary =
             [
-                battery.Manufacturer, battery.Model,
-                rows.First(row => row.Name == Strings.Battery_CycleCount) is { Value: not null } row ? row.Summary : null
+                battery.Manufacturer, battery.Model, battery.CycleCount is null ? null : cycleCount.Summary
             ];
             _groups[firstBattery + i].Update(
-                reported.Count == 1
+                batteries.Count == 1
                     ? Strings.Battery_GroupAbout
                     : string.Format(CultureInfo.CurrentCulture, Strings.Battery_GroupNumbered, i + 1),
-                string.Join(" \u00B7 ", summary.OfType<string>()), rows);
+                string.Join(" \u00B7 ", summary.OfType<string>()), GetRows(battery, cycleCount));
         }
 
-        while (_groups.Count > firstBattery + reported.Count)
+        while (_groups.Count > firstBattery + batteries.Count)
         {
             _groups.RemoveAt(_groups.Count - 1);
         }
     }
 
-    private static Row[] GetRows(BatteryDetails battery) =>
+    private static Row[] GetRows(BatteryDetails battery, Row cycleCount) =>
     [
         new(Strings.Battery_Chemistry, battery.Chemistry),
         new(Strings.Battery_Manufacturer, battery.Manufacturer),
@@ -251,7 +257,7 @@ internal partial class BatteryInformation
         new(Strings.Battery_ManufactureDate, battery.ManufactureDate is { } date
             ? RightToLeftMark + date.ToString(CultureInfo.CurrentCulture)
             : null),
-        new(Strings.Battery_CycleCount, battery.CycleCount?.ToString(CultureInfo.CurrentCulture)),
+        cycleCount,
         new(Strings.Battery_Voltage, battery.Volts is { } volts ? $"{volts:0.00} V" : null),
         // Without the Arabic letter mark that .NET adds before a minus sign, because WPF draws it as a box.
         new(Strings.Battery_Temperature, battery.Celsius is { } celsius
@@ -272,6 +278,9 @@ internal partial class BatteryInformation
 
     private sealed record Row(string Name, string? Value)
     {
+        /// <summary>"Unknown" if Windows or the battery does not report it.</summary>
+        public string? Value { get; } = Value ?? Strings.Battery_ValueUnknown;
+
         /// <summary>The row in one line. The mark keeps a number and its unit together after an Arabic or Hebrew name.</summary>
         public string Summary => $"{Name}: \u200E{Value}";
 
@@ -306,29 +315,22 @@ internal partial class BatteryInformation
         // Read out by screen readers.
         public override string ToString() => Title;
 
-        public void Update(string title, string summary, IEnumerable<Row> rows)
+        /// <param name="rows">Always the same number of rows.</param>
+        public void Update(string title, string summary, Row[] rows)
         {
             (Title, Summary) = (title, summary);
 
             // Only what changed, so that a screen reader does not lose its place.
-            var count = 0;
-            foreach (var row in rows.Where(row => row.Value is not null))
+            for (var i = 0; i < rows.Length; i++)
             {
-                if (count == Rows.Count)
+                if (i == Rows.Count)
                 {
-                    Rows.Add(row);
+                    Rows.Add(rows[i]);
                 }
-                else if (Rows[count] != row)
+                else if (Rows[i] != rows[i])
                 {
-                    Rows[count] = row;
+                    Rows[i] = rows[i];
                 }
-
-                count++;
-            }
-
-            while (Rows.Count > count)
-            {
-                Rows.RemoveAt(count);
             }
         }
     }

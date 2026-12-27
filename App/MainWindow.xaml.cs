@@ -50,12 +50,13 @@ public sealed partial class MainWindow
         NavigationView.SelectedItem?.TargetPageType == typeof(DetailsPage) &&
         ScreenExtensions.IsInFront(new WindowInteropHelper(this).Handle);
 
-    // WPF centres the window but does not keep it on the screen. On a small screen, or with a large display
-    // scale, the title bar would be above the screen, so the window could not be moved or closed.
     protected override void OnSourceInitialized(EventArgs e)
     {
         base.OnSourceInitialized(e);
+        this.KeepAcrylic();
 
+        // WPF centres the window but does not keep it on the screen. On a small screen, or with a large display
+        // scale, the title bar would be above the screen, so the window could not be moved or closed.
         if (ScreenExtensions.GetWorkArea(new WindowInteropHelper(this).Handle) is not { } workArea)
         {
             return;

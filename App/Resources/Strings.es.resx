@@ -159,6 +159,46 @@ Considere cerrar algunas aplicaciones o servicios en segundo plano para liberar 
     <value>Mejor _rendimiento</value>
         <comment>Power mode in the tray context menu, named as in the Windows settings. Keep exactly one underscore mnemonic.</comment>
   </data>
+    <data name="Tray_MoveHeader" xml:space="preserve">
+    <value>Mo_ver a</value>
+        <comment>Header of a submenu in the menu of the floating window. The items are the four corners of the screen. Keep exactly one underscore mnemonic.</comment>
+  </data>
+    <data name="Tray_MoveTopLeft" xml:space="preserve">
+    <value>Arriba a la _izquierda</value>
+        <comment>Corner of the screen in the "Move to" submenu. Keep exactly one underscore mnemonic.</comment>
+  </data>
+    <data name="Tray_MoveTopRight" xml:space="preserve">
+    <value>Arriba a la _derecha</value>
+        <comment>Corner of the screen in the "Move to" submenu. Keep exactly one underscore mnemonic.</comment>
+  </data>
+    <data name="Tray_MoveBottomLeft" xml:space="preserve">
+    <value>Abajo a la i_zquierda</value>
+        <comment>Corner of the screen in the "Move to" submenu. Keep exactly one underscore mnemonic.</comment>
+  </data>
+    <data name="Tray_MoveBottomRight" xml:space="preserve">
+    <value>Abajo a la d_erecha</value>
+        <comment>Corner of the screen in the "Move to" submenu. Keep exactly one underscore mnemonic.</comment>
+  </data>
+    <data name="Tray_SizeHeader" xml:space="preserve">
+    <value>_Tamaño</value>
+        <comment>Header of a submenu in the menu of the floating window. The items are four sizes. Keep exactly one underscore mnemonic.</comment>
+  </data>
+    <data name="Tray_SizeSmall" xml:space="preserve">
+    <value>_Pequeño</value>
+        <comment>Size of the floating window in the "Size" submenu. Keep exactly one underscore mnemonic.</comment>
+  </data>
+    <data name="Tray_SizeMedium" xml:space="preserve">
+    <value>_Mediano</value>
+        <comment>Size of the floating window in the "Size" submenu. Keep exactly one underscore mnemonic.</comment>
+  </data>
+    <data name="Tray_SizeLarge" xml:space="preserve">
+    <value>_Grande</value>
+        <comment>Size of the floating window in the "Size" submenu. Keep exactly one underscore mnemonic.</comment>
+  </data>
+    <data name="Tray_SizeExtraLarge" xml:space="preserve">
+    <value>M_uy grande</value>
+        <comment>Size of the floating window in the "Size" submenu. Keep exactly one underscore mnemonic.</comment>
+  </data>
     <data name="Tray_SleepHeader" xml:space="preserve">
     <value>_Suspender dispositivo</value>
         <comment>Tray context menu item header. Keep exactly one underscore mnemonic.</comment>

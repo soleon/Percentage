@@ -53,6 +53,37 @@
                                  IsCheckable="True"
                                  Tag="{x:Static services:PowerMode.BestPerformance}" />
                 </ui:MenuItem>
+                <!-- These two are only for the menu of the floating window. -->
+                <ui:MenuItem x:Name="MoveMenuItem"
+                             x:FieldModifier="private"
+                             Margin="-1"
+                             Header="{loc:Localize Tray_MoveHeader}"
+                             Click="OnMoveMenuItemClick"
+                             Icon="{ui:SymbolIcon ArrowMove20}">
+                    <ui:MenuItem Header="{loc:Localize Tray_MoveTopLeft}"
+                                 Tag="4" />
+                    <ui:MenuItem Header="{loc:Localize Tray_MoveTopRight}"
+                                 Tag="5" />
+                    <ui:MenuItem Header="{loc:Localize Tray_MoveBottomLeft}"
+                                 Tag="7" />
+                    <ui:MenuItem Header="{loc:Localize Tray_MoveBottomRight}"
+                                 Tag="8" />
+                </ui:MenuItem>
+                <ui:MenuItem x:Name="SizeMenuItem"
+                             x:FieldModifier="private"
+                             Margin="-1"
+                             Header="{loc:Localize Tray_SizeHeader}"
+                             Click="OnSizeMenuItemClick"
+                             Icon="{ui:SymbolIcon Resize20}">
+                    <ui:MenuItem Header="{loc:Localize Tray_SizeSmall}"
+                                 Tag="24" />
+                    <ui:MenuItem Header="{loc:Localize Tray_SizeMedium}"
+                                 Tag="40" />
+                    <ui:MenuItem Header="{loc:Localize Tray_SizeLarge}"
+                                 Tag="64" />
+                    <ui:MenuItem Header="{loc:Localize Tray_SizeExtraLarge}"
+                                 Tag="96" />
+                </ui:MenuItem>
                 <ui:MenuItem Header="{loc:Localize Tray_SleepHeader}"
                              ToolTip="{loc:Localize Tray_SleepTooltip}"
                              Icon="{ui:SymbolIcon WeatherMoon20}"
