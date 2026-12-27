@@ -1,0 +1,90 @@
+<UserControl x:Class="Percentage.App.Controls.BatteryInformation"
+             x:ClassModifier="internal"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:loc="clr-namespace:Percentage.App.Localization">
+    <StackPanel>
+        <ui:Card Margin="0,0,0,5">
+            <StackPanel>
+                <DockPanel>
+                    <ui:TextBlock x:Name="PercentText"
+                                  x:FieldModifier="private"
+                                  FontTypography="TitleLarge"
+                                  Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                                  Margin="0,-6,20,0" />
+                    <StackPanel VerticalAlignment="Center">
+                        <ui:TextBlock x:Name="StatusText"
+                                      x:FieldModifier="private"
+                                      FontTypography="BodyStrong"
+                                      Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                        <ui:TextBlock x:Name="TimeText"
+                                      x:FieldModifier="private" />
+                    </StackPanel>
+                </DockPanel>
+                <ProgressBar x:Name="PercentBar"
+                             x:FieldModifier="private"
+                             AutomationProperties.Name="{loc:Localize Battery_Capacity}"
+                             Maximum="1"
+                             Margin="0,10,0,2" />
+            </StackPanel>
+        </ui:Card>
+        <ItemsControl x:Name="GroupList"
+                      x:FieldModifier="private"
+                      Focusable="False">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <ui:CardExpander AutomationProperties.Name="{Binding Title}"
+                                     IsExpanded="{Binding IsExpanded}">
+                        <ui:CardExpander.Icon>
+                            <ui:SymbolIcon Symbol="{Binding Symbol, Mode=OneTime}" />
+                        </ui:CardExpander.Icon>
+                        <ui:CardExpander.Header>
+                            <StackPanel VerticalAlignment="Center">
+                                <ui:TextBlock FontTypography="BodyStrong"
+                                              Text="{Binding Title}" />
+                                <!-- Stands in for the rows while they are hidden. -->
+                                <ui:TextBlock Text="{Binding Summary}">
+                                    <ui:TextBlock.Style>
+                                        <Style TargetType="ui:TextBlock"
+                                               BasedOn="{StaticResource {x:Type ui:TextBlock}}">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsExpanded}"
+                                                             Value="True">
+                                                    <Setter Property="Visibility"
+                                                            Value="Collapsed" />
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding Summary}"
+                                                             Value="">
+                                                    <Setter Property="Visibility"
+                                                            Value="Collapsed" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </ui:TextBlock.Style>
+                                </ui:TextBlock>
+                            </StackPanel>
+                        </ui:CardExpander.Header>
+                        <ItemsControl Focusable="False"
+                                      ItemsSource="{Binding Rows}">
+                            <ItemsControl.ItemTemplate>
+                                <!-- OneTime, because WPF keeps other bindings to a plain object in a static table. -->
+                                <DataTemplate>
+                                    <DockPanel Margin="0,4">
+                                        <!-- First, so that a narrow window wraps the name and not the value. -->
+                                        <ui:TextBlock DockPanel.Dock="Right"
+                                                      Text="{Binding Value, Mode=OneTime}"
+                                                      Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                                                      TextAlignment="Right"
+                                                      Margin="16,0,0,0" />
+                                        <ui:TextBlock Text="{Binding Name, Mode=OneTime}" />
+                                    </DockPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ui:CardExpander>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </StackPanel>
+</UserControl>

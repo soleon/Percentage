@@ -9,6 +9,49 @@
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
       mc:Ignorable="d"
       d:DesignWidth="400">
+    <Page.Resources>
+        <!-- One setting: the header is its name, the tag its description, and the content its control. -->
+        <Style TargetType="HeaderedContentControl">
+            <Setter Property="Focusable"
+                    Value="False" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="HeaderedContentControl">
+                        <DockPanel Margin="0,8">
+                            <ContentPresenter DockPanel.Dock="Right"
+                                              VerticalAlignment="Center"
+                                              Margin="16,0,0,0" />
+                            <StackPanel VerticalAlignment="Center">
+                                <ui:TextBlock Text="{Binding Header, RelativeSource={RelativeSource TemplatedParent}}"
+                                              Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                                <ui:TextBlock Text="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" />
+                            </StackPanel>
+                        </DockPanel>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!-- Screen readers skip the texts of the template above, so the switch passes them on. -->
+        <Style TargetType="ui:ToggleSwitch"
+               BasedOn="{StaticResource {x:Type ui:ToggleSwitch}}">
+            <Setter Property="AutomationProperties.Name"
+                    Value="{Binding Header, RelativeSource={RelativeSource AncestorType=HeaderedContentControl}}" />
+            <Setter Property="AutomationProperties.HelpText"
+                    Value="{Binding Tag, RelativeSource={RelativeSource AncestorType=HeaderedContentControl}}" />
+        </Style>
+        <!-- Stands in for the settings of a group while they are hidden. -->
+        <Style x:Key="GroupSummary"
+               TargetType="ui:TextBlock"
+               BasedOn="{StaticResource {x:Type ui:TextBlock}}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsExpanded, RelativeSource={RelativeSource AncestorType=ui:CardExpander}}"
+                             Value="True">
+                    <Setter Property="Visibility"
+                            Value="Collapsed" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </Page.Resources>
     <StackPanel>
 
         <!-- Auto start disabled warning -->
@@ -19,150 +62,133 @@
                     x:Name="AutoStartDisabledInfoBar"
                     x:FieldModifier="private" />
 
-        <!-- Language -->
-        <ui:CardControl Icon="{ui:SymbolIcon LocalLanguage20}">
-            <ui:CardControl.Header>
-                <StackPanel>
+        <ui:CardExpander Icon="{ui:SymbolIcon Settings20}"
+                         AutomationProperties.Name="{loc:Localize Settings_GroupGeneral}"
+                         IsExpanded="True">
+            <ui:CardExpander.Header>
+                <StackPanel VerticalAlignment="Center">
                     <ui:TextBlock FontTypography="BodyStrong"
-                                  Text="{loc:Localize Settings_LanguageHeader}" />
-                    <ui:TextBlock Text="{loc:Localize Settings_LanguageDescription}" />
+                                  Text="{loc:Localize Settings_GroupGeneral}" />
+                    <ui:TextBlock Style="{StaticResource GroupSummary}">
+                        <Run Text="{loc:Localize Settings_LanguageHeader}" /> &#xB7;
+                        <Run Text="{loc:Localize Settings_AutoStart}" /> &#xB7;
+                        <Run Text="{loc:Localize Settings_HideAtStartup}" /> &#xB7;
+                        <Run Text="{loc:Localize Settings_SendErrorReports}" />
+                    </ui:TextBlock>
                 </StackPanel>
-            </ui:CardControl.Header>
-            <ComboBox x:Name="LanguageComboBox"
-                      x:FieldModifier="private"
-                      DisplayMemberPath="NativeDisplayName"
-                      SelectedValuePath="CultureName"
-                      SelectedValue="{Binding Language, Source={x:Static properties:Settings.Default}, Mode=TwoWay}" />
-        </ui:CardControl>
+            </ui:CardExpander.Header>
+            <StackPanel>
+                <HeaderedContentControl Header="{loc:Localize Settings_LanguageHeader}"
+                                        Tag="{loc:Localize Settings_LanguageDescription}">
+                    <ComboBox x:Name="LanguageComboBox"
+                              x:FieldModifier="private"
+                              AutomationProperties.Name="{loc:Localize Settings_LanguageHeader}"
+                              AutomationProperties.HelpText="{loc:Localize Settings_LanguageDescription}"
+                              DisplayMemberPath="NativeDisplayName"
+                              SelectedValuePath="CultureName"
+                              SelectedValue="{Binding Language, Source={x:Static properties:Settings.Default}, Mode=TwoWay}" />
+                </HeaderedContentControl>
+                <HeaderedContentControl Header="{loc:Localize Settings_AutoStart}"
+                                        Tag="{loc:Localize Settings_AutoStartDescription}">
+                    <ui:ToggleSwitch x:Name="AutoStartToggleSwitch"
+                                     x:FieldModifier="private"
+                                     IsEnabled="False" />
+                </HeaderedContentControl>
+                <HeaderedContentControl Header="{loc:Localize Settings_HideAtStartup}"
+                                        Tag="{loc:Localize Settings_HideAtStartupDescription}">
+                    <ui:ToggleSwitch
+                        IsChecked="{Binding HideAtStartup, Source={x:Static properties:Settings.Default}, Mode=TwoWay}" />
+                </HeaderedContentControl>
+                <HeaderedContentControl Header="{loc:Localize Settings_SendErrorReports}"
+                                        Tag="{loc:Localize Settings_SendErrorReportsDescription}">
+                    <ui:ToggleSwitch
+                        IsChecked="{Binding SendErrorReports, Source={x:Static properties:Settings.Default}, Mode=TwoWay}" />
+                </HeaderedContentControl>
+            </StackPanel>
+        </ui:CardExpander>
 
-        <!-- Auto start -->
-        <ui:CardControl Icon="{ui:SymbolIcon CalendarPlay20}">
-            <ui:CardControl.Header>
-                <StackPanel>
+        <ui:CardExpander Icon="{ui:SymbolIcon PictureInPicture20}"
+                         AutomationProperties.Name="{loc:Localize Settings_GroupDisplay}">
+            <ui:CardExpander.Header>
+                <StackPanel VerticalAlignment="Center">
                     <ui:TextBlock FontTypography="BodyStrong"
-                                  Text="{loc:Localize Settings_AutoStart}" />
-                    <ui:TextBlock Text="{loc:Localize Settings_AutoStartDescription}" />
+                                  Text="{loc:Localize Settings_GroupDisplay}" />
+                    <ui:TextBlock Style="{StaticResource GroupSummary}">
+                        <Run Text="{loc:Localize Settings_BatteryDisplay}" /> &#xB7;
+                        <Run Text="{loc:Localize Settings_FloatingWindowShowsTime}" /> &#xB7;
+                        <Run Text="{loc:Localize Settings_ShowFullAsNumber}" /> &#xB7;
+                        <Run Text="{loc:Localize Settings_ShowPercentSign}" />
+                    </ui:TextBlock>
                 </StackPanel>
-            </ui:CardControl.Header>
-            <ui:ToggleSwitch x:Name="AutoStartToggleSwitch"
-                             x:FieldModifier="private"
-                             IsEnabled="False" />
-        </ui:CardControl>
+            </ui:CardExpander.Header>
+            <StackPanel>
+                <HeaderedContentControl Header="{loc:Localize Settings_BatteryDisplay}"
+                                        Tag="{loc:Localize Settings_BatteryDisplayDescription}">
+                    <ComboBox AutomationProperties.Name="{loc:Localize Settings_BatteryDisplay}"
+                              AutomationProperties.HelpText="{loc:Localize Settings_BatteryDisplayDescription}"
+                              SelectedValuePath="Tag"
+                              SelectedValue="{Binding BatteryDisplay, Source={x:Static properties:Settings.Default}, Mode=TwoWay}">
+                        <ComboBoxItem Content="{loc:Localize Settings_BatteryDisplayTrayIcon}"
+                                      Tag="{x:Static services:BatteryDisplay.TrayIcon}" />
+                        <ComboBoxItem Content="{loc:Localize Settings_BatteryDisplayFloatingWindow}"
+                                      Tag="{x:Static services:BatteryDisplay.FloatingWindow}" />
+                        <ComboBoxItem Content="{loc:Localize Settings_BatteryDisplayBoth}"
+                                      Tag="{x:Static services:BatteryDisplay.Both}" />
+                    </ComboBox>
+                </HeaderedContentControl>
+                <HeaderedContentControl Header="{loc:Localize Settings_FloatingWindowShowsTime}"
+                                        Tag="{loc:Localize Settings_FloatingWindowShowsTimeDescription}">
+                    <ui:ToggleSwitch
+                        IsChecked="{Binding FloatingWindowShowsTime, Source={x:Static properties:Settings.Default}, Mode=TwoWay}" />
+                </HeaderedContentControl>
+                <HeaderedContentControl Header="{loc:Localize Settings_ShowFullAsNumber}"
+                                        Tag="{loc:Localize Settings_ShowFullAsNumberDescription}">
+                    <ui:ToggleSwitch
+                        IsChecked="{Binding ShowFullAsNumber, Source={x:Static properties:Settings.Default}, Mode=TwoWay}" />
+                </HeaderedContentControl>
+                <HeaderedContentControl Header="{loc:Localize Settings_ShowPercentSign}"
+                                        Tag="{loc:Localize Settings_ShowPercentSignDescription}">
+                    <ui:ToggleSwitch
+                        IsChecked="{Binding ShowPercentSign, Source={x:Static properties:Settings.Default}, Mode=TwoWay}" />
+                </HeaderedContentControl>
+            </StackPanel>
+        </ui:CardExpander>
 
-        <!-- Hide at startup -->
-        <ui:CardControl Icon="{ui:SymbolIcon SlideHide20}">
-            <ui:CardControl.Header>
-                <StackPanel>
+        <ui:CardExpander Icon="{ui:SymbolIcon CursorClick20}"
+                         AutomationProperties.Name="{loc:Localize Settings_GroupClicks}">
+            <ui:CardExpander.Header>
+                <StackPanel VerticalAlignment="Center">
                     <ui:TextBlock FontTypography="BodyStrong"
-                                  Text="{loc:Localize Settings_HideAtStartup}" />
-                    <ui:TextBlock Text="{loc:Localize Settings_HideAtStartupDescription}" />
+                                  Text="{loc:Localize Settings_GroupClicks}" />
+                    <ui:TextBlock Style="{StaticResource GroupSummary}">
+                        <Run Text="{loc:Localize Settings_DoubleClickActivation}" /> &#xB7;
+                        <Run Text="{loc:Localize Settings_ClickOpensPowerSettings}" /> &#xB7;
+                        <Run Text="{loc:Localize Settings_ShutDownWithoutConfirmation}" />
+                    </ui:TextBlock>
                 </StackPanel>
-            </ui:CardControl.Header>
-            <ui:ToggleSwitch
-                IsChecked="{Binding HideAtStartup, Source={x:Static properties:Settings.Default}, Mode=TwoWay}" />
-        </ui:CardControl>
-
-        <!-- Tray icon, floating window, or both -->
-        <ui:CardControl Icon="{ui:SymbolIcon PictureInPicture20}">
-            <ui:CardControl.Header>
-                <StackPanel>
-                    <ui:TextBlock FontTypography="BodyStrong"
-                                  Text="{loc:Localize Settings_BatteryDisplay}" />
-                    <ui:TextBlock Text="{loc:Localize Settings_BatteryDisplayDescription}" />
-                </StackPanel>
-            </ui:CardControl.Header>
-            <ComboBox AutomationProperties.Name="{loc:Localize Settings_BatteryDisplay}"
-                      SelectedValuePath="Tag"
-                      SelectedValue="{Binding BatteryDisplay, Source={x:Static properties:Settings.Default}, Mode=TwoWay}">
-                <ComboBoxItem Content="{loc:Localize Settings_BatteryDisplayTrayIcon}"
-                              Tag="{x:Static services:BatteryDisplay.TrayIcon}" />
-                <ComboBoxItem Content="{loc:Localize Settings_BatteryDisplayFloatingWindow}"
-                              Tag="{x:Static services:BatteryDisplay.FloatingWindow}" />
-                <ComboBoxItem Content="{loc:Localize Settings_BatteryDisplayBoth}"
-                              Tag="{x:Static services:BatteryDisplay.Both}" />
-            </ComboBox>
-        </ui:CardControl>
-
-        <!-- Remaining time in the floating window -->
-        <ui:CardControl Icon="{ui:SymbolIcon Clock20}">
-            <ui:CardControl.Header>
-                <StackPanel>
-                    <ui:TextBlock FontTypography="BodyStrong"
-                                  Text="{loc:Localize Settings_FloatingWindowShowsTime}" />
-                    <ui:TextBlock Text="{loc:Localize Settings_FloatingWindowShowsTimeDescription}" />
-                </StackPanel>
-            </ui:CardControl.Header>
-            <ui:ToggleSwitch
-                IsChecked="{Binding FloatingWindowShowsTime, Source={x:Static properties:Settings.Default}, Mode=TwoWay}" />
-        </ui:CardControl>
-
-        <!-- Show 100 instead of the full-battery symbol -->
-        <ui:CardControl Icon="{ui:SymbolIcon Battery1020}">
-            <ui:CardControl.Header>
-                <StackPanel>
-                    <ui:TextBlock FontTypography="BodyStrong"
-                                  Text="{loc:Localize Settings_ShowFullAsNumber}" />
-                    <ui:TextBlock Text="{loc:Localize Settings_ShowFullAsNumberDescription}" />
-                </StackPanel>
-            </ui:CardControl.Header>
-            <ui:ToggleSwitch
-                IsChecked="{Binding ShowFullAsNumber, Source={x:Static properties:Settings.Default}, Mode=TwoWay}" />
-        </ui:CardControl>
-
-        <!-- Show 87% instead of 87. SymbolIcon cannot show TextPercent20, because its code is above FFFF. -->
-        <ui:CardControl Icon="{ui:FontIcon &#xF093E;, FontFamily={StaticResource FluentSystemIcons}}">
-            <ui:CardControl.Header>
-                <StackPanel>
-                    <ui:TextBlock FontTypography="BodyStrong"
-                                  Text="{loc:Localize Settings_ShowPercentSign}" />
-                    <ui:TextBlock Text="{loc:Localize Settings_ShowPercentSignDescription}" />
-                </StackPanel>
-            </ui:CardControl.Header>
-            <ui:ToggleSwitch
-                IsChecked="{Binding ShowPercentSign, Source={x:Static properties:Settings.Default}, Mode=TwoWay}" />
-        </ui:CardControl>
-
-        <!-- Double click tray icon to activate main UI -->
-        <ui:CardControl Icon="{ui:SymbolIcon CursorClick20}">
-            <ui:CardControl.Header>
-                <StackPanel>
-                    <ui:TextBlock FontTypography="BodyStrong"
-                                  Text="{loc:Localize Settings_DoubleClickActivation}" />
-                    <ui:TextBlock Text="{loc:Localize Settings_DoubleClickActivationDescription}" />
-                </StackPanel>
-            </ui:CardControl.Header>
-            <ui:ToggleSwitch
-                IsChecked="{Binding DoubleClickActivation, Source={x:Static properties:Settings.Default}, Mode=TwoWay}" />
-        </ui:CardControl>
-
-        <!-- Click opens the Windows settings -->
-        <ui:CardControl Icon="{ui:SymbolIcon WindowSettings20}">
-            <ui:CardControl.Header>
-                <StackPanel>
-                    <ui:TextBlock FontTypography="BodyStrong"
-                                  Text="{loc:Localize Settings_ClickOpensPowerSettings}" />
-                    <ui:TextBlock Text="{loc:Localize Settings_ClickOpensPowerSettingsDescription}" />
-                </StackPanel>
-            </ui:CardControl.Header>
-            <ui:ToggleSwitch
-                IsChecked="{Binding ClickOpensPowerSettings, Source={x:Static properties:Settings.Default}, Mode=TwoWay}" />
-        </ui:CardControl>
-
-        <!-- Shut down without confirmation -->
-        <ui:CardControl Icon="{ui:SymbolIcon Power20}">
-            <ui:CardControl.Header>
-                <StackPanel>
-                    <ui:TextBlock FontTypography="BodyStrong"
-                                  Text="{loc:Localize Settings_ShutDownWithoutConfirmation}" />
-                    <ui:TextBlock Text="{loc:Localize Settings_ShutDownWithoutConfirmationDescription}" />
-                </StackPanel>
-            </ui:CardControl.Header>
-            <ui:ToggleSwitch
-                IsChecked="{Binding ShutDownWithoutConfirmation, Source={x:Static properties:Settings.Default}, Mode=TwoWay}" />
-        </ui:CardControl>
+            </ui:CardExpander.Header>
+            <StackPanel>
+                <HeaderedContentControl Header="{loc:Localize Settings_DoubleClickActivation}"
+                                        Tag="{loc:Localize Settings_DoubleClickActivationDescription}">
+                    <ui:ToggleSwitch
+                        IsChecked="{Binding DoubleClickActivation, Source={x:Static properties:Settings.Default}, Mode=TwoWay}" />
+                </HeaderedContentControl>
+                <HeaderedContentControl Header="{loc:Localize Settings_ClickOpensPowerSettings}"
+                                        Tag="{loc:Localize Settings_ClickOpensPowerSettingsDescription}">
+                    <ui:ToggleSwitch
+                        IsChecked="{Binding ClickOpensPowerSettings, Source={x:Static properties:Settings.Default}, Mode=TwoWay}" />
+                </HeaderedContentControl>
+                <HeaderedContentControl Header="{loc:Localize Settings_ShutDownWithoutConfirmation}"
+                                        Tag="{loc:Localize Settings_ShutDownWithoutConfirmationDescription}">
+                    <ui:ToggleSwitch
+                        IsChecked="{Binding ShutDownWithoutConfirmation, Source={x:Static properties:Settings.Default}, Mode=TwoWay}" />
+                </HeaderedContentControl>
+            </StackPanel>
+        </ui:CardExpander>
 
         <!-- Open system power settings -->
         <ui:CardControl Icon="{ui:SymbolIcon FlashSettings20}"
+                        AutomationProperties.Name="{loc:Localize Settings_PowerAndBattery}"
                         Content="{ui:SymbolIcon Open20}"
                         Click="OnSystemPowerSettingsClick">
             <ui:CardControl.Header>
@@ -172,20 +198,6 @@
                     <ui:TextBlock Text="{loc:Localize Settings_PowerAndBatteryDescription}" />
                 </StackPanel>
             </ui:CardControl.Header>
-        </ui:CardControl>
-
-        <!-- Send error reports automatically -->
-        <ui:CardControl Icon="{ui:SymbolIcon Send20}">
-            <ui:CardControl.Header>
-                <StackPanel>
-                    <ui:TextBlock FontTypography="BodyStrong"
-                                  Text="{loc:Localize Settings_SendErrorReports}" />
-                    <ui:TextBlock Text="{loc:Localize Settings_SendErrorReportsDescription}"
-                                  TextWrapping="Wrap" />
-                </StackPanel>
-            </ui:CardControl.Header>
-            <ui:ToggleSwitch
-                IsChecked="{Binding SendErrorReports, Source={x:Static properties:Settings.Default}, Mode=TwoWay}" />
         </ui:CardControl>
 
         <!-- Reset all settings button -->

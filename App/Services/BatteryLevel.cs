@@ -85,6 +85,9 @@ internal sealed class BatteryLevel : BatteryLook
 
     [JsonIgnore] public string DisplayName => string.IsNullOrWhiteSpace(Name) ? DefaultName : Name;
 
+    /// <summary>The name of the level, which screen readers read out for its card.</summary>
+    public override string ToString() => DisplayName;
+
     [JsonIgnore]
     public string Rule => string.Format(CultureInfo.CurrentCulture,
         IsChargingLevel ? Strings.Levels_ChargesToRule : Strings.Levels_DropsToRule, Percent);

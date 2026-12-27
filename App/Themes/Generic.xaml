@@ -4,8 +4,8 @@
                     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
                     xmlns:data="clr-namespace:Codify.System.Windows.Data;assembly=Codify.System.Windows"
                     xmlns:loc="clr-namespace:Percentage.App.Localization">
-    <Style TargetType="controls:KeyValueItemsControl"
-           x:Key="{x:Type controls:KeyValueItemsControl}"
+    <Style TargetType="controls:ApplicationInformation"
+           x:Key="{x:Type controls:ApplicationInformation}"
            BasedOn="{StaticResource {x:Type ItemsControl}}">
         <Setter Property="Grid.IsSharedSizeScope"
                 Value="True" />
@@ -25,20 +25,6 @@
                                       Text="{Binding Value}"
                                       Margin="0,5" />
                     </Grid>
-                </DataTemplate>
-            </Setter.Value>
-        </Setter>
-    </Style>
-    <Style TargetType="controls:BatteryInformation"
-           x:Key="{x:Type controls:BatteryInformation}"
-           BasedOn="{StaticResource {x:Type controls:KeyValueItemsControl}}">
-        <Setter Property="ItemTemplate">
-            <Setter.Value>
-                <DataTemplate>
-                    <ui:CardControl Icon="{Binding Value.SymbolIcon}"
-                                    Header="{Binding Key}">
-                        <ui:TextBlock Text="{Binding Value.Value}" />
-                    </ui:CardControl>
                 </DataTemplate>
             </Setter.Value>
         </Setter>

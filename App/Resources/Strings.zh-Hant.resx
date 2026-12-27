@@ -410,6 +410,90 @@
     <value>電池健康度</value>
         <comment>Label for the battery health row on the Details page.</comment>
   </data>
+    <data name="Battery_PowerSupply" xml:space="preserve">
+    <value>電源供應器</value>
+        <comment>Label of a row on the Details page. The values are PowerSupplySufficient and PowerSupplyTooWeak.</comment>
+  </data>
+    <data name="Battery_PowerSupplySufficient" xml:space="preserve">
+    <value>功率充足</value>
+        <comment>Value of PowerSupply: the charger is strong enough.</comment>
+  </data>
+    <data name="Battery_PowerSupplyTooWeak" xml:space="preserve">
+    <value>功率不足</value>
+        <comment>Value of PowerSupply: the device loses charge although it is plugged in.</comment>
+  </data>
+    <data name="Battery_EnergySaver" xml:space="preserve">
+    <value>節能模式</value>
+        <comment>Label of a row on the Details page. The Windows feature that saves energy. The values are EnergySaverOn and EnergySaverOff.</comment>
+  </data>
+    <data name="Battery_EnergySaverOn" xml:space="preserve">
+    <value>開啟</value>
+        <comment>Value of EnergySaver.</comment>
+  </data>
+    <data name="Battery_EnergySaverOff" xml:space="preserve">
+    <value>關閉</value>
+        <comment>Value of EnergySaver.</comment>
+  </data>
+    <data name="Battery_Voltage" xml:space="preserve">
+    <value>電壓</value>
+        <comment>Label of a row on the Details page. The voltage of the battery at the moment.</comment>
+  </data>
+    <data name="Battery_Temperature" xml:space="preserve">
+    <value>溫度</value>
+        <comment>Label of a row on the Details page. The temperature of the battery.</comment>
+  </data>
+    <data name="Battery_CycleCount" xml:space="preserve">
+    <value>充電循環次數</value>
+        <comment>Label of a row on the Details page. How often the battery has been charged and used up.</comment>
+  </data>
+    <data name="Battery_Chemistry" xml:space="preserve">
+    <value>電池類型</value>
+        <comment>Label of a row on the Details page. The chemistry of the battery, for example Li-ion.</comment>
+  </data>
+    <data name="Battery_Manufacturer" xml:space="preserve">
+    <value>製造商</value>
+        <comment>Label of a row on the Details page. The manufacturer of the battery.</comment>
+  </data>
+    <data name="Battery_Model" xml:space="preserve">
+    <value>型號</value>
+        <comment>Label of a row on the Details page. The model name of the battery.</comment>
+  </data>
+    <data name="Battery_SerialNumber" xml:space="preserve">
+    <value>序號</value>
+        <comment>Label of a row on the Details page. The serial number of the battery.</comment>
+  </data>
+    <data name="Battery_ManufactureDate" xml:space="preserve">
+    <value>製造日期</value>
+        <comment>Label of a row on the Details page. The day on which the battery was made.</comment>
+  </data>
+    <data name="Battery_LowLevel" xml:space="preserve">
+    <value>低電量水準（製造商）</value>
+        <comment>Label of a row on the Details page. The charge in mWh at which Windows warns of a low battery unless the user changed it, as set by the manufacturer. Not the level Low of this app.</comment>
+  </data>
+    <data name="Battery_CriticalLevel" xml:space="preserve">
+    <value>嚴重低電量水準（製造商）</value>
+        <comment>Label of a row on the Details page. The charge in mWh at which Windows warns of a critical battery unless the user changed it, as set by the manufacturer. Not the level Critical of this app.</comment>
+  </data>
+    <data name="Battery_ReservedCapacity" xml:space="preserve">
+    <value>保留容量</value>
+        <comment>Label of a row on the Details page. The charge in mWh that the battery keeps back and does not count.</comment>
+  </data>
+    <data name="Battery_GroupPower" xml:space="preserve">
+    <value>電源</value>
+        <comment>Name of a group of rows on the Details page: charge rate, power line status, power supply and energy saver.</comment>
+  </data>
+    <data name="Battery_GroupCapacity" xml:space="preserve">
+    <value>容量與健康度</value>
+        <comment>Name of a group of rows on the Details page: battery health, battery time when full and the capacities.</comment>
+  </data>
+    <data name="Battery_GroupAbout" xml:space="preserve">
+    <value>關於此電池</value>
+        <comment>Name of the group of rows on the Details page with what the battery reports about itself, such as its manufacturer and model.</comment>
+  </data>
+    <data name="Battery_GroupNumbered" xml:space="preserve">
+    <value>電池 {0}</value>
+        <comment>Name of the same group on a PC with two or more batteries. {0} is the number of the battery.</comment>
+  </data>
     <data name="Battery_Capacity" xml:space="preserve">
     <value>電池電量</value>
         <comment>Label for the current battery percentage row on the Details page.</comment>
@@ -801,6 +885,18 @@
     <data name="Settings_ClickOpensPowerSettingsDescription" xml:space="preserve">
     <value>按一下系統匣圖示或浮動視窗時開啟 Windows 設定，而不是電池詳細資料</value>
         <comment>Description below the switch for the battery settings of Windows.</comment>
+  </data>
+    <data name="Settings_GroupGeneral" xml:space="preserve">
+    <value>一般</value>
+        <comment>Name of a group on the Settings page: language, auto start, hide at startup and error reports.</comment>
+  </data>
+    <data name="Settings_GroupDisplay" xml:space="preserve">
+    <value>系統匣圖示與浮動視窗</value>
+        <comment>Name of a group on the Settings page: where the percentage is shown and how it looks.</comment>
+  </data>
+    <data name="Settings_GroupClicks" xml:space="preserve">
+    <value>點按與系統匣選單</value>
+        <comment>Name of a group on the Settings page: what clicks on the tray icon do, and shutting down from its menu.</comment>
   </data>
     <data name="Levels_Alarm" xml:space="preserve">
     <value>警報</value>

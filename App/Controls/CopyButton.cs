@@ -54,7 +54,8 @@ public class CopyButton : Button
             try
             {
                 Clipboard.SetText(targetStringValue);
-                snackbarService?.Show(Strings.Copy_CopiedTitle, targetStringValue, ControlAppearance.Success);
+                // Without the text: all battery details would cover the page.
+                snackbarService?.Show(Strings.Copy_CopiedTitle, string.Empty, ControlAppearance.Success);
             }
             catch (COMException e)
             {

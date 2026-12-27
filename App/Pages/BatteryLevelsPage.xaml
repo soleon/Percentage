@@ -8,7 +8,8 @@
     <StackPanel>
 
         <!-- Global look -->
-        <ui:CardExpander x:Name="GlobalExpander"
+        <ui:CardExpander AutomationProperties.Name="{loc:Localize Levels_GlobalLook}"
+                         x:Name="GlobalExpander"
                          x:FieldModifier="private">
             <ui:CardExpander.Header>
                 <DockPanel>
@@ -25,6 +26,7 @@
 
         <!-- Look while charging -->
         <ui:CardExpander Margin="0,0,0,24"
+                         AutomationProperties.Name="{loc:Localize Settings_LevelCharging}"
                          x:Name="ChargingExpander"
                          x:FieldModifier="private">
             <ui:CardExpander.Header>

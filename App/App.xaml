@@ -18,6 +18,14 @@
             </Style>
             <Style TargetType="ui:CardExpander"
                    BasedOn="{StaticResource DefaultUiCardExpanderStyle}">
+                <Style.Resources>
+                    <!-- The keyboard goes to this button inside the expander, and WPF-UI gives it no name. -->
+                    <Style TargetType="ToggleButton"
+                           BasedOn="{StaticResource {x:Type ToggleButton}}">
+                        <Setter Property="AutomationProperties.Name"
+                                Value="{Binding (AutomationProperties.Name), RelativeSource={RelativeSource TemplatedParent}}" />
+                    </Style>
+                </Style.Resources>
                 <Setter Property="Margin"
                         Value="0,0,0,5" />
             </Style>

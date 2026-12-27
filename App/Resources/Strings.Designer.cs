@@ -254,6 +254,33 @@ namespace Percentage.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Battery Type.
+        /// </summary>
+        public static string Battery_Chemistry {
+            get {
+                return ResourceManager.GetString("Battery_Chemistry", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Critical Level (Manufacturer).
+        /// </summary>
+        public static string Battery_CriticalLevel {
+            get {
+                return ResourceManager.GetString("Battery_CriticalLevel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Charge Cycles.
+        /// </summary>
+        public static string Battery_CycleCount {
+            get {
+                return ResourceManager.GetString("Battery_CycleCount", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Design Capacity.
         /// </summary>
         public static string Battery_DesignCapacity {
@@ -262,6 +289,33 @@ namespace Percentage.App.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Energy Saver.
+        /// </summary>
+        public static string Battery_EnergySaver {
+            get {
+                return ResourceManager.GetString("Battery_EnergySaver", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Off.
+        /// </summary>
+        public static string Battery_EnergySaverOff {
+            get {
+                return ResourceManager.GetString("Battery_EnergySaverOff", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to On.
+        /// </summary>
+        public static string Battery_EnergySaverOn {
+            get {
+                return ResourceManager.GetString("Battery_EnergySaverOn", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Full Charge Capacity.
         /// </summary>
@@ -281,6 +335,42 @@ namespace Percentage.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Low Level (Manufacturer).
+        /// </summary>
+        public static string Battery_LowLevel {
+            get {
+                return ResourceManager.GetString("Battery_LowLevel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Manufacture Date.
+        /// </summary>
+        public static string Battery_ManufactureDate {
+            get {
+                return ResourceManager.GetString("Battery_ManufactureDate", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Manufacturer.
+        /// </summary>
+        public static string Battery_Manufacturer {
+            get {
+                return ResourceManager.GetString("Battery_Manufacturer", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Model.
+        /// </summary>
+        public static string Battery_Model {
+            get {
+                return ResourceManager.GetString("Battery_Model", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Power Line Status.
         /// </summary>
         public static string Battery_PowerLineStatus {
@@ -290,6 +380,33 @@ namespace Percentage.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Power Supply.
+        /// </summary>
+        public static string Battery_PowerSupply {
+            get {
+                return ResourceManager.GetString("Battery_PowerSupply", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Sufficient.
+        /// </summary>
+        public static string Battery_PowerSupplySufficient {
+            get {
+                return ResourceManager.GetString("Battery_PowerSupplySufficient", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Too Weak.
+        /// </summary>
+        public static string Battery_PowerSupplyTooWeak {
+            get {
+                return ResourceManager.GetString("Battery_PowerSupplyTooWeak", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Remaining Charge Capacity.
         /// </summary>
         public static string Battery_RemainingChargeCapacity {
@@ -298,6 +415,60 @@ namespace Percentage.App.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Reserved Capacity.
+        /// </summary>
+        public static string Battery_ReservedCapacity {
+            get {
+                return ResourceManager.GetString("Battery_ReservedCapacity", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Power.
+        /// </summary>
+        public static string Battery_GroupPower {
+            get {
+                return ResourceManager.GetString("Battery_GroupPower", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Capacity and health.
+        /// </summary>
+        public static string Battery_GroupCapacity {
+            get {
+                return ResourceManager.GetString("Battery_GroupCapacity", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to About this battery.
+        /// </summary>
+        public static string Battery_GroupAbout {
+            get {
+                return ResourceManager.GetString("Battery_GroupAbout", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Battery {0}.
+        /// </summary>
+        public static string Battery_GroupNumbered {
+            get {
+                return ResourceManager.GetString("Battery_GroupNumbered", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Serial Number.
+        /// </summary>
+        public static string Battery_SerialNumber {
+            get {
+                return ResourceManager.GetString("Battery_SerialNumber", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Battery Status.
         /// </summary>
@@ -325,6 +496,15 @@ namespace Percentage.App.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Temperature.
+        /// </summary>
+        public static string Battery_Temperature {
+            get {
+                return ResourceManager.GetString("Battery_Temperature", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Battery Time.
         /// </summary>
@@ -397,6 +577,15 @@ namespace Percentage.App.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Voltage.
+        /// </summary>
+        public static string Battery_Voltage {
+            get {
+                return ResourceManager.GetString("Battery_Voltage", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Copy.
         /// </summary>
@@ -985,6 +1174,33 @@ namespace Percentage.App.Resources {
         public static string Settings_ClickOpensPowerSettingsDescription {
             get {
                 return ResourceManager.GetString("Settings_ClickOpensPowerSettingsDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to General.
+        /// </summary>
+        public static string Settings_GroupGeneral {
+            get {
+                return ResourceManager.GetString("Settings_GroupGeneral", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tray icon and floating window.
+        /// </summary>
+        public static string Settings_GroupDisplay {
+            get {
+                return ResourceManager.GetString("Settings_GroupDisplay", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Clicks and tray menu.
+        /// </summary>
+        public static string Settings_GroupClicks {
+            get {
+                return ResourceManager.GetString("Settings_GroupClicks", resourceCulture);
             }
         }
         

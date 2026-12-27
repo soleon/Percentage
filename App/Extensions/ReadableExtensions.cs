@@ -10,8 +10,8 @@ internal static class ReadableExtensions
     ///     Formats a 0.0 - 1.0 fraction as a localised percentage, without the invisible Arabic letter
     ///     mark (U+061C) that .NET adds in Arabic, because WPF draws it as a box.
     /// </summary>
-    internal static string GetReadablePercent(double fraction) =>
-        fraction.ToString("P", CultureInfo.CurrentCulture).Replace("\u061C", string.Empty);
+    internal static string GetReadablePercent(double fraction, string format = "P") =>
+        fraction.ToString(format, CultureInfo.CurrentCulture).Replace("\u061C", string.Empty);
 
     /// <summary>
     ///     Formats a charge rate, without the Arabic letter mark that .NET adds before the minus sign.

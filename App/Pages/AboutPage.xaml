@@ -12,6 +12,7 @@
       d:DesignWidth="400">
     <StackPanel>
         <ui:CardExpander Icon="{ui:SymbolIcon AppGeneric20}"
+                         AutomationProperties.Name="{loc:Localize About_AppInfo}"
                          IsExpanded="True">
             <ui:CardExpander.Header>
                 <DockPanel>
@@ -25,6 +26,7 @@
                                              x:FieldModifier="private" />
         </ui:CardExpander>
         <ui:CardExpander Icon="{ui:SymbolIcon Mail20}"
+                         AutomationProperties.Name="{loc:Localize About_SendFeedback}"
                          Header="{loc:Localize About_SendFeedback}">
             <StackPanel x:Name="FeedbackPanel"
                         x:FieldModifier="private">

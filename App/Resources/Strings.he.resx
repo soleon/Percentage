@@ -410,8 +410,92 @@
     <value>בריאות הסוללה</value>
         <comment>Label for the battery health row on the Details page.</comment>
   </data>
+    <data name="Battery_PowerSupply" xml:space="preserve">
+    <value>ספק כוח</value>
+        <comment>Label of a row on the Details page. The values are PowerSupplySufficient and PowerSupplyTooWeak.</comment>
+  </data>
+    <data name="Battery_PowerSupplySufficient" xml:space="preserve">
+    <value>מספיק</value>
+        <comment>Value of PowerSupply: the charger is strong enough.</comment>
+  </data>
+    <data name="Battery_PowerSupplyTooWeak" xml:space="preserve">
+    <value>חלש מדי</value>
+        <comment>Value of PowerSupply: the device loses charge although it is plugged in.</comment>
+  </data>
+    <data name="Battery_EnergySaver" xml:space="preserve">
+    <value>חיסכון באנרגיה</value>
+        <comment>Label of a row on the Details page. The Windows feature that saves energy. The values are EnergySaverOn and EnergySaverOff.</comment>
+  </data>
+    <data name="Battery_EnergySaverOn" xml:space="preserve">
+    <value>פועל</value>
+        <comment>Value of EnergySaver.</comment>
+  </data>
+    <data name="Battery_EnergySaverOff" xml:space="preserve">
+    <value>כבוי</value>
+        <comment>Value of EnergySaver.</comment>
+  </data>
+    <data name="Battery_Voltage" xml:space="preserve">
+    <value>מתח</value>
+        <comment>Label of a row on the Details page. The voltage of the battery at the moment.</comment>
+  </data>
+    <data name="Battery_Temperature" xml:space="preserve">
+    <value>טמפרטורה</value>
+        <comment>Label of a row on the Details page. The temperature of the battery.</comment>
+  </data>
+    <data name="Battery_CycleCount" xml:space="preserve">
+    <value>מחזורי טעינה</value>
+        <comment>Label of a row on the Details page. How often the battery has been charged and used up.</comment>
+  </data>
+    <data name="Battery_Chemistry" xml:space="preserve">
+    <value>סוג הסוללה</value>
+        <comment>Label of a row on the Details page. The chemistry of the battery, for example Li-ion.</comment>
+  </data>
+    <data name="Battery_Manufacturer" xml:space="preserve">
+    <value>יצרן</value>
+        <comment>Label of a row on the Details page. The manufacturer of the battery.</comment>
+  </data>
+    <data name="Battery_Model" xml:space="preserve">
+    <value>דגם</value>
+        <comment>Label of a row on the Details page. The model name of the battery.</comment>
+  </data>
+    <data name="Battery_SerialNumber" xml:space="preserve">
+    <value>מספר סידורי</value>
+        <comment>Label of a row on the Details page. The serial number of the battery.</comment>
+  </data>
+    <data name="Battery_ManufactureDate" xml:space="preserve">
+    <value>תאריך ייצור</value>
+        <comment>Label of a row on the Details page. The day on which the battery was made.</comment>
+  </data>
+    <data name="Battery_LowLevel" xml:space="preserve">
+    <value>רמה נמוכה לפי היצרן</value>
+        <comment>Label of a row on the Details page. The charge in mWh at which Windows warns of a low battery unless the user changed it, as set by the manufacturer. Not the level Low of this app.</comment>
+  </data>
+    <data name="Battery_CriticalLevel" xml:space="preserve">
+    <value>רמה קריטית לפי היצרן</value>
+        <comment>Label of a row on the Details page. The charge in mWh at which Windows warns of a critical battery unless the user changed it, as set by the manufacturer. Not the level Critical of this app.</comment>
+  </data>
+    <data name="Battery_ReservedCapacity" xml:space="preserve">
+    <value>קיבולת שמורה</value>
+        <comment>Label of a row on the Details page. The charge in mWh that the battery keeps back and does not count.</comment>
+  </data>
+    <data name="Battery_GroupPower" xml:space="preserve">
+    <value>צריכת חשמל</value>
+        <comment>Name of a group of rows on the Details page: charge rate, power line status, power supply and energy saver.</comment>
+  </data>
+    <data name="Battery_GroupCapacity" xml:space="preserve">
+    <value>קיבולת ובריאות</value>
+        <comment>Name of a group of rows on the Details page: battery health, battery time when full and the capacities.</comment>
+  </data>
+    <data name="Battery_GroupAbout" xml:space="preserve">
+    <value>אודות הסוללה</value>
+        <comment>Name of the group of rows on the Details page with what the battery reports about itself, such as its manufacturer and model.</comment>
+  </data>
+    <data name="Battery_GroupNumbered" xml:space="preserve">
+    <value>סוללה {0}</value>
+        <comment>Name of the same group on a PC with two or more batteries. {0} is the number of the battery.</comment>
+  </data>
     <data name="Battery_Capacity" xml:space="preserve">
-    <value>מתח הסוללה</value>
+    <value>רמת הסוללה</value>
         <comment>Label for the current battery percentage row on the Details page.</comment>
   </data>
     <data name="Battery_Status" xml:space="preserve">
@@ -759,7 +843,7 @@
         <comment>Description below the "Show 100 when full" toggle.</comment>
   </data>
     <data name="Settings_ShowPercentSign" xml:space="preserve">
-    <value>הצג סימן %</value>
+    <value>הצג סימן %&#x200F;</value>
         <comment>Header of the toggle card on the Settings page that adds a percent sign to the number in the tray icon.</comment>
   </data>
     <data name="Settings_ShowPercentSignDescription" xml:space="preserve">
@@ -801,6 +885,18 @@
     <data name="Settings_ClickOpensPowerSettingsDescription" xml:space="preserve">
     <value>לחיצה על אייקון המגש או על החלון הצף פותחת את הגדרות המערכת במקום את פרטי הסוללה</value>
         <comment>Description below the switch for the battery settings of Windows.</comment>
+  </data>
+    <data name="Settings_GroupGeneral" xml:space="preserve">
+    <value>כללי</value>
+        <comment>Name of a group on the Settings page: language, auto start, hide at startup and error reports.</comment>
+  </data>
+    <data name="Settings_GroupDisplay" xml:space="preserve">
+    <value>אייקון המגש והחלון הצף</value>
+        <comment>Name of a group on the Settings page: where the percentage is shown and how it looks.</comment>
+  </data>
+    <data name="Settings_GroupClicks" xml:space="preserve">
+    <value>לחיצות ותפריט המגש</value>
+        <comment>Name of a group on the Settings page: what clicks on the tray icon do, and shutting down from its menu.</comment>
   </data>
     <data name="Levels_Alarm" xml:space="preserve">
     <value>התראה קולית</value>
