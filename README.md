@@ -83,6 +83,8 @@ on the "Settings" page:
 
 <img src="docs/images/floating-window.png" width="500" alt="Floating window showing 72% and 4:10 remaining, with the battery details below it">
 
+<img src="docs/images/floating-window-menu.png" width="470" alt="Menu of the floating window with the four sizes: small, medium, large and extra large">
+
 ## Power mode
 
 Right-click the tray icon or the floating window and point at "Power mode" to switch between best power efficiency, balanced and
