@@ -35,6 +35,22 @@ internal static partial class WindowExtensions
         _ = DefWindowProc(handle, activateFrame, 1, noRedraw);
     }
 
+    /// <summary>
+    ///     Draws the window again once it is open. The graphics card can lose the first picture (seen in a Parallels
+    ///     virtual machine, in about one of nine openings), and WPF draws only what changes after that: the buttons
+    ///     in the title bar stayed away until the mouse was over them.
+    /// </summary>
+    internal static void RedrawOnceOpen(this Window window)
+    {
+        // Not in the handler: a window that is already closed has the handle 0, which stands for all windows.
+        var handle = new WindowInteropHelper(window).Handle;
+        window.ContentRendered += (_, _) => InvalidateRect(handle, IntPtr.Zero, false);
+    }
+
     [LibraryImport("user32.dll", EntryPoint = "DefWindowProcW")]
     private static partial IntPtr DefWindowProc(IntPtr window, int message, IntPtr wParam, IntPtr lParam);
+
+    [LibraryImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static partial bool InvalidateRect(IntPtr window, IntPtr area, [MarshalAs(UnmanagedType.Bool)] bool erase);
 }

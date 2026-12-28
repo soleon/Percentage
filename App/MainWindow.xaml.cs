@@ -54,6 +54,7 @@ public sealed partial class MainWindow
     {
         base.OnSourceInitialized(e);
         this.KeepAcrylic();
+        this.RedrawOnceOpen();
 
         // WPF centres the window but does not keep it on the screen. On a small screen, or with a large display
         // scale, the title bar would be above the screen, so the window could not be moved or closed.
