@@ -5,6 +5,7 @@ using System.IO;
 using System.Reflection;
 using System.Windows;
 using System.Windows.Media;
+using System.Windows.Threading;
 using System.Xml;
 using System.Xml.Linq;
 using Microsoft.Toolkit.Uwp.Notifications;
@@ -81,8 +82,13 @@ public partial class App
 
         DispatcherUnhandledException += (_, e) =>
         {
-            _ = HandleExceptionAsync(e.Exception);
+            var handling = HandleExceptionAsync(e.Exception);
             e.Handled = true;
+
+            // After the user has read the message, and after everything that still waits to start.
+            _ = handling.ContinueWith(
+                _ => Dispatcher.InvokeAsync(EndWithoutTrayIcon, DispatcherPriority.ApplicationIdle),
+                TaskScheduler.Default);
         };
 
         AppDomain.CurrentDomain.UnhandledException += (_, e) =>
@@ -159,6 +165,16 @@ public partial class App
         {
             // It closed without releasing the mutex, which now belongs to this one.
             return true;
+        }
+    }
+
+    // When the start fails, for example because antivirus blocks a file of .NET, nobody can see the app. If it kept
+    // running, every new start would find it and end at once.
+    private void EndWithoutTrayIcon()
+    {
+        if (!Windows.OfType<NotifyIconWindow>().Any(window => window.HasTrayIcon))
+        {
+            Shutdown(1);
         }
     }
 

@@ -7,6 +7,7 @@ using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text.Json;
 using System.Windows;
+using Microsoft.Win32.SafeHandles;
 using Percentage.App.Extensions;
 using static Percentage.App.Properties.Settings;
 
@@ -53,6 +54,7 @@ internal static class PortableUpdater
     private static DateTime _nextCheck;
     private static DateTime _nextDownload;
     private static bool _isInstalling;
+    private static SafeFileHandle? _heldExe;
 
     /// <summary>Whether the app only has to show that it can start on this PC.</summary>
     internal static bool IsProbe { get; } = HasArgument(ProbeArgument);
@@ -81,6 +83,7 @@ internal static class PortableUpdater
             return;
         }
 
+        _ = Task.Run(() => Hold(_exe));
         if (IsUpdated)
         {
             ToastNotificationExtensions.RemoveUpdateToast();
@@ -355,9 +358,27 @@ internal static class PortableUpdater
         }
         else
         {
+            await Task.Run(() => Hold(_exe));
             _isInstalling = false;
             ShowFailure(version);
             Changed?.Invoke();
+        }
+    }
+
+    /// <summary>
+    ///     Keeps the exe where it is until <see cref="Replace" /> or the end of the app: .NET reads some parts of it only
+    ///     when it needs them, so the app would break if the user moved or renamed the exe while it runs.
+    /// </summary>
+    internal static void Hold(string exe)
+    {
+        _heldExe?.Dispose();
+        try
+        {
+            _heldExe = File.OpenHandle(exe);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            // Another program uses it. The app works without this.
         }
     }
 
@@ -411,10 +432,11 @@ internal static class PortableUpdater
     }
 
     // Windows does not let anyone overwrite or delete an exe that runs, but it can get another name.
-    // shortcut: a second Windows user who runs the same exe file may get an error until they restart the app, because
-    // .NET reads some parts of the exe only when it needs them. Skip the update then if someone reports it.
+    // shortcut: while a second Windows user runs the same exe file, their app holds it and the update fails. Try again
+    // later instead of only with the next version if someone reports it.
     internal static bool Replace(string exe, Action start)
     {
+        _heldExe?.Dispose();
         File.Move(exe, GetOldPath(exe), true);
         try
         {

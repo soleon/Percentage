@@ -97,6 +97,16 @@ public sealed class PortableUpdaterTests : IDisposable
     }
 
     [Fact]
+    public void Only_an_update_can_move_a_held_exe()
+    {
+        PortableUpdater.Hold(_exe);
+
+        Assert.Equal("old", File.ReadAllText(_exe));
+        Assert.Throws<IOException>(() => File.Move(_exe, _exe + ".moved"));
+        Assert.True(PortableUpdater.Replace(_exe, () => { }));
+    }
+
+    [Fact]
     public void An_exe_that_cannot_run_replaces_nothing()
     {
         // Windows refuses to start it.

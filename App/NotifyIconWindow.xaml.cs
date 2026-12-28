@@ -100,6 +100,12 @@ public partial class NotifyIconWindow
         PowerManager.EnergySaverStatusChanged += (_, _) => _batteryStatusUpdateSubject.OnNext(false);
     }
 
+    /// <summary>
+    ///     Whether the tray icon exists, also while it is hidden. False when the start failed before that. Stored, so
+    ///     that the answer does not need the tray icon library, which may be what failed.
+    /// </summary>
+    internal bool HasTrayIcon { get; private set; }
+
     /// <summary>Whether the keyboard shortcut does not work, because Windows or another app uses it.</summary>
     internal bool IsShortcutTaken { get; private set; }
 
@@ -167,6 +173,9 @@ public partial class NotifyIconWindow
             return;
         }
         _initialised = true;
+
+        // Loaded comes even when drawing, which registers the icon, has failed.
+        HasTrayIcon = NotifyIcon.IsRegistered;
 
         // The Subject.Subscribe calls deliberately live here — not in the constructor —
         // so that the very first UpdateBatteryStatus, and therefore the first

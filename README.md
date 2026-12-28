@@ -26,6 +26,8 @@ This app requires Windows 11.
       type (x64 or Arm64).
     * To start it when you sign in to Windows, turn on "Auto start" on the "Settings" page.
     * It tells you about [new versions](#updates-of-the-portable-version), and can install them by itself.
+    * To move or rename the exe, exit the app first (right-click the tray icon or the floating window, then
+      "Exit").
 
 GitHub releases are often a few hours or days prior to the Microsoft Store release because store apps must go through
 Microsoft certification process.
