@@ -2,6 +2,7 @@ using System.ComponentModel;
 using System.Configuration;
 using System.Globalization;
 using System.IO;
+using System.Reflection;
 using System.Windows;
 using System.Windows.Media;
 using System.Xml;
@@ -99,6 +100,10 @@ public partial class App
         };
 
         InitializeComponent();
+
+        // WPF needs this file when the app ends, and on a PC without touch only then. An update of .NET deletes the
+        // older version while the portable app runs, and then an error would stop Windows from shutting down.
+        _ = Assembly.Load("System.Diagnostics.Tracing");
 
         // User settings migration for backward compatibility.
         try
