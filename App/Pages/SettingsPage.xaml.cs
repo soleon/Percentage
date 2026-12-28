@@ -220,6 +220,8 @@ public partial class SettingsPage
         Default.ShowTrayIconHint = App.DefaultShowTrayIconHint;
         Default.BatteryDisplay = App.DefaultBatteryDisplay;
         Default.FloatingWindowBounds = Rect.Empty;
+        Default.MainWindowSize = Size.Empty;
+        Application.Current.FindMainWindow()?.ForgetSize();
         Default.ClickOpensPowerSettings = App.DefaultClickOpensPowerSettings;
         Default.FloatingWindowShowsTime = App.DefaultFloatingWindowShowsTime;
         Default.FloatingWindowShortcut = App.DefaultFloatingWindowShortcut;

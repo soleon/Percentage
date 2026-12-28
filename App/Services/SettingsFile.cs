@@ -13,7 +13,7 @@ internal static class SettingsFile
     private static readonly string[] LeftOut =
     [
         nameof(Settings.RequiresUpgrade), nameof(Settings.PowerModeChange), nameof(Settings.AnnouncedVersion),
-        nameof(Settings.DownloadedDigest), nameof(Settings.SendErrorReports)
+        nameof(Settings.DownloadedDigest), nameof(Settings.MainWindowSize), nameof(Settings.SendErrorReports)
     ];
 
     public static string Export(Settings settings) => JsonSerializer.Serialize(

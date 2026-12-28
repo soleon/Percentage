@@ -41,7 +41,7 @@ internal static class ApplicationExtensions
             .Any(window => window.IsVisible && window is not (NotifyIconWindow or FloatingWindow));
 
         // A window whose constructor threw stays in the list without a handle and cannot be used.
-        private MainWindow? FindMainWindow() => app.Windows.OfType<MainWindow>()
+        internal MainWindow? FindMainWindow() => app.Windows.OfType<MainWindow>()
             .FirstOrDefault(w => PresentationSource.FromVisual(w) is not null);
 
         /// <summary>

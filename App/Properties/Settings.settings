@@ -123,6 +123,9 @@
         <Setting Name="FloatingWindowBounds" Type="System.Windows.Rect" Scope="User">
             <Value Profile="(Default)">Empty</Value>
         </Setting>
+        <Setting Name="MainWindowSize" Type="System.Windows.Size" Scope="User">
+            <Value Profile="(Default)">Empty</Value>
+        </Setting>
         <Setting Name="BatteryLevels" Type="System.String" Scope="User">
             <Value Profile="(Default)"/>
         </Setting>

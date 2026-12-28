@@ -16,6 +16,7 @@ public sealed class SettingsFileTests
         {
             BatteryDisplay = BatteryDisplay.Both, FloatingWindowBounds = new Rect(1.5, -2, 30, 40),
             FloatingWindowShortcut = "Ctrl+Alt+B", HideAtStartup = true, Language = "de",
+            MainWindowSize = new Size(700.5, 900),
             BatteryLevels = levels.ToJson(), SendErrorReports = true, PowerModeChange = "x",
             UpdateMode = UpdateMode.Automatic, AnnouncedVersion = "2.7.0", DownloadedDigest = "sha256:aa"
         };
@@ -32,8 +33,8 @@ public sealed class SettingsFileTests
         Assert.Equal(UpdateMode.Automatic, target.UpdateMode);
 
         // Not from a file: only the user can agree to reports, and the others belong to the other PC.
-        Assert.Equal((false, "", "", ""), (target.SendErrorReports, target.PowerModeChange, target.AnnouncedVersion,
-            target.DownloadedDigest));
+        Assert.Equal((false, "", "", "", Size.Empty), (target.SendErrorReports, target.PowerModeChange,
+            target.AnnouncedVersion, target.DownloadedDigest, target.MainWindowSize));
     }
 
     [Theory]

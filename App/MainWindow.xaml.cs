@@ -7,15 +7,29 @@ using Percentage.App.Pages;
 using Percentage.App.Services;
 using Wpf.Ui;
 using Wpf.Ui.Appearance;
+using static Percentage.App.Properties.Settings;
 
 namespace Percentage.App;
 
 public sealed partial class MainWindow
 {
+    private readonly Size _firstSize;
+    private Size _chosenSize;
+
+    // The size that the window got, which the screen can limit.
+    private Size _openedSize;
+
     public MainWindow()
     {
         SystemThemeWatcher.Watch(this);
         InitializeComponent();
+        _firstSize = new Size(Width, Height);
+        if (Default.MainWindowSize is { IsEmpty: false } savedSize)
+        {
+            (Width, Height) = (savedSize.Width, savedSize.Height);
+        }
+
+        _chosenSize = new Size(Width, Height);
         SnackbarService.SetSnackbarPresenter(SnackbarPresenter);
 
         ErrorReporter.Store.Changed += OnErrorReportsChanged;
@@ -30,6 +44,11 @@ public sealed partial class MainWindow
             if (IsLoaded)
             {
                 SystemThemeWatcher.UnWatch(this);
+                var size = GetChosenSize(_chosenSize, _openedSize, RestoreBounds.Size);
+                if (size != _chosenSize)
+                {
+                    Default.MainWindowSize = size;
+                }
             }
         };
     }
@@ -58,18 +77,37 @@ public sealed partial class MainWindow
 
         // WPF centres the window but does not keep it on the screen. On a small screen, or with a large display
         // scale, the title bar would be above the screen, so the window could not be moved or closed.
-        if (ScreenExtensions.GetWorkArea(new WindowInteropHelper(this).Handle) is not { } workArea)
+        if (ScreenExtensions.GetWorkArea(new WindowInteropHelper(this).Handle) is { } workArea)
         {
-            return;
+            var scale = VisualTreeHelper.GetDpi(this).DpiScaleY;
+            if (Height > workArea.Height / scale)
+            {
+                Height = workArea.Height / scale;
+                Top = workArea.Y / scale;
+            }
+
+            if (Width > workArea.Width / scale)
+            {
+                Width = workArea.Width / scale;
+                Left = workArea.X / scale;
+            }
         }
 
-        var scale = VisualTreeHelper.GetDpi(this).DpiScaleY;
-        var height = workArea.Height / scale;
-        if (Height > height)
-        {
-            Height = height;
-            Top = workArea.Y / scale;
-        }
+        _openedSize = RestoreBounds.Size;
+    }
+
+    /// <summary>Closing the window then saves its size only if the user changes it from now on.</summary>
+    internal void ForgetSize() => (_chosenSize, _openedSize) = (_firstSize, RestoreBounds.Size);
+
+    /// <summary>The size to save: a side that the user did not change stays as it was chosen before.</summary>
+    internal static Size GetChosenSize(Size chosen, Size opened, Size closed)
+    {
+        // A screen with another scale rounds the size.
+        return new Size(Choose(chosen.Width, opened.Width, closed.Width),
+            Choose(chosen.Height, opened.Height, closed.Height));
+
+        static double Choose(double chosen, double opened, double closed) =>
+            Math.Abs(closed - opened) > 1 ? closed : chosen;
     }
 
     private void OnErrorReportsChanged() => _ = Dispatcher.InvokeAsync(() =>
