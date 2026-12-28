@@ -48,7 +48,7 @@ from the battery, and the app shows "Unknown" for the ones that yours does not r
 
 | Power, capacity and health | About this battery |
 | --- | --- |
-| ![Details page with the charge, the remaining time, the charge rate, the battery health and the capacities](docs/images/details.png) | ![Details page with the type, manufacturer, model, charge cycles, voltage and temperature of the battery](docs/images/details-battery.png) |
+| ![Details page with the charge, the remaining time, the charge rate, the last sleep, the battery health now and earlier, and the capacities](docs/images/details.png) | ![Details page with the type, manufacturer, model, charge cycles, voltage and temperature of the battery](docs/images/details-battery.png) |
 
 ## Battery levels
 
@@ -69,7 +69,7 @@ On the "Battery levels" page you can change or delete the levels critical, low, 
 
 | Your levels | Edit a level |
 | --- | --- |
-| ![Battery levels page with the four original levels and an added one](docs/images/battery-levels.png) | ![Name, remaining time, alarm, power mode and look of an added battery level](docs/images/battery-level-editor.png) |
+| ![Battery levels page with the four original levels and an added one](docs/images/battery-levels.png) | ![Name, remaining time, alarm, sound, blinking icon, power mode and look of an added battery level](docs/images/battery-level-editor.png) |
 
 ## Floating window
 
@@ -151,4 +151,4 @@ not add your name or contact details, so you will not get a reply. See the
 
 ### Settings
 
-<img src="docs/images/settings.png" width="500" alt="Settings page with the groups General, Updates, Tray icon and floating window, Clicks and tray menu, and Charger notifications">
+<img src="docs/images/settings.png" width="500" alt="Settings page with the groups General, Updates, Tray icon and floating window, Clicks and tray menu, and Charger and sleep notifications">
