@@ -991,8 +991,8 @@
         <comment>Warning below the box for the shortcut.</comment>
   </data>
     <data name="Settings_GroupCharger" xml:space="preserve">
-    <value>充電器の通知</value>
-        <comment>Name of a group on the Settings page: the notifications about the charger.</comment>
+    <value>充電器とスリープの通知</value>
+        <comment>Name of a group on the Settings page: the notifications about the charger and sleep.</comment>
   </data>
     <data name="Settings_WeakCharger" xml:space="preserve">
     <value>充電器の電力不足</value>
@@ -1085,5 +1085,41 @@
     <data name="Update_FailedBody" xml:space="preserve">
     <value>スマート アプリ コントロールにブロックされたか、より新しい .NET が必要か、アプリがフォルダー内のファイルを変更できない可能性があります。</value>
         <comment>Below Update_Failed in the notification. See also Settings_UpdatesSmartAppControl.</comment>
+  </data>
+    <data name="Levels_Sound" xml:space="preserve">
+    <value>サウンド</value>
+  </data>
+    <data name="Levels_SoundWindows" xml:space="preserve">
+    <value>Windows のサウンド</value>
+  </data>
+    <data name="Levels_SoundChoose" xml:space="preserve">
+    <value>サウンドファイルを選択</value>
+  </data>
+    <data name="Levels_SoundReset" xml:space="preserve">
+    <value>Windows のサウンドを使用</value>
+  </data>
+    <data name="Levels_SoundFailure" xml:space="preserve">
+    <value>このファイルは再生できません。この PC にある別の WAV ファイルを選択してください。</value>
+  </data>
+    <data name="Levels_Blinks" xml:space="preserve">
+    <value>アイコンの点滅</value>
+  </data>
+    <data name="Levels_BlinksDescription" xml:space="preserve">
+    <value>このレベルの間、トレイアイコンが点滅します</value>
+  </data>
+    <data name="Battery_EarlierHealth" xml:space="preserve">
+    <value>以前のバッテリー状態</value>
+  </data>
+    <data name="Battery_LastSleep" xml:space="preserve">
+    <value>バッテリーでの前回のスリープ</value>
+  </data>
+    <data name="Settings_SleepDrain" xml:space="preserve">
+    <value>スリープ中のバッテリー消費</value>
+  </data>
+    <data name="Settings_SleepDrainDescription" xml:space="preserve">
+    <value>スリープ後、バッテリーが 5% 以上減っていたときに通知します</value>
+  </data>
+    <data name="Toast_SleepDrainBody" xml:space="preserve">
+    <value>スリープ中にバッテリーが {0} 減りました。スリープ時間: {1}</value>
   </data>
 </root>

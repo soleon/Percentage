@@ -290,6 +290,15 @@ namespace Percentage.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Earlier Battery Health.
+        /// </summary>
+        public static string Battery_EarlierHealth {
+            get {
+                return ResourceManager.GetString("Battery_EarlierHealth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Empty at {0}.
         /// </summary>
         public static string Battery_EmptyAt {
@@ -349,6 +358,15 @@ namespace Percentage.App.Resources {
         public static string Battery_Health {
             get {
                 return ResourceManager.GetString("Battery_Health", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Last Sleep on Battery.
+        /// </summary>
+        public static string Battery_LastSleep {
+            get {
+                return ResourceManager.GetString("Battery_LastSleep", resourceCulture);
             }
         }
         
@@ -830,6 +848,24 @@ namespace Percentage.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Blinking icon.
+        /// </summary>
+        public static string Levels_Blinks {
+            get {
+                return ResourceManager.GetString("Levels_Blinks", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The tray icon blinks while this level applies.
+        /// </summary>
+        public static string Levels_BlinksDescription {
+            get {
+                return ResourceManager.GetString("Levels_BlinksDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to When the battery charges to.
         /// </summary>
         public static string Levels_ChargesTo {
@@ -1006,6 +1042,51 @@ namespace Percentage.App.Resources {
         public static string Levels_ResetDialogContent {
             get {
                 return ResourceManager.GetString("Levels_ResetDialogContent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sound.
+        /// </summary>
+        public static string Levels_Sound {
+            get {
+                return ResourceManager.GetString("Levels_Sound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Choose a sound file.
+        /// </summary>
+        public static string Levels_SoundChoose {
+            get {
+                return ResourceManager.GetString("Levels_SoundChoose", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The app cannot play this file. Choose another WAV file on this PC..
+        /// </summary>
+        public static string Levels_SoundFailure {
+            get {
+                return ResourceManager.GetString("Levels_SoundFailure", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use the Windows sound.
+        /// </summary>
+        public static string Levels_SoundReset {
+            get {
+                return ResourceManager.GetString("Levels_SoundReset", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Windows sound.
+        /// </summary>
+        public static string Levels_SoundWindows {
+            get {
+                return ResourceManager.GetString("Levels_SoundWindows", resourceCulture);
             }
         }
         
@@ -1304,7 +1385,7 @@ namespace Percentage.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Charger notifications.
+        ///   Looks up a localized string similar to Charger and sleep notifications.
         /// </summary>
         public static string Settings_GroupCharger {
             get {
@@ -1682,6 +1763,24 @@ namespace Percentage.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Battery use during sleep.
+        /// </summary>
+        public static string Settings_SleepDrain {
+            get {
+                return ResourceManager.GetString("Settings_SleepDrain", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Shows a notification after sleep when the battery has lost 5% or more.
+        /// </summary>
+        public static string Settings_SleepDrainDescription {
+            get {
+                return ResourceManager.GetString("Settings_SleepDrainDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Tray icon background colour.
         /// </summary>
         public static string Settings_TrayIconBackgroundColour {
@@ -1849,6 +1948,15 @@ namespace Percentage.App.Resources {
         public static string Toast_ButtonDisable {
             get {
                 return ResourceManager.GetString("Toast_ButtonDisable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The battery lost {0} in {1} of sleep..
+        /// </summary>
+        public static string Toast_SleepDrainBody {
+            get {
+                return ResourceManager.GetString("Toast_SleepDrainBody", resourceCulture);
             }
         }
         

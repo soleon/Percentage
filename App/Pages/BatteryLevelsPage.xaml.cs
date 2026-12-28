@@ -1,6 +1,8 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
+using System.IO;
 using System.Windows;
+using Microsoft.Win32;
 using Percentage.App.Extensions;
 using Percentage.App.Resources;
 using Percentage.App.Services;
@@ -15,11 +17,13 @@ public sealed partial class BatteryLevelsPage
 {
     private BatteryLevelSettings _settings;
     private BatteryLevel? _addedLevel;
+    private NotificationSound? _sample;
 
     public BatteryLevelsPage()
     {
         InitializeComponent();
         ShowSettings();
+        Unloaded += (_, _) => StopSample();
     }
 
     /// <summary>Hides the power mode of the levels on a PC without power modes.</summary>
@@ -50,6 +54,47 @@ public sealed partial class BatteryLevelsPage
 
         _addedLevel = null;
         expander.IsExpanded = true;
+    }
+
+#pragma warning disable VSTHRD100 // Click-event handler must return void; exceptions reach DispatcherUnhandledException.
+    private async void OnChooseSoundButtonClick(object sender, RoutedEventArgs e)
+#pragma warning restore VSTHRD100
+    {
+        var level = (BatteryLevel)((FrameworkElement)sender).DataContext;
+        var dialog = new OpenFileDialog
+        {
+            Title = Strings.Levels_SoundChoose,
+            Filter = "WAV (*.wav)|*.wav",
+            // Not the folder of the current file: the dialog fails when its drive is gone.
+            InitialDirectory = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "Media")
+        };
+        if (dialog.ShowDialog() != true)
+        {
+            return;
+        }
+
+        try
+        {
+            _sample = NotificationSound.Play(dialog.FileName);
+            level.SoundFile = dialog.FileName;
+        }
+        catch (Exception ex) when (ex is IOException or InvalidOperationException)
+        {
+            await new MessageBox { Title = Strings.Levels_SoundChoose, Content = Strings.Levels_SoundFailure }
+                .ShowSoftwareRenderedAsync();
+        }
+    }
+
+    private void OnResetSoundButtonClick(object sender, RoutedEventArgs e)
+    {
+        StopSample();
+        ((BatteryLevel)((FrameworkElement)sender).DataContext).SoundFile = null;
+    }
+
+    private void StopSample()
+    {
+        _sample?.Stop();
+        _sample = null;
     }
 
 #pragma warning disable VSTHRD100 // Click-event handler must return void; exceptions reach DispatcherUnhandledException.

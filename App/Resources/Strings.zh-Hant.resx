@@ -991,8 +991,8 @@
         <comment>Warning below the box for the shortcut.</comment>
   </data>
     <data name="Settings_GroupCharger" xml:space="preserve">
-    <value>充電器通知</value>
-        <comment>Name of a group on the Settings page: the notifications about the charger.</comment>
+    <value>充電器和睡眠通知</value>
+        <comment>Name of a group on the Settings page: the notifications about the charger and sleep.</comment>
   </data>
     <data name="Settings_WeakCharger" xml:space="preserve">
     <value>充電器功率不足</value>
@@ -1085,5 +1085,41 @@
     <data name="Update_FailedBody" xml:space="preserve">
     <value>可能是智慧型應用程式控制封鎖了它，它需要較新的 .NET，或者應用程式無法變更其資料夾中的檔案。</value>
         <comment>Below Update_Failed in the notification. See also Settings_UpdatesSmartAppControl.</comment>
+  </data>
+    <data name="Levels_Sound" xml:space="preserve">
+    <value>音效</value>
+  </data>
+    <data name="Levels_SoundWindows" xml:space="preserve">
+    <value>Windows 音效</value>
+  </data>
+    <data name="Levels_SoundChoose" xml:space="preserve">
+    <value>選擇音效檔案</value>
+  </data>
+    <data name="Levels_SoundReset" xml:space="preserve">
+    <value>使用 Windows 音效</value>
+  </data>
+    <data name="Levels_SoundFailure" xml:space="preserve">
+    <value>此應用程式無法播放此檔案。請選擇此電腦上的其他 WAV 檔案。</value>
+  </data>
+    <data name="Levels_Blinks" xml:space="preserve">
+    <value>圖示閃爍</value>
+  </data>
+    <data name="Levels_BlinksDescription" xml:space="preserve">
+    <value>在此等級生效期間，系統匣圖示會閃爍</value>
+  </data>
+    <data name="Battery_EarlierHealth" xml:space="preserve">
+    <value>先前的電池健康度</value>
+  </data>
+    <data name="Battery_LastSleep" xml:space="preserve">
+    <value>上次使用電池時的睡眠</value>
+  </data>
+    <data name="Settings_SleepDrain" xml:space="preserve">
+    <value>睡眠期間的耗電</value>
+  </data>
+    <data name="Settings_SleepDrainDescription" xml:space="preserve">
+    <value>睡眠結束後，如果電量減少了 5% 或更多，則顯示通知</value>
+  </data>
+    <data name="Toast_SleepDrainBody" xml:space="preserve">
+    <value>睡眠期間電量減少了 {0}。睡眠時間：{1}。</value>
   </data>
 </root>

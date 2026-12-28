@@ -277,7 +277,8 @@
                                   Text="{loc:Localize Settings_GroupCharger}" />
                     <ui:TextBlock Style="{StaticResource GroupSummary}">
                         <Run Text="{loc:Localize Settings_WeakCharger}" /> &#xB7;
-                        <Run Text="{loc:Localize Settings_DisconnectedCharger}" />
+                        <Run Text="{loc:Localize Settings_DisconnectedCharger}" /> &#xB7;
+                        <Run Text="{loc:Localize Settings_SleepDrain}" />
                     </ui:TextBlock>
                 </StackPanel>
             </ui:CardExpander.Header>
@@ -291,6 +292,11 @@
                                         Tag="{loc:Localize Settings_DisconnectedChargerDescription}">
                     <ui:ToggleSwitch
                         IsChecked="{Binding NotifiesDisconnectedCharger, Source={x:Static properties:Settings.Default}, Mode=TwoWay}" />
+                </HeaderedContentControl>
+                <HeaderedContentControl Header="{loc:Localize Settings_SleepDrain}"
+                                        Tag="{loc:Localize Settings_SleepDrainDescription}">
+                    <ui:ToggleSwitch
+                        IsChecked="{Binding NotifiesSleepDrain, Source={x:Static properties:Settings.Default}, Mode=TwoWay}" />
                 </HeaderedContentControl>
             </StackPanel>
         </ui:CardExpander>

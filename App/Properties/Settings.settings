@@ -135,6 +135,12 @@
         <Setting Name="NotifiesDisconnectedCharger" Type="System.Boolean" Scope="User">
             <Value Profile="(Default)">False</Value>
         </Setting>
+        <Setting Name="NotifiesSleepDrain" Type="System.Boolean" Scope="User">
+            <Value Profile="(Default)">False</Value>
+        </Setting>
+        <Setting Name="BatteryHealthHistory" Type="System.String" Scope="User">
+            <Value Profile="(Default)"/>
+        </Setting>
         <Setting Name="FloatingWindowShortcut" Type="System.String" Scope="User">
             <Value Profile="(Default)"/>
         </Setting>

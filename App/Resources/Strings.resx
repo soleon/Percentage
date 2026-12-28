@@ -991,8 +991,8 @@ To re-enable it, remove any system policies that restrict auto start, and go to 
         <comment>Warning below the box for the shortcut.</comment>
   </data>
     <data name="Settings_GroupCharger" xml:space="preserve">
-    <value>Charger notifications</value>
-        <comment>Name of a group on the Settings page: the notifications about the charger.</comment>
+    <value>Charger and sleep notifications</value>
+        <comment>Name of a group on the Settings page: the notifications about the charger and sleep.</comment>
   </data>
     <data name="Settings_WeakCharger" xml:space="preserve">
     <value>Weak charger</value>
@@ -1085,5 +1085,53 @@ To re-enable it, remove any system policies that restrict auto start, and go to 
     <data name="Update_FailedBody" xml:space="preserve">
     <value>Smart App Control may have blocked it, it may need a newer .NET, or the app may not change files in its folder.</value>
         <comment>Below Update_Failed in the notification. See also Settings_UpdatesSmartAppControl.</comment>
+  </data>
+    <data name="Levels_Sound" xml:space="preserve">
+    <value>Sound</value>
+        <comment>Name of a setting of a battery level: the sound of its notification.</comment>
+  </data>
+    <data name="Levels_SoundWindows" xml:space="preserve">
+    <value>Windows sound</value>
+        <comment>Below Levels_Sound while the user has not chosen a sound file: the notification plays the sound of Windows.</comment>
+  </data>
+    <data name="Levels_SoundChoose" xml:space="preserve">
+    <value>Choose a sound file</value>
+        <comment>Tooltip of a button, and title of the dialog that it opens.</comment>
+  </data>
+    <data name="Levels_SoundReset" xml:space="preserve">
+    <value>Use the Windows sound</value>
+        <comment>Tooltip of a button that removes the chosen sound file.</comment>
+  </data>
+    <data name="Levels_SoundFailure" xml:space="preserve">
+    <value>The app cannot play this file. Choose another WAV file on this PC.</value>
+        <comment>Message after the user chose a sound file.</comment>
+  </data>
+    <data name="Levels_Blinks" xml:space="preserve">
+    <value>Blinking icon</value>
+        <comment>Name of a setting of a battery level.</comment>
+  </data>
+    <data name="Levels_BlinksDescription" xml:space="preserve">
+    <value>The tray icon blinks while this level applies</value>
+        <comment>Below Levels_Blinks.</comment>
+  </data>
+    <data name="Battery_EarlierHealth" xml:space="preserve">
+    <value>Earlier Battery Health</value>
+        <comment>Name of a row on the Details page. The value is a percentage and a date, such as 94.00% and 28/06/2026.</comment>
+  </data>
+    <data name="Battery_LastSleep" xml:space="preserve">
+    <value>Last Sleep on Battery</value>
+        <comment>Name of a row on the Details page: what the battery lost during the last sleep of the PC. The value is a percentage and a time, such as 12% and 7 hours.</comment>
+  </data>
+    <data name="Settings_SleepDrain" xml:space="preserve">
+    <value>Battery use during sleep</value>
+        <comment>Name of a setting, and title of its notification.</comment>
+  </data>
+    <data name="Settings_SleepDrainDescription" xml:space="preserve">
+    <value>Shows a notification after sleep when the battery has lost 5% or more</value>
+        <comment>Below Settings_SleepDrain.</comment>
+  </data>
+    <data name="Toast_SleepDrainBody" xml:space="preserve">
+    <value>The battery lost {0} in {1} of sleep.</value>
+        <comment>{0} is a percentage, {1} a time such as 7 hours 5 minutes.</comment>
   </data>
 </root>

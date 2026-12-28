@@ -12,6 +12,7 @@ using Percentage.App.Localization;
 using Percentage.App.Resources;
 using Percentage.App.Services;
 using Wpf.Ui.Controls;
+using static Percentage.App.Properties.Settings;
 
 namespace Percentage.App.Controls;
 
@@ -194,7 +195,11 @@ internal partial class BatteryInformation
             }),
             new(Strings.Battery_EnergySaver, PowerManager.EnergySaverStatus == EnergySaverStatus.On
                 ? Strings.Battery_EnergySaverOn
-                : Strings.Battery_EnergySaverOff)
+                : Strings.Battery_EnergySaverOff),
+            new(Strings.Battery_LastSleep, Application.Current.GetNotifyIconWindow().LastSleep is { } sleep
+                ? RightToLeftMark + ReadableExtensions.GetReadablePercent(-sleep.Percent / 100d, "P0") + " \u00B7 " +
+                  ReadableExtensions.GetReadableTimeSpan(sleep.Duration)
+                : null)
         ]);
 
         var health = new Row(Strings.Battery_Health,
@@ -202,6 +207,11 @@ internal partial class BatteryInformation
         _capacity.Update(Strings.Battery_GroupCapacity, health.Summary,
         [
             health,
+            new(Strings.Battery_EarlierHealth, BatteryHealthHistory.FindEarlier(Default.BatteryHealthHistory,
+                readings.DesignCapacityInMilliwattHours, DateOnly.FromDateTime(DateTime.Today)) is { } earlier
+                ? RightToLeftMark + ReadableExtensions.GetReadablePercent(earlier.Health) + " \u00B7 " +
+                  earlier.Date.ToString(CultureInfo.CurrentCulture)
+                : null),
             new(Strings.Battery_TimeWhenFull, readings.TimeWhenFull is { } timeWhenFull
                 ? RightToLeftMark + ReadableExtensions.GetReadableTimeSpan(timeWhenFull)
                 : null),

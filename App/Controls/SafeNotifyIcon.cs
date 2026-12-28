@@ -3,6 +3,7 @@ using System.Reflection;
 using System.Runtime.ExceptionServices;
 using System.Runtime.InteropServices;
 using System.Windows;
+using System.Windows.Threading;
 using Wpf.Ui.Tray.Controls;
 
 namespace Percentage.App.Controls;
@@ -75,6 +76,44 @@ public partial class SafeNotifyIcon : NotifyIcon
             throw new InvalidOperationException("Unable to get Wpf.Ui.Tray.Interop.Shell32.Shell_NotifyIcon method.");
     }
 
+    // Never destroyed, because every blink uses it.
+    private static readonly IntPtr BlankIcon = CreateBlankIcon();
+
+    private readonly DispatcherTimer _blinkTimer = new() { Interval = TimeSpan.FromSeconds(1) };
+    private bool _isBlank;
+
+    /// <summary>Wires the timer that makes the icon blink.</summary>
+    public SafeNotifyIcon() => _blinkTimer.Tick += (_, _) => ShowBlankIcon(!_isBlank);
+
+    /// <summary>Whether the icon disappears every other second.</summary>
+    public bool Blinks
+    {
+        get => _blinkTimer.IsEnabled;
+        set
+        {
+            if (value == _blinkTimer.IsEnabled)
+            {
+                return;
+            }
+
+            _blinkTimer.IsEnabled = value;
+            ShowBlankIcon(false);
+        }
+    }
+
+    // A transparent picture: the first mask keeps every pixel of the taskbar, and the second one changes none.
+    private static IntPtr CreateBlankIcon()
+    {
+        const int size = 32;
+        Span<byte> keep = stackalloc byte[size * size / 8];
+        keep.Fill(0xFF);
+        return CreateIcon(IntPtr.Zero, size, size, 1, 1, keep, stackalloc byte[size * size / 8]);
+    }
+
+    [LibraryImport("user32.dll")]
+    private static partial IntPtr CreateIcon(IntPtr instance, int width, int height, byte planes, byte bitsPerPixel,
+        ReadOnlySpan<byte> andMask, ReadOnlySpan<byte> xorMask);
+
     /// <summary>
     ///     Destroys an icon and frees any memory the icon occupied.
     /// </summary>
@@ -120,7 +159,29 @@ public partial class SafeNotifyIcon : NotifyIcon
     /// </summary>
     public void RemoveFromTaskbar() => SendToTaskbar(2);
 
-    /// <param name="message">NIM_ADD (0) or NIM_DELETE (2).</param>
+    private void ShowBlankIcon(bool isBlank)
+    {
+        _isBlank = isBlank;
+
+        // Only for this call: WPF-UI and the code above keep using the real icon.
+        var data = GetShellIconData();
+        var icon = Shell32NotifyIconDataHIconField.GetValue(data);
+        try
+        {
+            if (isBlank)
+            {
+                Shell32NotifyIconDataHIconField.SetValue(data, BlankIcon);
+            }
+
+            SendToTaskbar(1);
+        }
+        finally
+        {
+            Shell32NotifyIconDataHIconField.SetValue(data, icon);
+        }
+    }
+
+    /// <param name="message">NIM_ADD (0), NIM_MODIFY (1) or NIM_DELETE (2).</param>
     private void SendToTaskbar(int message) =>
         Shell32NotifyIconMethod.Invoke(null,
             [Enum.ToObject(Shell32NotifyIconMethod.GetParameters()[0].ParameterType, message), GetShellIconData()]);

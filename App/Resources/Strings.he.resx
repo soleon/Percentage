@@ -991,8 +991,8 @@
         <comment>Warning below the box for the shortcut.</comment>
   </data>
     <data name="Settings_GroupCharger" xml:space="preserve">
-    <value>התראות על המטען</value>
-        <comment>Name of a group on the Settings page: the notifications about the charger.</comment>
+    <value>התראות על המטען ועל מצב שינה</value>
+        <comment>Name of a group on the Settings page: the notifications about the charger and sleep.</comment>
   </data>
     <data name="Settings_WeakCharger" xml:space="preserve">
     <value>מטען חלש</value>
@@ -1085,5 +1085,41 @@
     <data name="Update_FailedBody" xml:space="preserve">
     <value>ייתכן שבקרת אפליקציות חכמה חסמה אותה, שהיא דורשת גרסת .NET חדשה יותר, או שהיישום אינו מורשה לשנות קבצים בתיקייה שלו.</value>
         <comment>Below Update_Failed in the notification. See also Settings_UpdatesSmartAppControl.</comment>
+  </data>
+    <data name="Levels_Sound" xml:space="preserve">
+    <value>צליל</value>
+  </data>
+    <data name="Levels_SoundWindows" xml:space="preserve">
+    <value>הצליל של Windows</value>
+  </data>
+    <data name="Levels_SoundChoose" xml:space="preserve">
+    <value>בחירת קובץ צליל</value>
+  </data>
+    <data name="Levels_SoundReset" xml:space="preserve">
+    <value>שימוש בצליל של Windows</value>
+  </data>
+    <data name="Levels_SoundFailure" xml:space="preserve">
+    <value>האפליקציה אינה יכולה להשמיע קובץ זה. בחר קובץ WAV אחר במחשב זה.</value>
+  </data>
+    <data name="Levels_Blinks" xml:space="preserve">
+    <value>אייקון מהבהב</value>
+  </data>
+    <data name="Levels_BlinksDescription" xml:space="preserve">
+    <value>אייקון המגש מהבהב כל עוד רמה זו פעילה</value>
+  </data>
+    <data name="Battery_EarlierHealth" xml:space="preserve">
+    <value>בריאות הסוללה בעבר</value>
+  </data>
+    <data name="Battery_LastSleep" xml:space="preserve">
+    <value>השינה האחרונה על סוללה</value>
+  </data>
+    <data name="Settings_SleepDrain" xml:space="preserve">
+    <value>צריכת סוללה במצב שינה</value>
+  </data>
+    <data name="Settings_SleepDrainDescription" xml:space="preserve">
+    <value>מציג התראה אחרי מצב שינה כשהסוללה איבדה 5% או יותר</value>
+  </data>
+    <data name="Toast_SleepDrainBody" xml:space="preserve">
+    <value>הסוללה איבדה {0} במצב שינה. משך: {1}.</value>
   </data>
 </root>

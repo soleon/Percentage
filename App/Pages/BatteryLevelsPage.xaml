@@ -155,6 +155,66 @@
                                 </StackPanel>
                             </DockPanel>
                             <DockPanel Margin="0,12,0,0"
+                                       IsEnabled="{Binding Notifies}">
+                                <ui:Button DockPanel.Dock="Right"
+                                           Margin="8,0,0,0"
+                                           Icon="{ui:SymbolIcon FolderOpen20}"
+                                           ToolTip="{loc:Localize Levels_SoundChoose}"
+                                           AutomationProperties.Name="{loc:Localize Levels_SoundChoose}"
+                                           Click="OnChooseSoundButtonClick" />
+                                <ui:Button DockPanel.Dock="Right"
+                                           Margin="12,0,0,0"
+                                           Icon="{ui:SymbolIcon ArrowReset20}"
+                                           ToolTip="{loc:Localize Levels_SoundReset}"
+                                           AutomationProperties.Name="{loc:Localize Levels_SoundReset}"
+                                           Click="OnResetSoundButtonClick">
+                                    <ui:Button.Style>
+                                        <Style TargetType="ui:Button"
+                                               BasedOn="{StaticResource {x:Type ui:Button}}">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding SoundFile}"
+                                                             Value="{x:Null}">
+                                                    <Setter Property="Visibility"
+                                                            Value="Collapsed" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </ui:Button.Style>
+                                </ui:Button>
+                                <StackPanel>
+                                    <ui:TextBlock FontTypography="BodyStrong"
+                                                  Text="{loc:Localize Levels_Sound}" />
+                                    <ui:TextBlock>
+                                        <ui:TextBlock.Style>
+                                            <Style TargetType="ui:TextBlock"
+                                                   BasedOn="{StaticResource {x:Type ui:TextBlock}}">
+                                                <Setter Property="Text"
+                                                        Value="{Binding SoundName, Mode=OneWay}" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding SoundFile}"
+                                                                 Value="{x:Null}">
+                                                        <Setter Property="Text"
+                                                                Value="{loc:Localize Levels_SoundWindows}" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </ui:TextBlock.Style>
+                                    </ui:TextBlock>
+                                </StackPanel>
+                            </DockPanel>
+                            <DockPanel Margin="0,12,0,0">
+                                <ui:ToggleSwitch DockPanel.Dock="Right"
+                                                 Margin="12,0,0,0"
+                                                 AutomationProperties.Name="{loc:Localize Levels_Blinks}"
+                                                 AutomationProperties.HelpText="{loc:Localize Levels_BlinksDescription}"
+                                                 IsChecked="{Binding Blinks}" />
+                                <StackPanel>
+                                    <ui:TextBlock FontTypography="BodyStrong"
+                                                  Text="{loc:Localize Levels_Blinks}" />
+                                    <ui:TextBlock Text="{loc:Localize Levels_BlinksDescription}" />
+                                </StackPanel>
+                            </DockPanel>
+                            <DockPanel Margin="0,12,0,0"
                                        Visibility="{x:Static pages:BatteryLevelsPage.PowerModeVisibility}">
                                 <ComboBox DockPanel.Dock="Right"
                                           VerticalAlignment="Center"

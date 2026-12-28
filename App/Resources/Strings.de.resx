@@ -991,8 +991,8 @@ Um ihn wieder zu aktivieren, entfernen Sie alle Systemrichtlinien, die den autom
         <comment>Warning below the box for the shortcut.</comment>
   </data>
     <data name="Settings_GroupCharger" xml:space="preserve">
-    <value>Benachrichtigungen zum Ladegerät</value>
-        <comment>Name of a group on the Settings page: the notifications about the charger.</comment>
+    <value>Benachrichtigungen zu Ladegerät und Standby</value>
+        <comment>Name of a group on the Settings page: the notifications about the charger and sleep.</comment>
   </data>
     <data name="Settings_WeakCharger" xml:space="preserve">
     <value>Schwaches Ladegerät</value>
@@ -1085,5 +1085,41 @@ Um ihn wieder zu aktivieren, entfernen Sie alle Systemrichtlinien, die den autom
     <data name="Update_FailedBody" xml:space="preserve">
     <value>Vielleicht hat Smart App Control sie blockiert, sie braucht ein neueres .NET, oder die App darf in ihrem Ordner keine Dateien ändern.</value>
         <comment>Below Update_Failed in the notification. See also Settings_UpdatesSmartAppControl.</comment>
+  </data>
+    <data name="Levels_Sound" xml:space="preserve">
+    <value>Ton</value>
+  </data>
+    <data name="Levels_SoundWindows" xml:space="preserve">
+    <value>Windows-Ton</value>
+  </data>
+    <data name="Levels_SoundChoose" xml:space="preserve">
+    <value>Audiodatei auswählen</value>
+  </data>
+    <data name="Levels_SoundReset" xml:space="preserve">
+    <value>Windows-Ton verwenden</value>
+  </data>
+    <data name="Levels_SoundFailure" xml:space="preserve">
+    <value>Die App kann diese Datei nicht abspielen. Wählen Sie eine andere WAV-Datei auf diesem PC.</value>
+  </data>
+    <data name="Levels_Blinks" xml:space="preserve">
+    <value>Blinkendes Symbol</value>
+  </data>
+    <data name="Levels_BlinksDescription" xml:space="preserve">
+    <value>Das Tray-Symbol blinkt, solange diese Stufe aktiv ist</value>
+  </data>
+    <data name="Battery_EarlierHealth" xml:space="preserve">
+    <value>Früherer Akkuzustand</value>
+  </data>
+    <data name="Battery_LastSleep" xml:space="preserve">
+    <value>Letzter Standby im Akkubetrieb</value>
+  </data>
+    <data name="Settings_SleepDrain" xml:space="preserve">
+    <value>Akkuverbrauch im Standby</value>
+  </data>
+    <data name="Settings_SleepDrainDescription" xml:space="preserve">
+    <value>Zeigt nach dem Standby eine Benachrichtigung, wenn der Akku 5% oder mehr verloren hat</value>
+  </data>
+    <data name="Toast_SleepDrainBody" xml:space="preserve">
+    <value>Der Akku hat im Standby {0} verloren. Dauer: {1}.</value>
   </data>
 </root>

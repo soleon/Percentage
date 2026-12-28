@@ -552,6 +552,30 @@ namespace Percentage.App.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool NotifiesSleepDrain {
+            get {
+                return ((bool)(this["NotifiesSleepDrain"]));
+            }
+            set {
+                this["NotifiesSleepDrain"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string BatteryHealthHistory {
+            get {
+                return ((string)(this["BatteryHealthHistory"]));
+            }
+            set {
+                this["BatteryHealthHistory"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("")]
         public string FloatingWindowShortcut {
             get {

@@ -24,6 +24,7 @@ internal static class ToastNotificationExtensions
     private const string AlarmTag = "alarm";
     private const string ChargerTag = "charger";
     private const string ErrorReportTag = "errorReports";
+    private const string SleepTag = "sleep";
     private const string UpdateTag = "update";
 
     /// <summary>
@@ -42,9 +43,18 @@ internal static class ToastNotificationExtensions
         var toast = new ToastContentBuilder().AddText(level.DisplayName);
         if (level.IsAlarm)
         {
+            toast.SetToastScenario(ToastScenario.Alarm);
+        }
+
+        var sound = NotificationSound.TryPlay(level.SoundFile, level.IsAlarm);
+        if (sound is not null)
+        {
+            toast.AddAudio(new ToastAudio { Silent = true });
+        }
+        else if (level.IsAlarm)
+        {
             // Windows 11 plays the sound of an alarm for 5 seconds, unless it is told to repeat it.
-            toast.SetToastScenario(ToastScenario.Alarm)
-                .AddAudio(new Uri("ms-winsoundevent:Notification.Looping.Alarm"), loop: true);
+            toast.AddAudio(new Uri("ms-winsoundevent:Notification.Looping.Alarm"), loop: true);
         }
 
         if (header is not null)
@@ -54,13 +64,25 @@ internal static class ToastNotificationExtensions
 
         ShowWithButtons(toast.AddText(body), new ToastButton()
             .AddArgument(ActionArgumentKey, Action.DisableBatteryNotification)
-            .AddArgument(LevelIdArgumentKey, level.Id), level.IsAlarm ? AlarmTag : null);
+            .AddArgument(LevelIdArgumentKey, level.Id), level.IsAlarm ? AlarmTag : null, sound);
     }
 
     /// <summary>Shows what happened to the charger. A new notification replaces the last one.</summary>
     /// <param name="disable">What the "Disable" button does.</param>
     /// <param name="lines">The texts; <c>null</c> for no line.</param>
-    internal static void ShowChargerToast(Action disable, params IEnumerable<string?> lines)
+    internal static void ShowChargerToast(Action disable, params IEnumerable<string?> lines) =>
+        ShowLines(ChargerTag, disable, lines);
+
+    /// <summary>Shows what the battery lost while the PC was asleep.</summary>
+    internal static void ShowSleepToast(SleepUse use) => ShowLines(SleepTag, Action.DisableSleepDrainNotification,
+    [
+        Strings.Settings_SleepDrain,
+        string.Format(CultureInfo.CurrentCulture, Strings.Toast_SleepDrainBody,
+            ReadableExtensions.GetReadablePercent(use.Percent / 100d, "P0"),
+            ReadableExtensions.GetReadableTimeSpan(use.Duration))
+    ]);
+
+    private static void ShowLines(string tag, Action disable, IEnumerable<string?> lines)
     {
         var toast = new ToastContentBuilder();
         foreach (var line in lines.OfType<string>())
@@ -68,10 +90,11 @@ internal static class ToastNotificationExtensions
             toast.AddText(line);
         }
 
-        ShowWithButtons(toast, new ToastButton().AddArgument(ActionArgumentKey, disable), ChargerTag);
+        ShowWithButtons(toast, new ToastButton().AddArgument(ActionArgumentKey, disable), tag);
     }
 
-    private static void ShowWithButtons(ToastContentBuilder toast, ToastButton disableButton, string? tag)
+    private static void ShowWithButtons(ToastContentBuilder toast, ToastButton disableButton, string? tag,
+        NotificationSound? sound = null)
     {
         try
         {
@@ -85,10 +108,13 @@ internal static class ToastNotificationExtensions
                     {
                         notification.Tag = tag;
                     }
+
+                    sound?.EndWith(notification);
                 });
         }
-        catch (COMException e)
+        catch (Exception e) when (e is not OutOfMemoryException)
         {
+            sound?.Stop();
             App.SetAppError(e);
         }
     }
@@ -135,7 +161,11 @@ internal static class ToastNotificationExtensions
     internal static void RemoveErrorReportToast() => RemoveToast(ErrorReportTag);
 
     /// <summary>Stops the alarm that is on the screen, if any.</summary>
-    internal static void RemoveAlarmToast() => RemoveToast(AlarmTag);
+    internal static void RemoveAlarmToast()
+    {
+        NotificationSound.StopAlarm();
+        RemoveToast(AlarmTag);
+    }
 
     /// <summary>Tells the user about a new version that they have to download.</summary>
     internal static void ShowNewVersionToast(Version version) => ShowUpdateToast(
@@ -249,6 +279,9 @@ internal static class ToastNotificationExtensions
         OpenDownloadPage,
 
         /// <summary>Restart the app with the new version.</summary>
-        RestartToUpdate
+        RestartToUpdate,
+
+        /// <summary>Turn off the notification about the battery use during sleep.</summary>
+        DisableSleepDrainNotification
     }
 }

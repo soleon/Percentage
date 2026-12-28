@@ -991,8 +991,8 @@ Para o reativar, remova as políticas do sistema que restringem o arranque autom
         <comment>Warning below the box for the shortcut.</comment>
   </data>
     <data name="Settings_GroupCharger" xml:space="preserve">
-    <value>Notificações do carregador</value>
-        <comment>Name of a group on the Settings page: the notifications about the charger.</comment>
+    <value>Notificações do carregador e da suspensão</value>
+        <comment>Name of a group on the Settings page: the notifications about the charger and sleep.</comment>
   </data>
     <data name="Settings_WeakCharger" xml:space="preserve">
     <value>Carregador fraco</value>
@@ -1085,5 +1085,41 @@ Para o reativar, remova as políticas do sistema que restringem o arranque autom
     <data name="Update_FailedBody" xml:space="preserve">
     <value>O Controlo Inteligente de Aplicações pode tê-la bloqueado, pode precisar de um .NET mais recente ou a aplicação não pode alterar ficheiros na sua pasta.</value>
         <comment>Below Update_Failed in the notification. See also Settings_UpdatesSmartAppControl.</comment>
+  </data>
+    <data name="Levels_Sound" xml:space="preserve">
+    <value>Som</value>
+  </data>
+    <data name="Levels_SoundWindows" xml:space="preserve">
+    <value>Som do Windows</value>
+  </data>
+    <data name="Levels_SoundChoose" xml:space="preserve">
+    <value>Escolher um ficheiro de som</value>
+  </data>
+    <data name="Levels_SoundReset" xml:space="preserve">
+    <value>Utilizar o som do Windows</value>
+  </data>
+    <data name="Levels_SoundFailure" xml:space="preserve">
+    <value>A aplicação não consegue reproduzir este ficheiro. Escolha outro ficheiro WAV neste PC.</value>
+  </data>
+    <data name="Levels_Blinks" xml:space="preserve">
+    <value>Ícone intermitente</value>
+  </data>
+    <data name="Levels_BlinksDescription" xml:space="preserve">
+    <value>O ícone do tabuleiro pisca enquanto este nível estiver ativo</value>
+  </data>
+    <data name="Battery_EarlierHealth" xml:space="preserve">
+    <value>Saúde anterior da bateria</value>
+  </data>
+    <data name="Battery_LastSleep" xml:space="preserve">
+    <value>Última suspensão com bateria</value>
+  </data>
+    <data name="Settings_SleepDrain" xml:space="preserve">
+    <value>Consumo da bateria durante a suspensão</value>
+  </data>
+    <data name="Settings_SleepDrainDescription" xml:space="preserve">
+    <value>Mostra uma notificação após a suspensão quando a bateria perdeu 5% ou mais</value>
+  </data>
+    <data name="Toast_SleepDrainBody" xml:space="preserve">
+    <value>A bateria perdeu {0} durante a suspensão. Duração: {1}.</value>
   </data>
 </root>

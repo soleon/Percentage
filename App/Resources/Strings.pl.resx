@@ -991,8 +991,8 @@ Aby je ponownie włączyć, usuń zasady systemu ograniczające automatyczne uru
         <comment>Warning below the box for the shortcut.</comment>
   </data>
     <data name="Settings_GroupCharger" xml:space="preserve">
-    <value>Powiadomienia o ładowarce</value>
-        <comment>Name of a group on the Settings page: the notifications about the charger.</comment>
+    <value>Powiadomienia o ładowarce i uśpieniu</value>
+        <comment>Name of a group on the Settings page: the notifications about the charger and sleep.</comment>
   </data>
     <data name="Settings_WeakCharger" xml:space="preserve">
     <value>Słaba ładowarka</value>
@@ -1085,5 +1085,41 @@ Aby je ponownie włączyć, usuń zasady systemu ograniczające automatyczne uru
     <data name="Update_FailedBody" xml:space="preserve">
     <value>Mogła ją zablokować Inteligentna kontrola aplikacji, może wymagać nowszej wersji .NET albo aplikacja nie może zmieniać plików w swoim folderze.</value>
         <comment>Below Update_Failed in the notification. See also Settings_UpdatesSmartAppControl.</comment>
+  </data>
+    <data name="Levels_Sound" xml:space="preserve">
+    <value>Dźwięk</value>
+  </data>
+    <data name="Levels_SoundWindows" xml:space="preserve">
+    <value>Dźwięk systemu Windows</value>
+  </data>
+    <data name="Levels_SoundChoose" xml:space="preserve">
+    <value>Wybierz plik dźwiękowy</value>
+  </data>
+    <data name="Levels_SoundReset" xml:space="preserve">
+    <value>Użyj dźwięku systemu Windows</value>
+  </data>
+    <data name="Levels_SoundFailure" xml:space="preserve">
+    <value>Aplikacja nie może odtworzyć tego pliku. Wybierz inny plik WAV na tym komputerze.</value>
+  </data>
+    <data name="Levels_Blinks" xml:space="preserve">
+    <value>Migająca ikona</value>
+  </data>
+    <data name="Levels_BlinksDescription" xml:space="preserve">
+    <value>Ikona w zasobniku miga, gdy ten poziom jest aktywny</value>
+  </data>
+    <data name="Battery_EarlierHealth" xml:space="preserve">
+    <value>Wcześniejszy stan baterii</value>
+  </data>
+    <data name="Battery_LastSleep" xml:space="preserve">
+    <value>Ostatnie uśpienie na baterii</value>
+  </data>
+    <data name="Settings_SleepDrain" xml:space="preserve">
+    <value>Zużycie baterii podczas uśpienia</value>
+  </data>
+    <data name="Settings_SleepDrainDescription" xml:space="preserve">
+    <value>Pokazuje powiadomienie po uśpieniu, gdy bateria straciła 5% lub więcej</value>
+  </data>
+    <data name="Toast_SleepDrainBody" xml:space="preserve">
+    <value>Bateria straciła {0} podczas uśpienia. Czas uśpienia: {1}.</value>
   </data>
 </root>

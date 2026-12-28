@@ -33,6 +33,7 @@ public partial class App
     internal const string DefaultFloatingWindowShortcut = "";
     internal const bool DefaultHideAtStartup = false;
     internal const bool DefaultNotifiesDisconnectedCharger = false;
+    internal const bool DefaultNotifiesSleepDrain = false;
     internal const bool DefaultNotifiesWeakCharger = false;
     internal const bool DefaultSendErrorReports = false;
     internal const BatteryDisplay DefaultBatteryDisplay = BatteryDisplay.TrayIcon;
@@ -465,6 +466,9 @@ public partial class App
                 break;
             case ToastNotificationExtensions.Action.DisableDisconnectedChargerNotification:
                 _ = Dispatcher.InvokeAsync(() => Default.NotifiesDisconnectedCharger = false);
+                break;
+            case ToastNotificationExtensions.Action.DisableSleepDrainNotification:
+                _ = Dispatcher.InvokeAsync(() => Default.NotifiesSleepDrain = false);
                 break;
             case ToastNotificationExtensions.Action.ViewUpdate:
                 _ = Dispatcher.InvokeAsync(() => this.ActivateMainWindow().NavigateToPage<SettingsPage>());

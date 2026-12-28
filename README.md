@@ -6,7 +6,7 @@
    charge cycles, temperature, voltage and more.
 4. Show the percentage in a [floating window](#floating-window) that stays on top of other windows.
 5. Switch the Windows [power mode](#power-mode) from the menu of the tray icon.
-6. Get a [notification](#charger-notifications) when your charger is too weak, or when it is disconnected.
+6. Get a [notification](#charger-and-sleep-notifications) when your charger is too weak or disconnected, or when the battery drains during sleep.
 7. Send [feedback](#feedback) to the developer from the app.
 
 **Note**: the native battery percentage icon is also available in Windows 11 Build 26200.7019 or Build 26100.7019. See
@@ -36,9 +36,10 @@ Click the tray icon to see everything that Windows and your battery report, on o
 
 - **At a glance**: the charge, whether the battery is charging, the remaining time, and the time of day when the battery will be
   empty or full.
-- **Power**: the charge rate, whether the PC is plugged in, and whether the power supply is strong enough and energy saver is on.
-- **Capacity and health**: the battery health, how long a full battery lasts at the current use, and the remaining, full charge and
-  design capacity.
+- **Power**: the charge rate, whether the PC is plugged in, whether the power supply is strong enough and energy saver is on, and how
+  much the battery lost in the last sleep without the charger.
+- **Capacity and health**: the battery health now and about half a year ago, how long a full battery lasts at the current use, and
+  the remaining, full charge and design capacity. The app saves the health once a week, so the earlier value appears after four weeks.
 - **About this battery**: the battery type, manufacturer, model, serial number, manufacture date, charge cycles, voltage,
   temperature and more. A PC with two batteries shows each one.
 
@@ -56,6 +57,8 @@ On the "Battery levels" page you can change or delete the levels critical, low, 
 - Each level has a name and a condition: when the battery drops to a percentage, when it charges to a percentage, or when the
   remaining time drops to a value such as 1 hour.
 - Each level can show a notification, once each time the battery reaches it. As an alarm, the notification rings and stays on the screen until you close it, or until you plug in or unplug the charger.
+- Each notification can play your own sound, from a WAV file on your PC.
+- Each level can make the tray icon blink while it applies, for example when the battery is critical.
 - Each level can switch the Windows [power mode](#power-mode) while it applies, for example to best power efficiency when the battery
   is low. After that, the app switches back.
 - The tray icon uses the font, colour and background of the global look, or of the level if it has its own. The global look can change while the battery is charging.
@@ -98,16 +101,18 @@ best performance:
 
 <img src="docs/images/power-mode.png" width="470" alt="Menu of the floating window with the three power modes; Balanced has a check mark">
 
-## Charger notifications
+## Charger and sleep notifications
 
-Turn these on under "Charger notifications" on the "Settings" page:
+Turn these on under "Charger and sleep notifications" on the "Settings" page:
 
 - **Weak charger**: when the charger is too weak, or when the battery drains although the charger is connected.
 - **Charger disconnected**: for example by a loose cable.
+- **Battery use during sleep**: when the battery has lost 5% or more while the PC was asleep without the charger.
 
 ## Take your settings to another PC
 
 "Export" on the "Settings" page saves your settings and battery levels to a file. "Import" reads them on another PC.
+Sound files are not included: copy them to the same folder there, or choose them again.
 
 ## Updates of the portable version
 

@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.IO;
 using System.Text.Json.Serialization;
 using Percentage.App.Extensions;
 using Percentage.App.Resources;
@@ -15,6 +16,7 @@ internal sealed class BatteryLevel : BatteryLook
     public const string HighId = "3";
     public const string FullId = "4";
 
+    private bool _blinks;
     private bool _isAlarm;
     private bool _isChargingLevel;
     private int _minutes;
@@ -22,6 +24,7 @@ internal sealed class BatteryLevel : BatteryLook
     private bool _notifies = true;
     private int _percent;
     private Guid? _powerMode;
+    private string? _soundFile;
 
     public required string Id { get; init; }
 
@@ -107,6 +110,24 @@ internal sealed class BatteryLevel : BatteryLook
     {
         get => _isAlarm;
         set => SetValue(ref _isAlarm, value);
+    }
+
+    /// <summary>
+    ///     The path of the WAV file that the notification plays, or <c>null</c> for the sound of Windows.
+    /// </summary>
+    public string? SoundFile
+    {
+        get => _soundFile;
+        set => SetValue(ref _soundFile, value, nameof(SoundFile), nameof(SoundName));
+    }
+
+    [JsonIgnore] public string? SoundName => Path.GetFileNameWithoutExtension(SoundFile);
+
+    /// <summary>Whether the tray icon blinks while the level applies.</summary>
+    public bool Blinks
+    {
+        get => _blinks;
+        set => SetValue(ref _blinks, value);
     }
 
     /// <summary>The settings that this level is part of. They keep every threshold unique.</summary>

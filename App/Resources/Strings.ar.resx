@@ -991,8 +991,8 @@
         <comment>Warning below the box for the shortcut.</comment>
   </data>
     <data name="Settings_GroupCharger" xml:space="preserve">
-    <value>إشعارات الشاحن</value>
-        <comment>Name of a group on the Settings page: the notifications about the charger.</comment>
+    <value>إشعارات الشاحن والسكون</value>
+        <comment>Name of a group on the Settings page: the notifications about the charger and sleep.</comment>
   </data>
     <data name="Settings_WeakCharger" xml:space="preserve">
     <value>شاحن ضعيف</value>
@@ -1085,5 +1085,41 @@
     <data name="Update_FailedBody" xml:space="preserve">
     <value>ربما حظره التحكم الذكي في التطبيقات، أو يحتاج إلى إصدار أحدث من .NET، أو لا يُسمح للتطبيق بتغيير الملفات في مجلده.</value>
         <comment>Below Update_Failed in the notification. See also Settings_UpdatesSmartAppControl.</comment>
+  </data>
+    <data name="Levels_Sound" xml:space="preserve">
+    <value>الصوت</value>
+  </data>
+    <data name="Levels_SoundWindows" xml:space="preserve">
+    <value>صوت Windows</value>
+  </data>
+    <data name="Levels_SoundChoose" xml:space="preserve">
+    <value>اختيار ملف صوتي</value>
+  </data>
+    <data name="Levels_SoundReset" xml:space="preserve">
+    <value>استخدام صوت Windows</value>
+  </data>
+    <data name="Levels_SoundFailure" xml:space="preserve">
+    <value>لا يمكن للتطبيق تشغيل هذا الملف. اختر ملف WAV آخر على هذا الكمبيوتر.</value>
+  </data>
+    <data name="Levels_Blinks" xml:space="preserve">
+    <value>أيقونة وامضة</value>
+  </data>
+    <data name="Levels_BlinksDescription" xml:space="preserve">
+    <value>تومض أيقونة شريط المهام أثناء سريان هذا المستوى</value>
+  </data>
+    <data name="Battery_EarlierHealth" xml:space="preserve">
+    <value>صحة البطارية السابقة</value>
+  </data>
+    <data name="Battery_LastSleep" xml:space="preserve">
+    <value>آخر سكون على البطارية</value>
+  </data>
+    <data name="Settings_SleepDrain" xml:space="preserve">
+    <value>استهلاك البطارية أثناء السكون</value>
+  </data>
+    <data name="Settings_SleepDrainDescription" xml:space="preserve">
+    <value>يعرض إشعارًا بعد السكون عندما تفقد البطارية 5% أو أكثر</value>
+  </data>
+    <data name="Toast_SleepDrainBody" xml:space="preserve">
+    <value>فقدت البطارية {0} أثناء السكون. مدة السكون: {1}.</value>
   </data>
 </root>

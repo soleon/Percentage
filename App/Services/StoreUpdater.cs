@@ -70,7 +70,8 @@ internal static partial class StoreUpdater
         // Separately, because the user may open a window during the download, and the installation closes the app. The
         // next try does not download the update again.
         var download = await store.TrySilentDownloadStorePackageUpdatesAsync(updates);
-        if (download.OverallState == StorePackageUpdateState.Completed && !Application.Current.HasOpenWindow)
+        if (download.OverallState == StorePackageUpdateState.Completed && !Application.Current.HasOpenWindow &&
+            !NotificationSound.IsAlarmRinging)
         {
             _ = await store.TrySilentDownloadAndInstallStorePackageUpdatesAsync(updates);
         }

@@ -991,8 +991,8 @@ Para volver a activarlo, elimina las directivas del sistema que restringen el in
         <comment>Warning below the box for the shortcut.</comment>
   </data>
     <data name="Settings_GroupCharger" xml:space="preserve">
-    <value>Notificaciones del cargador</value>
-        <comment>Name of a group on the Settings page: the notifications about the charger.</comment>
+    <value>Notificaciones del cargador y la suspensión</value>
+        <comment>Name of a group on the Settings page: the notifications about the charger and sleep.</comment>
   </data>
     <data name="Settings_WeakCharger" xml:space="preserve">
     <value>Cargador insuficiente</value>
@@ -1085,5 +1085,41 @@ Para volver a activarlo, elimina las directivas del sistema que restringen el in
     <data name="Update_FailedBody" xml:space="preserve">
     <value>Es posible que Control Inteligente de Aplicaciones la haya bloqueado, que necesite una versión más reciente de .NET o que la aplicación no pueda cambiar archivos en su carpeta.</value>
         <comment>Below Update_Failed in the notification. See also Settings_UpdatesSmartAppControl.</comment>
+  </data>
+    <data name="Levels_Sound" xml:space="preserve">
+    <value>Sonido</value>
+  </data>
+    <data name="Levels_SoundWindows" xml:space="preserve">
+    <value>Sonido de Windows</value>
+  </data>
+    <data name="Levels_SoundChoose" xml:space="preserve">
+    <value>Elegir un archivo de sonido</value>
+  </data>
+    <data name="Levels_SoundReset" xml:space="preserve">
+    <value>Usar el sonido de Windows</value>
+  </data>
+    <data name="Levels_SoundFailure" xml:space="preserve">
+    <value>La aplicación no puede reproducir este archivo. Elija otro archivo WAV de este PC.</value>
+  </data>
+    <data name="Levels_Blinks" xml:space="preserve">
+    <value>Icono intermitente</value>
+  </data>
+    <data name="Levels_BlinksDescription" xml:space="preserve">
+    <value>El icono de la bandeja parpadea mientras este nivel está activo</value>
+  </data>
+    <data name="Battery_EarlierHealth" xml:space="preserve">
+    <value>Estado anterior de la batería</value>
+  </data>
+    <data name="Battery_LastSleep" xml:space="preserve">
+    <value>Última suspensión con batería</value>
+  </data>
+    <data name="Settings_SleepDrain" xml:space="preserve">
+    <value>Consumo de batería durante la suspensión</value>
+  </data>
+    <data name="Settings_SleepDrainDescription" xml:space="preserve">
+    <value>Muestra una notificación después de la suspensión cuando la batería ha perdido un 5% o más</value>
+  </data>
+    <data name="Toast_SleepDrainBody" xml:space="preserve">
+    <value>La batería perdió {0} durante la suspensión. Duración: {1}.</value>
   </data>
 </root>

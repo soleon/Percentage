@@ -991,8 +991,8 @@
         <comment>Warning below the box for the shortcut.</comment>
   </data>
     <data name="Settings_GroupCharger" xml:space="preserve">
-    <value>充电器通知</value>
-        <comment>Name of a group on the Settings page: the notifications about the charger.</comment>
+    <value>充电器和睡眠通知</value>
+        <comment>Name of a group on the Settings page: the notifications about the charger and sleep.</comment>
   </data>
     <data name="Settings_WeakCharger" xml:space="preserve">
     <value>充电器功率不足</value>
@@ -1085,5 +1085,41 @@
     <data name="Update_FailedBody" xml:space="preserve">
     <value>可能是智能应用控制阻止了它，它需要更新的 .NET，或者应用无法更改其文件夹中的文件。</value>
         <comment>Below Update_Failed in the notification. See also Settings_UpdatesSmartAppControl.</comment>
+  </data>
+    <data name="Levels_Sound" xml:space="preserve">
+    <value>声音</value>
+  </data>
+    <data name="Levels_SoundWindows" xml:space="preserve">
+    <value>Windows 声音</value>
+  </data>
+    <data name="Levels_SoundChoose" xml:space="preserve">
+    <value>选择声音文件</value>
+  </data>
+    <data name="Levels_SoundReset" xml:space="preserve">
+    <value>使用 Windows 声音</value>
+  </data>
+    <data name="Levels_SoundFailure" xml:space="preserve">
+    <value>本应用无法播放此文件。请选择此电脑上的其他 WAV 文件。</value>
+  </data>
+    <data name="Levels_Blinks" xml:space="preserve">
+    <value>图标闪烁</value>
+  </data>
+    <data name="Levels_BlinksDescription" xml:space="preserve">
+    <value>在此级别生效期间，托盘图标会闪烁</value>
+  </data>
+    <data name="Battery_EarlierHealth" xml:space="preserve">
+    <value>之前的电池健康度</value>
+  </data>
+    <data name="Battery_LastSleep" xml:space="preserve">
+    <value>上次使用电池时的睡眠</value>
+  </data>
+    <data name="Settings_SleepDrain" xml:space="preserve">
+    <value>睡眠期间的耗电</value>
+  </data>
+    <data name="Settings_SleepDrainDescription" xml:space="preserve">
+    <value>睡眠结束后，如果电量减少了 5% 或更多，则显示通知</value>
+  </data>
+    <data name="Toast_SleepDrainBody" xml:space="preserve">
+    <value>睡眠期间电量减少了 {0}。睡眠时长：{1}。</value>
   </data>
 </root>

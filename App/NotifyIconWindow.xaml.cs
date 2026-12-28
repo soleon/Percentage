@@ -40,6 +40,7 @@ public partial class NotifyIconWindow
     private readonly ChargerMonitor _chargerMonitor = new();
     private readonly LevelPowerMode _levelPowerMode = new(PowerMode.Get, PowerMode.Set);
     private readonly NotificationGate _notificationGate = new();
+    private readonly SleepTracker _sleep = new();
     private readonly TimeLevelTracker _timeLevels = new();
 
     // Windows broadcasts "TaskbarCreated" when Explorer has restarted and lost every tray icon.
@@ -73,6 +74,7 @@ public partial class NotifyIconWindow
     // gets both back. Save it if users notice.
     private BatteryDisplay _displayWithFloatingWindow = BatteryDisplay.Both;
 
+    private DateOnly _healthDate;
     private bool? _isPlugged;
 
     public NotifyIconWindow()
@@ -100,6 +102,9 @@ public partial class NotifyIconWindow
 
     /// <summary>Whether the keyboard shortcut does not work, because Windows or another app uses it.</summary>
     internal bool IsShortcutTaken { get; private set; }
+
+    /// <summary>What the battery lost in the last sleep, or null when not known.</summary>
+    internal SleepUse? LastSleep => _sleep.Last;
 
     private static async Task ShutDownAsync()
     {
@@ -225,10 +230,15 @@ public partial class NotifyIconWindow
 
         // WPF-UI does not add its icon back after an Explorer restart; UpdateBatteryStatus does.
         var taskbarCreated = RegisterWindowMessage("TaskbarCreated");
-        _taskbarListener.AddHook((IntPtr _, int message, IntPtr _, IntPtr _, ref bool _) =>
+        _taskbarListener.AddHook((IntPtr _, int message, IntPtr wParam, IntPtr _, ref bool _) =>
         {
             const int hotKey = 0x312;
-            if (message == taskbarCreated)
+            const int powerBroadcast = 0x218;
+            if (message == powerBroadcast)
+            {
+                OnPowerBroadcast(wParam);
+            }
+            else if (message == taskbarCreated)
             {
                 _batteryStatusUpdateSubject.OnNext(false);
             }
@@ -239,6 +249,9 @@ public partial class NotifyIconWindow
 
             return IntPtr.Zero;
         });
+
+        // PCs with modern standby only tell the windows that ask. SystemEvents does not say whether the user is back.
+        _ = RegisterSuspendResumeNotification(_taskbarListener.Handle, 0);
 
         // Initial update.
         _batteryStatusUpdateSubject.OnNext(false);
@@ -263,6 +276,21 @@ public partial class NotifyIconWindow
         if (!Default.HideAtStartup && !PortableUpdater.IsSilentStart)
         {
             Application.Current.ActivateMainWindow().NavigateToPage<DetailsPage>();
+        }
+    }
+
+    private void OnPowerBroadcast(IntPtr powerEvent)
+    {
+        const int suspend = 4;
+        const int resumeByUser = 7;
+        if (powerEvent == suspend)
+        {
+            _sleep.Suspend(Stopwatch.GetElapsedTime(0));
+        }
+        else if (powerEvent == resumeByUser)
+        {
+            _sleep.Resume(Stopwatch.GetElapsedTime(0));
+            _batteryStatusUpdateSubject.OnNext(false);
         }
     }
 
@@ -363,6 +391,9 @@ public partial class NotifyIconWindow
     [return: MarshalAs(UnmanagedType.Bool)]
     private static partial bool UnregisterHotKey(IntPtr window, int id);
 
+    [LibraryImport("user32.dll")]
+    private static partial IntPtr RegisterSuspendResumeNotification(IntPtr recipient, int flags);
+
     public void RequestBatteryStatusUpdate() => _batteryStatusUpdateSubject.OnNext(false);
 
     private static void SaveSettings()
@@ -419,7 +450,8 @@ public partial class NotifyIconWindow
 
         try
         {
-            var look = TrayLook.Resolve(settings, decision.IsCharging, [.. _timeLevels.Levels, decision.Level]);
+            BatteryLevel?[] currentLevels = [.. _timeLevels.Levels, decision.Level];
+            var look = TrayLook.Resolve(settings, decision.IsCharging, currentLevels);
             var isTrayIconShown = Default.BatteryDisplay != BatteryDisplay.FloatingWindow;
             try
             {
@@ -444,6 +476,8 @@ public partial class NotifyIconWindow
                 // After the new picture, because .NET destroys the one that WPF-UI starts with.
                 NotifyIcon.EnsureInTaskbar();
             }
+
+            NotifyIcon.Blinks = isTrayIconShown && currentLevels.Any(level => level?.Blinks == true);
         }
         catch (Exception e)
         {
@@ -459,6 +493,13 @@ public partial class NotifyIconWindow
                 decision.TooltipBody);
         }
 
+        if (_sleep.Update(decision.Percent, isPlugged || decision.IsCharging,
+                Stopwatch.GetElapsedTime(0)) is { Percent: >= 5 } sleepUse && Default.NotifiesSleepDrain)
+        {
+            ToastNotificationExtensions.ShowSleepToast(sleepUse);
+        }
+
+        UpdateHealthHistory(readings);
         if (!rendersIcon)
         {
             // A report can arrive while the user drags a level, which must not set off its alarm.
@@ -491,6 +532,22 @@ public partial class NotifyIconWindow
         {
             ToastNotificationExtensions.ShowToastNotification(decision.Level!, decision.TooltipTitle,
                 decision.TooltipBody);
+        }
+    }
+
+    private void UpdateHealthHistory(BatteryReadings readings)
+    {
+        var today = DateOnly.FromDateTime(DateTime.Today);
+        if (today == _healthDate || readings.Health is null)
+        {
+            return;
+        }
+
+        _healthDate = today;
+        var history = BatteryHealthHistory.Add(Default.BatteryHealthHistory, readings, today);
+        if (history != Default.BatteryHealthHistory)
+        {
+            Default.BatteryHealthHistory = history;
         }
     }
 

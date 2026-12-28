@@ -37,8 +37,8 @@ public sealed class PortableUpdaterTests : IDisposable
     [InlineData(UpdateMode.Download, false, true, false, UpdateStep.None)]
     [InlineData(UpdateMode.Automatic, false, true, false, UpdateStep.None)]
     internal void Every_mode_takes_its_next_step(UpdateMode mode, bool isDownloaded, bool isAnnounced,
-        bool hasOpenWindow, UpdateStep expected) =>
-        Assert.Equal(expected, PortableUpdater.GetStep(mode, isDownloaded, isAnnounced, hasOpenWindow));
+        bool isInUse, UpdateStep expected) =>
+        Assert.Equal(expected, PortableUpdater.GetStep(mode, isDownloaded, isAnnounced, isInUse));
 
     [Fact]
     public void A_release_has_the_exe_for_this_processor()

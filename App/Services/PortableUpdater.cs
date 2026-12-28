@@ -249,14 +249,14 @@ internal static class PortableUpdater
         }
 
         UpdateStep GetNextStep() => GetStep(Default.UpdateMode, IsDownloaded,
-            Default.AnnouncedVersion == release.Version.ToString(), Application.Current.HasOpenWindow);
+            Default.AnnouncedVersion == release.Version.ToString(), Application.Current.HasOpenWindow || NotificationSound.IsAlarmRinging);
     }
 
     /// <param name="mode">What the user wants.</param>
     /// <param name="isDownloaded">Whether the new exe is on this PC.</param>
     /// <param name="isAnnounced">Whether there was a notification about this version, also about a failure.</param>
-    /// <param name="hasOpenWindow">Whether a restart would close a window that the user may be using.</param>
-    internal static UpdateStep GetStep(UpdateMode mode, bool isDownloaded, bool isAnnounced, bool hasOpenWindow) =>
+    /// <param name="isInUse">Whether a restart would close a window that the user may be using, or end an alarm.</param>
+    internal static UpdateStep GetStep(UpdateMode mode, bool isDownloaded, bool isAnnounced, bool isInUse) =>
         mode switch
         {
             UpdateMode.Notify when !isAnnounced => UpdateStep.Notify,
@@ -264,7 +264,7 @@ internal static class PortableUpdater
             // Announced, but not here: it failed, so it would fail again.
             UpdateMode.Download or UpdateMode.Automatic when !isDownloaded && !isAnnounced => UpdateStep.Download,
             UpdateMode.Download when isDownloaded && !isAnnounced => UpdateStep.AskToRestart,
-            UpdateMode.Automatic when isDownloaded && !hasOpenWindow => UpdateStep.Install,
+            UpdateMode.Automatic when isDownloaded && !isInUse => UpdateStep.Install,
             _ => UpdateStep.None
         };
 

@@ -12,13 +12,16 @@ public sealed class SettingsFileTests
         var levels = BatteryLevelSettings.CreateDefault();
         levels.AddNew().Minutes = 45;
         levels.Levels[0].PowerMode = PowerMode.BestEfficiency;
+        levels.Levels[1].SoundFile = @"C:\Windows\Media\Alarm02.wav";
+        levels.Levels[1].Blinks = true;
         var source = new Settings
         {
             BatteryDisplay = BatteryDisplay.Both, FloatingWindowBounds = new Rect(1.5, -2, 30, 40),
             FloatingWindowShortcut = "Ctrl+Alt+B", HideAtStartup = true, Language = "de",
             MainWindowSize = new Size(700.5, 900),
             BatteryLevels = levels.ToJson(), SendErrorReports = true, PowerModeChange = "x",
-            UpdateMode = UpdateMode.Automatic, AnnouncedVersion = "2.7.0", DownloadedDigest = "sha256:aa"
+            UpdateMode = UpdateMode.Automatic, AnnouncedVersion = "2.7.0", DownloadedDigest = "sha256:aa",
+            BatteryHealthHistory = "[]"
         };
 
         var target = new Settings { ShowPercentSign = true };
@@ -30,11 +33,15 @@ public sealed class SettingsFileTests
         var imported = BatteryLevelSettings.Parse(target.BatteryLevels);
         Assert.Equal((45, PowerMode.BestEfficiency), (imported.Levels[4].Minutes, imported.Levels[0].PowerMode));
 
+        Assert.Equal((@"C:\Windows\Media\Alarm02.wav", "Alarm02", true),
+            (imported.Levels[1].SoundFile, imported.Levels[1].SoundName, imported.Levels[1].Blinks));
+        Assert.Equal((null, false), (imported.Levels[0].SoundFile, imported.Levels[0].Blinks));
+
         Assert.Equal(UpdateMode.Automatic, target.UpdateMode);
 
         // Not from a file: only the user can agree to reports, and the others belong to the other PC.
-        Assert.Equal((false, "", "", "", Size.Empty), (target.SendErrorReports, target.PowerModeChange,
-            target.AnnouncedVersion, target.DownloadedDigest, target.MainWindowSize));
+        Assert.Equal((false, "", "", "", Size.Empty, ""), (target.SendErrorReports, target.PowerModeChange,
+            target.AnnouncedVersion, target.DownloadedDigest, target.MainWindowSize, target.BatteryHealthHistory));
     }
 
     [Theory]

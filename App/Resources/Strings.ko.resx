@@ -991,8 +991,8 @@
         <comment>Warning below the box for the shortcut.</comment>
   </data>
     <data name="Settings_GroupCharger" xml:space="preserve">
-    <value>충전기 알림</value>
-        <comment>Name of a group on the Settings page: the notifications about the charger.</comment>
+    <value>충전기 및 절전 알림</value>
+        <comment>Name of a group on the Settings page: the notifications about the charger and sleep.</comment>
   </data>
     <data name="Settings_WeakCharger" xml:space="preserve">
     <value>충전기 전력 부족</value>
@@ -1085,5 +1085,41 @@
     <data name="Update_FailedBody" xml:space="preserve">
     <value>스마트 앱 컨트롤이 차단했거나, 더 최신 .NET이 필요하거나, 앱이 폴더의 파일을 변경할 수 없을 수 있습니다.</value>
         <comment>Below Update_Failed in the notification. See also Settings_UpdatesSmartAppControl.</comment>
+  </data>
+    <data name="Levels_Sound" xml:space="preserve">
+    <value>소리</value>
+  </data>
+    <data name="Levels_SoundWindows" xml:space="preserve">
+    <value>Windows 소리</value>
+  </data>
+    <data name="Levels_SoundChoose" xml:space="preserve">
+    <value>소리 파일 선택</value>
+  </data>
+    <data name="Levels_SoundReset" xml:space="preserve">
+    <value>Windows 소리 사용</value>
+  </data>
+    <data name="Levels_SoundFailure" xml:space="preserve">
+    <value>이 파일은 재생할 수 없습니다. 이 PC에 있는 다른 WAV 파일을 선택하세요.</value>
+  </data>
+    <data name="Levels_Blinks" xml:space="preserve">
+    <value>아이콘 깜박임</value>
+  </data>
+    <data name="Levels_BlinksDescription" xml:space="preserve">
+    <value>이 수준인 동안 트레이 아이콘이 깜박입니다</value>
+  </data>
+    <data name="Battery_EarlierHealth" xml:space="preserve">
+    <value>이전 배터리 성능 상태</value>
+  </data>
+    <data name="Battery_LastSleep" xml:space="preserve">
+    <value>배터리 사용 중 마지막 절전</value>
+  </data>
+    <data name="Settings_SleepDrain" xml:space="preserve">
+    <value>절전 중 배터리 사용량</value>
+  </data>
+    <data name="Settings_SleepDrainDescription" xml:space="preserve">
+    <value>절전 후 배터리가 5% 이상 줄었을 때 알림을 표시합니다</value>
+  </data>
+    <data name="Toast_SleepDrainBody" xml:space="preserve">
+    <value>절전 중 배터리가 {0} 줄었습니다. 절전 시간: {1}</value>
   </data>
 </root>

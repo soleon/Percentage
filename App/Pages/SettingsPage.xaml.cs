@@ -228,6 +228,7 @@ public partial class SettingsPage
         UpdateShortcutWarning();
         Default.NotifiesWeakCharger = App.DefaultNotifiesWeakCharger;
         Default.NotifiesDisconnectedCharger = App.DefaultNotifiesDisconnectedCharger;
+        Default.NotifiesSleepDrain = App.DefaultNotifiesSleepDrain;
         Default.ShutDownWithoutConfirmation = App.DefaultShutDownWithoutConfirmation;
         Default.Language = SupportedLanguages.SystemCultureName;
         Default.SendErrorReports = App.DefaultSendErrorReports;
