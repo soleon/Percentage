@@ -1111,7 +1111,7 @@ To re-enable it, remove any system policies that restrict auto start, and go to 
         <comment>Name of a setting of a battery level.</comment>
   </data>
     <data name="Levels_BlinksDescription" xml:space="preserve">
-    <value>The tray icon blinks while this level applies</value>
+    <value>The tray icon and the floating window blink while this level applies</value>
         <comment>Below Levels_Blinks.</comment>
   </data>
     <data name="Battery_EarlierHealth" xml:space="preserve">

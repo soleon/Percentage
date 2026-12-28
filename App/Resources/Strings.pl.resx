@@ -1105,7 +1105,7 @@ Aby je ponownie włączyć, usuń zasady systemu ograniczające automatyczne uru
     <value>Migająca ikona</value>
   </data>
     <data name="Levels_BlinksDescription" xml:space="preserve">
-    <value>Ikona w zasobniku miga, gdy ten poziom jest aktywny</value>
+    <value>Ikona w zasobniku i pływające okno migają, gdy ten poziom jest aktywny</value>
   </data>
     <data name="Battery_EarlierHealth" xml:space="preserve">
     <value>Wcześniejszy stan baterii</value>

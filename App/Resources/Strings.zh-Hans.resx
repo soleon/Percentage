@@ -1105,7 +1105,7 @@
     <value>图标闪烁</value>
   </data>
     <data name="Levels_BlinksDescription" xml:space="preserve">
-    <value>在此级别生效期间，托盘图标会闪烁</value>
+    <value>在此级别生效期间，托盘图标和悬浮窗会闪烁</value>
   </data>
     <data name="Battery_EarlierHealth" xml:space="preserve">
     <value>之前的电池健康度</value>

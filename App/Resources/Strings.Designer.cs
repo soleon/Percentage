@@ -857,7 +857,7 @@ namespace Percentage.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The tray icon blinks while this level applies.
+        ///   Looks up a localized string similar to The tray icon and the floating window blink while this level applies.
         /// </summary>
         public static string Levels_BlinksDescription {
             get {

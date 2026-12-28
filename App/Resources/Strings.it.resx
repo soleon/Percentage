@@ -1105,7 +1105,7 @@ Per riattivarlo, rimuovi eventuali criteri di sistema che limitano l'avvio autom
     <value>Icona lampeggiante</value>
   </data>
     <data name="Levels_BlinksDescription" xml:space="preserve">
-    <value>L'icona della barra delle applicazioni lampeggia finché questo livello è attivo</value>
+    <value>L'icona della barra delle applicazioni e la finestra mobile lampeggiano finché questo livello è attivo</value>
   </data>
     <data name="Battery_EarlierHealth" xml:space="preserve">
     <value>Stato di salute precedente</value>

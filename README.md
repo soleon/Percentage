@@ -60,7 +60,7 @@ On the "Battery levels" page you can change or delete the levels critical, low, 
   remaining time drops to a value such as 1 hour.
 - Each level can show a notification, once each time the battery reaches it. As an alarm, the notification rings and stays on the screen until you close it, or until you plug in or unplug the charger.
 - Each notification can play your own sound, from a WAV file on your PC.
-- Each level can make the tray icon blink while it applies, for example when the battery is critical.
+- Each level can make the tray icon and the floating window blink while it applies, for example when the battery is critical.
 - Each level can switch the Windows [power mode](#power-mode) while it applies, for example to best power efficiency when the battery
   is low. After that, the app switches back.
 - The tray icon uses the font, colour and background of the global look, or of the level if it has its own. The global look can change while the battery is charging.

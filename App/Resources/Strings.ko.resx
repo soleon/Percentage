@@ -1105,7 +1105,7 @@
     <value>아이콘 깜박임</value>
   </data>
     <data name="Levels_BlinksDescription" xml:space="preserve">
-    <value>이 수준인 동안 트레이 아이콘이 깜박입니다</value>
+    <value>이 수준인 동안 트레이 아이콘과 플로팅 창이 깜박입니다</value>
   </data>
     <data name="Battery_EarlierHealth" xml:space="preserve">
     <value>이전 배터리 성능 상태</value>

@@ -85,6 +85,9 @@ public partial class SafeNotifyIcon : NotifyIcon
     /// <summary>Wires the timer that makes the icon blink.</summary>
     public SafeNotifyIcon() => _blinkTimer.Tick += (_, _) => ShowBlankIcon(!_isBlank);
 
+    /// <summary>Raised with <c>true</c> when the icon disappears, and with <c>false</c> when it is back.</summary>
+    public event Action<bool>? Blinked;
+
     /// <summary>Whether the icon disappears every other second.</summary>
     public bool Blinks
     {
@@ -162,6 +165,7 @@ public partial class SafeNotifyIcon : NotifyIcon
     private void ShowBlankIcon(bool isBlank)
     {
         _isBlank = isBlank;
+        Blinked?.Invoke(isBlank);
 
         // Only for this call: WPF-UI and the code above keep using the real icon.
         var data = GetShellIconData();

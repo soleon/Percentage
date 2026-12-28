@@ -1105,7 +1105,7 @@
     <value>Мигающий значок</value>
   </data>
     <data name="Levels_BlinksDescription" xml:space="preserve">
-    <value>Значок мигает, пока активен этот уровень</value>
+    <value>Значок и плавающее окно мигают, пока активен этот уровень</value>
   </data>
     <data name="Battery_EarlierHealth" xml:space="preserve">
     <value>Прежнее состояние батареи</value>

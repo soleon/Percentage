@@ -1105,7 +1105,7 @@ Pour le réactiver, supprimez les stratégies système qui restreignent le déma
     <value>Icône clignotante</value>
   </data>
     <data name="Levels_BlinksDescription" xml:space="preserve">
-    <value>L'icône de la barre d'état clignote tant que ce niveau est actif</value>
+    <value>L'icône de la barre d'état et la fenêtre flottante clignotent tant que ce niveau est actif</value>
   </data>
     <data name="Battery_EarlierHealth" xml:space="preserve">
     <value>État antérieur de la batterie</value>

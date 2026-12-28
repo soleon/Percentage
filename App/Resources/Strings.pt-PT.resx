@@ -1105,7 +1105,7 @@ Para o reativar, remova as políticas do sistema que restringem o arranque autom
     <value>Ícone intermitente</value>
   </data>
     <data name="Levels_BlinksDescription" xml:space="preserve">
-    <value>O ícone do tabuleiro pisca enquanto este nível estiver ativo</value>
+    <value>O ícone do tabuleiro e a janela flutuante piscam enquanto este nível estiver ativo</value>
   </data>
     <data name="Battery_EarlierHealth" xml:space="preserve">
     <value>Saúde anterior da bateria</value>

@@ -317,7 +317,7 @@
 
         <WrapPanel HorizontalAlignment="Right">
             <ui:Button Content="{loc:Localize Settings_Export}"
-                       Icon="{ui:SymbolIcon ArrowExportUp20}"
+                       Icon="{ui:SymbolIcon ArrowExportLtr20}"
                        Margin="0,0,8,8"
                        Click="OnExportButtonClick" />
             <ui:Button Content="{loc:Localize Settings_Import}"

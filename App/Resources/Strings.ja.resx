@@ -1105,7 +1105,7 @@
     <value>アイコンの点滅</value>
   </data>
     <data name="Levels_BlinksDescription" xml:space="preserve">
-    <value>このレベルの間、トレイアイコンが点滅します</value>
+    <value>このレベルの間、トレイアイコンとフローティングウィンドウが点滅します</value>
   </data>
     <data name="Battery_EarlierHealth" xml:space="preserve">
     <value>以前のバッテリー状態</value>

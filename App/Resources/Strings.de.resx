@@ -1105,7 +1105,7 @@ Um ihn wieder zu aktivieren, entfernen Sie alle Systemrichtlinien, die den autom
     <value>Blinkendes Symbol</value>
   </data>
     <data name="Levels_BlinksDescription" xml:space="preserve">
-    <value>Das Tray-Symbol blinkt, solange diese Stufe aktiv ist</value>
+    <value>Tray-Symbol und schwebendes Fenster blinken, solange diese Stufe aktiv ist</value>
   </data>
     <data name="Battery_EarlierHealth" xml:space="preserve">
     <value>Früherer Akkuzustand</value>

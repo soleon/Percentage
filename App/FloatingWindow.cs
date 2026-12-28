@@ -102,6 +102,9 @@ internal sealed partial class FloatingWindow : Window
         MoveToSavedPlace();
     }
 
+    /// <summary>Hides or shows the text. The background stays, so that the user can still find and drag the window.</summary>
+    internal void ShowText(bool isShown) => ((UIElement)Content).Opacity = isShown ? 1 : 0;
+
     /// <summary>Shows <paramref name="colour" />, or for <c>null</c> the acrylic of the main window.</summary>
     private void SetBackground(Brush? colour)
     {

@@ -1105,7 +1105,7 @@
     <value>אייקון מהבהב</value>
   </data>
     <data name="Levels_BlinksDescription" xml:space="preserve">
-    <value>אייקון המגש מהבהב כל עוד רמה זו פעילה</value>
+    <value>אייקון המגש והחלון הצף מהבהבים כל עוד רמה זו פעילה</value>
   </data>
     <data name="Battery_EarlierHealth" xml:space="preserve">
     <value>בריאות הסוללה בעבר</value>

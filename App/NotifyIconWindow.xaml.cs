@@ -81,6 +81,7 @@ public partial class NotifyIconWindow
     {
         SystemThemeWatcher.Watch(this);
         InitializeComponent();
+        NotifyIcon.Blinked += isBlank => _floatingWindow?.ShowText(!isBlank);
 
         // SystemEvents and PowerManager are static publishers that root their handler lambdas
         // for the process lifetime; attach them once in the constructor (not OnLoaded) so a
@@ -486,7 +487,8 @@ public partial class NotifyIconWindow
                 NotifyIcon.EnsureInTaskbar();
             }
 
-            NotifyIcon.Blinks = isTrayIconShown && currentLevels.Any(level => level?.Blinks == true);
+            // Also without the tray icon, because the floating window follows it.
+            NotifyIcon.Blinks = currentLevels.Any(level => level?.Blinks == true);
         }
         catch (Exception e)
         {

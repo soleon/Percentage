@@ -1105,7 +1105,7 @@ Para volver a activarlo, elimina las directivas del sistema que restringen el in
     <value>Icono intermitente</value>
   </data>
     <data name="Levels_BlinksDescription" xml:space="preserve">
-    <value>El icono de la bandeja parpadea mientras este nivel está activo</value>
+    <value>El icono de la bandeja y la ventana flotante parpadean mientras este nivel está activo</value>
   </data>
     <data name="Battery_EarlierHealth" xml:space="preserve">
     <value>Estado anterior de la batería</value>

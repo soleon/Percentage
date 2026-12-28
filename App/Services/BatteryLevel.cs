@@ -123,7 +123,7 @@ internal sealed class BatteryLevel : BatteryLook
 
     [JsonIgnore] public string? SoundName => Path.GetFileNameWithoutExtension(SoundFile);
 
-    /// <summary>Whether the tray icon blinks while the level applies.</summary>
+    /// <summary>Whether the tray icon and the floating window blink while the level applies.</summary>
     public bool Blinks
     {
         get => _blinks;
