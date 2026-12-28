@@ -43,7 +43,8 @@ public sealed class BatteryEvaluatorTests
     [InlineData(false, 0.5f, 9300, null, 0, "2:35")]
     [InlineData(false, 0.5f, 59, null, 0, "0:00")]
     [InlineData(false, 0.5f, 90000, null, 0, "25:00")]
-    [InlineData(false, 0.5f, -1, null, 0, null)] // Windows has no estimate.
+    [InlineData(false, 0.5f, -1, null, 0, null)] // Neither Windows nor the battery gives a hint.
+    [InlineData(false, 0.5f, -1, -10000, 25000, "2:30")] // Windows has no estimate.
     [InlineData(false, 1f, 18000, null, 0, "5:00")]
     [InlineData(true, 0.8f, -1, 8000, 40000, "1:15")]
     [InlineData(true, 0.99f, -1, 8000, 52000, "0:00")] // Over its reported capacity.

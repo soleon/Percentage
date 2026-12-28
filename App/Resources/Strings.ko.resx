@@ -907,7 +907,7 @@
         <comment>Header of the switch that adds the remaining time to the floating window.</comment>
   </data>
     <data name="Settings_FloatingWindowShowsTimeDescription" xml:space="preserve">
-    <value>Windows에서 예측할 수 있으면 배터리가 방전되거나 완충될 때까지의 시간과 분을 표시합니다</value>
+    <value>예측할 수 있으면 배터리가 방전되거나 완충될 때까지의 시간과 분을 표시합니다</value>
         <comment>Description below the switch for the remaining time. The window shows it as 2:35.</comment>
   </data>
     <data name="Settings_ClickOpensPowerSettings" xml:space="preserve">

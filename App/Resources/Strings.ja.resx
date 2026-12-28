@@ -907,7 +907,7 @@
         <comment>Header of the switch that adds the remaining time to the floating window.</comment>
   </data>
     <data name="Settings_FloatingWindowShowsTimeDescription" xml:space="preserve">
-    <value>Windows が推定できる場合、バッテリーが空または満充電になるまでの時間と分を表示します</value>
+    <value>推定できる場合、バッテリーが空または満充電になるまでの時間と分を表示します</value>
         <comment>Description below the switch for the remaining time. The window shows it as 2:35.</comment>
   </data>
     <data name="Settings_ClickOpensPowerSettings" xml:space="preserve">

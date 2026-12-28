@@ -35,10 +35,30 @@ internal readonly record struct BatteryReadings(
             ? Math.Min(1, (double)full / design)
             : null;
 
-    /// <summary>How long a full battery lasts at the current use; null when Windows does not know the remaining time.</summary>
+    /// <summary>Until the battery is empty; null when not known.</summary>
+    public TimeSpan? TimeRemaining
+    {
+        get
+        {
+            if (BatteryLifeRemainingSeconds > 0)
+            {
+                return TimeSpan.FromSeconds(BatteryLifeRemainingSeconds);
+            }
+
+            // Windows does not know it right after the charger is disconnected, and on some PCs never. A rate close
+            // to 0 would give weeks.
+            return LineStatus != PowerLineStatus.Online && ChargeRateInMilliwatts is < 0 and var rate &&
+                   RemainingCapacityInMilliwattHours is > 0 and var remaining &&
+                   remaining / -(double)rate is < 100 and var hours
+                ? TimeSpan.FromHours(hours)
+                : null;
+        }
+    }
+
+    /// <summary>How long a full battery lasts at the current use; null when the remaining time is not known.</summary>
     public TimeSpan? TimeWhenFull =>
-        BatteryLifeRemainingSeconds > 0 && BatteryLifePercent is > 0 and <= 1
+        TimeRemaining is { } time && BatteryLifePercent is > 0 and <= 1
             // Rounded, because 0.8f is not exactly 0.8 and 5 hours would show as 4 hours 59 minutes.
-            ? TimeSpan.FromSeconds(Math.Round(BatteryLifeRemainingSeconds / (double)BatteryLifePercent))
+            ? TimeSpan.FromSeconds(Math.Round(time.TotalSeconds / BatteryLifePercent))
             : null;
 }

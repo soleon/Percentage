@@ -1367,7 +1367,7 @@ namespace Percentage.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Shows the hours and minutes until the battery is empty or full, when Windows can estimate them.
+        ///   Looks up a localized string similar to Shows the hours and minutes until the battery is empty or full, when they can be estimated.
         /// </summary>
         public static string Settings_FloatingWindowShowsTimeDescription {
             get {

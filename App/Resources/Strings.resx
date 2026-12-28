@@ -907,7 +907,7 @@ To re-enable it, remove any system policies that restrict auto start, and go to 
         <comment>Header of the switch that adds the remaining time to the floating window.</comment>
   </data>
     <data name="Settings_FloatingWindowShowsTimeDescription" xml:space="preserve">
-    <value>Shows the hours and minutes until the battery is empty or full, when Windows can estimate them</value>
+    <value>Shows the hours and minutes until the battery is empty or full, when they can be estimated</value>
         <comment>Description below the switch for the remaining time. The window shows it as 2:35.</comment>
   </data>
     <data name="Settings_ClickOpensPowerSettings" xml:space="preserve">

@@ -907,7 +907,7 @@ Per riattivarlo, rimuovi eventuali criteri di sistema che limitano l'avvio autom
         <comment>Header of the switch that adds the remaining time to the floating window.</comment>
   </data>
     <data name="Settings_FloatingWindowShowsTimeDescription" xml:space="preserve">
-    <value>Mostra le ore e i minuti fino a batteria scarica o carica, se Windows può stimarli</value>
+    <value>Mostra le ore e i minuti fino a batteria scarica o carica, se è possibile stimarli</value>
         <comment>Description below the switch for the remaining time. The window shows it as 2:35.</comment>
   </data>
     <data name="Settings_ClickOpensPowerSettings" xml:space="preserve">

@@ -907,7 +907,7 @@
         <comment>Header of the switch that adds the remaining time to the floating window.</comment>
   </data>
     <data name="Settings_FloatingWindowShowsTimeDescription" xml:space="preserve">
-    <value>在 Windows 能够估算时，显示距离电量耗尽或充满的小时和分钟</value>
+    <value>在能够估算时，显示距离电量耗尽或充满的小时和分钟</value>
         <comment>Description below the switch for the remaining time. The window shows it as 2:35.</comment>
   </data>
     <data name="Settings_ClickOpensPowerSettings" xml:space="preserve">

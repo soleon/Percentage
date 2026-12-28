@@ -41,9 +41,7 @@ internal static class BatteryEvaluator
                 isPlugged ? Strings.Tray_FullyChargedAndPluggedTitle : Strings.Tray_FullyChargedTitle,
                 isPlugged ? Strings.Tray_FullyChargedAndPluggedTooltip : Strings.Tray_FullyChargedTooltip,
                 null,
-                isPlugged || readings.BatteryLifeRemainingSeconds <= 0
-                    ? null
-                    : TimeSpan.FromSeconds(readings.BatteryLifeRemainingSeconds));
+                isPlugged ? null : readings.TimeRemaining);
         }
 
         string? title;
@@ -74,12 +72,12 @@ internal static class BatteryEvaluator
                 ? Strings.Tray_DischargingTitlePlugged
                 : Strings.Tray_DischargingTitleOnBattery;
 
-            if (readings.BatteryLifeRemainingSeconds > 0)
+            remainingTime = readings.TimeRemaining;
+            if (remainingTime is { } time)
             {
                 title = string.Format(culture, dischargingTitleFormat, percent);
-                remainingTime = TimeSpan.FromSeconds(readings.BatteryLifeRemainingSeconds);
                 body = string.Format(culture, Strings.Tray_DischargingBodyTimeRemaining,
-                    ReadableExtensions.GetReadableTimeSpan(remainingTime.Value));
+                    ReadableExtensions.GetReadableTimeSpan(time));
             }
             else
             {

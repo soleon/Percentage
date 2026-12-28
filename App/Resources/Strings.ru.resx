@@ -907,7 +907,7 @@
         <comment>Header of the switch that adds the remaining time to the floating window.</comment>
   </data>
     <data name="Settings_FloatingWindowShowsTimeDescription" xml:space="preserve">
-    <value>Показывает часы и минуты до разрядки или полной зарядки батареи, если Windows может их оценить</value>
+    <value>Показывает часы и минуты до разрядки или полной зарядки батареи, если их можно оценить</value>
         <comment>Description below the switch for the remaining time. The window shows it as 2:35.</comment>
   </data>
     <data name="Settings_ClickOpensPowerSettings" xml:space="preserve">

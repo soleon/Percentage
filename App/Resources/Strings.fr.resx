@@ -907,7 +907,7 @@ Pour le réactiver, supprimez les stratégies système qui restreignent le déma
         <comment>Header of the switch that adds the remaining time to the floating window.</comment>
   </data>
     <data name="Settings_FloatingWindowShowsTimeDescription" xml:space="preserve">
-    <value>Affiche les heures et les minutes avant que la batterie soit vide ou pleine, si Windows peut les estimer</value>
+    <value>Affiche les heures et les minutes avant que la batterie soit vide ou pleine, si une estimation est possible</value>
         <comment>Description below the switch for the remaining time. The window shows it as 2:35.</comment>
   </data>
     <data name="Settings_ClickOpensPowerSettings" xml:space="preserve">

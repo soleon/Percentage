@@ -907,7 +907,7 @@ Um ihn wieder zu aktivieren, entfernen Sie alle Systemrichtlinien, die den autom
         <comment>Header of the switch that adds the remaining time to the floating window.</comment>
   </data>
     <data name="Settings_FloatingWindowShowsTimeDescription" xml:space="preserve">
-    <value>Zeigt Stunden und Minuten, bis der Akku leer oder voll ist, sofern Windows sie schätzen kann</value>
+    <value>Zeigt Stunden und Minuten, bis der Akku leer oder voll ist, sofern eine Schätzung möglich ist</value>
         <comment>Description below the switch for the remaining time. The window shows it as 2:35.</comment>
   </data>
     <data name="Settings_ClickOpensPowerSettings" xml:space="preserve">

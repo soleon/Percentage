@@ -142,8 +142,7 @@ internal partial class BatteryInformation
         {
             > 0 and var rate when full is { } f && remaining is { } r => RightToLeftMark + GetReadableTime(
                 Strings.Battery_TimeUntilFull, TimeSpan.FromHours(Math.Max(0, f - r) / (double)rate), true),
-            < 0 when readings.BatteryLifeRemainingSeconds > 0 => GetReadableTime(
-                Strings.Battery_TimeRemaining, TimeSpan.FromSeconds(readings.BatteryLifeRemainingSeconds), false),
+            < 0 when readings.TimeRemaining is { } left => GetReadableTime(Strings.Battery_TimeRemaining, left, false),
             _ => null
         };
 

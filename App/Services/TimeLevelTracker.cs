@@ -1,7 +1,7 @@
 namespace Percentage.App.Services;
 
 /// <summary>
-///     Decides which levels with a remaining time apply. The estimate of Windows jumps, so a level starts only after
+///     Decides which levels with a remaining time apply. The estimate jumps, so a level starts only after
 ///     a minute at or below its time, and ends with the charger or at twice its time.
 /// </summary>
 internal sealed class TimeLevelTracker
@@ -16,7 +16,7 @@ internal sealed class TimeLevelTracker
     public IReadOnlyList<BatteryLevel> Levels { get; private set; } = [];
 
     /// <summary>Call this with every battery change.</summary>
-    /// <param name="remainingTime">Until the battery is empty, or null when Windows does not know it.</param>
+    /// <param name="remainingTime">Until the battery is empty, or null when not known.</param>
     /// <param name="isPlugged">Whether the charger is connected.</param>
     /// <param name="levels">All battery levels.</param>
     /// <param name="now">The current time.</param>
