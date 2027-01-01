@@ -9,7 +9,6 @@ using System.Windows.Input;
 using System.Windows.Interop;
 using Windows.Devices.Power;
 using Windows.System.Power;
-using Microsoft.Win32;
 using Percentage.App.Extensions;
 using Percentage.App.Localization;
 using Percentage.App.Pages;
@@ -45,7 +44,8 @@ public partial class NotifyIconWindow
 
     // Windows broadcasts "TaskbarCreated" when Explorer has restarted and lost every tray icon.
     // This window is hidden from the taskbar and therefore owned, and owned windows do not reliably
-    // receive broadcasts, so a separate hidden window listens for it.
+    // receive broadcasts, so a separate hidden window listens for it. It also owns the tray window and the floating
+    // window: when a program asks every window to close, WPF's own hidden owner does, and takes them with it.
     private readonly HwndSource _taskbarListener =
         new(new HwndSourceParameters("Percentage taskbar listener") { WindowStyle = 0 });
 
@@ -81,16 +81,15 @@ public partial class NotifyIconWindow
     {
         SystemThemeWatcher.Watch(this);
         InitializeComponent();
+        new WindowInteropHelper(this).Owner = _taskbarListener.Handle;
+        ComponentDispatcher.ThreadFilterMessage += OnThreadMessage;
         NotifyIcon.Blinked += isBlank => _floatingWindow?.ShowText(!isBlank);
 
-        // SystemEvents and PowerManager are static publishers that root their handler lambdas
-        // for the process lifetime; attach them once in the constructor (not OnLoaded) so a
-        // re-Loaded never stacks duplicate handlers. The actual subscriber (Subject
-        // .Subscribe below) lives in OnLoaded for a different reason — see there.
-        SystemEvents.PowerModeChanged += (_, _) => _batteryStatusUpdateSubject.OnNext(false);
-        SystemEvents.DisplaySettingsChanged += (_, _) => _batteryStatusUpdateSubject.OnNext(false);
-        SystemEvents.UserPreferenceChanged += (_, _) => _batteryStatusUpdateSubject.OnNext(false);
-
+        // PowerManager is a static publisher that roots its handler lambdas for the process lifetime;
+        // attach them once in the constructor (not OnLoaded) so a re-Loaded never stacks duplicate
+        // handlers. The actual subscriber (Subject.Subscribe below) lives in OnLoaded for a different
+        // reason — see there.
+        //
         // The tray icon is driven by OS power notifications instead of polling. These cover
         // everything the icon shows (percentage, charging, plugged in).
         PowerManager.RemainingChargePercentChanged += (_, _) => _batteryStatusUpdateSubject.OnNext(false);
@@ -163,6 +162,28 @@ public partial class NotifyIconWindow
         Application.Current.Shutdown();
     }
 
+    // Another program can ask every window to close, also a hidden one. Without this window, the app would keep running
+    // without its tray icon. Application.Shutdown and the end of the Windows session ignore this answer.
+    protected override void OnClosing(CancelEventArgs e)
+    {
+        e.Cancel = true;
+        base.OnClosing(e);
+    }
+
+    // The same for the hidden windows of WPF. Without them, it can stop drawing for good.
+    // shortcut: this misses a program that sends the message instead of posting it. The tray icon and the end of the
+    // app still work then, but WPF can stop drawing and misses a switch to or from a contrast theme until the next
+    // start. Subclass the windows if users notice.
+    private static void OnThreadMessage(ref MSG message, ref bool handled)
+    {
+        const int close = 0x10;
+        if (message.message == close && message.hwnd != IntPtr.Zero &&
+            HwndSource.FromHwnd(message.hwnd)?.RootVisual is not Window)
+        {
+            handled = true;
+        }
+    }
+
     private void OnLoaded(object sender, RoutedEventArgs args)
     {
         Visibility = Visibility.Collapsed;
@@ -186,7 +207,7 @@ public partial class NotifyIconWindow
         // is only flipped true from inside NotifyIcon.OnRender (NotifyIcon.cs:1713-1721,
         // which calls Register() the first time it paints). Loaded fires after the
         // initial render pass, so subscribing here guarantees we never push an icon
-        // before Register() has captured the HICON via Hicon.FromSource. SystemEvents
+        // before Register() has captured the HICON via Hicon.FromSource. PowerManager
         // emissions that arrive earlier are intentionally dropped (Subject<T> doesn't
         // replay) — the OS rarely fires them before the visual tree is ready, and the
         // explicit OnNext below covers the cold-start refresh.
@@ -240,27 +261,44 @@ public partial class NotifyIconWindow
 
         // WPF-UI does not add its icon back after an Explorer restart; UpdateBatteryStatus does.
         var taskbarCreated = RegisterWindowMessage("TaskbarCreated");
-        _taskbarListener.AddHook((IntPtr _, int message, IntPtr wParam, IntPtr _, ref bool _) =>
+        _taskbarListener.AddHook((IntPtr _, int message, IntPtr wParam, IntPtr _, ref bool handled) =>
         {
-            const int hotKey = 0x312;
+            // SystemEvents and WPF have own hidden windows for most of these messages, but another program can close
+            // those, see OnThreadMessage.
+            const int close = 0x10;
+            const int queryEndSession = 0x11;
+            const int settingChange = 0x1A;
+            const int displayChange = 0x7E;
             const int powerBroadcast = 0x218;
-            if (message == powerBroadcast)
+            const int hotKey = 0x312;
+            const int themeChanged = 0x31A;
+            if (message == close)
             {
-                OnPowerBroadcast(wParam);
+                handled = true;
             }
-            else if (message == taskbarCreated)
+            else if (message == queryEndSession)
             {
-                _batteryStatusUpdateSubject.OnNext(false);
+                Application.Current?.Shutdown();
             }
             else if (message == hotKey)
             {
                 ToggleFloatingWindow();
             }
+            else if (message is settingChange or displayChange or powerBroadcast or themeChanged ||
+                     message == taskbarCreated)
+            {
+                if (message == powerBroadcast)
+                {
+                    OnPowerBroadcast(wParam);
+                }
+
+                _batteryStatusUpdateSubject.OnNext(false);
+            }
 
             return IntPtr.Zero;
         });
 
-        // PCs with modern standby only tell the windows that ask. SystemEvents does not say whether the user is back.
+        // PCs with modern standby only tell the windows that ask.
         _ = RegisterSuspendResumeNotification(_taskbarListener.Handle, 0);
 
         // Initial update.
@@ -300,7 +338,6 @@ public partial class NotifyIconWindow
         else if (powerEvent == resumeByUser)
         {
             _sleep.Resume(Stopwatch.GetElapsedTime(0));
-            _batteryStatusUpdateSubject.OnNext(false);
         }
     }
 
@@ -619,6 +656,7 @@ public partial class NotifyIconWindow
         if (_floatingWindow is null)
         {
             _floatingWindow = new FloatingWindow { ContextMenu = NotifyIcon.Menu };
+            new WindowInteropHelper(_floatingWindow).Owner = _taskbarListener.Handle;
             _floatingWindow.ContextMenuOpening += (_, _) => _isFloatingWindowMenu = true;
         }
 

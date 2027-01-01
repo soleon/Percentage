@@ -62,7 +62,8 @@ internal static partial class StoreUpdater
         }
 
         var updates = await store.GetAppAndOptionalStorePackageUpdatesAsync();
-        if (updates.Count == 0)
+        // Windows can return null, although that is not documented.
+        if (updates is not { Count: > 0 })
         {
             return;
         }

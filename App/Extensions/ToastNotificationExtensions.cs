@@ -227,7 +227,8 @@ internal static class ToastNotificationExtensions
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            App.SetAppError(ex);
+            // The saved report stays on the error report page. This failure would only add a second report about the
+            // same problem.
         }
     }
 
